@@ -419,7 +419,8 @@ Our voice is that of technical experts who communicate clearly and without prete
 | Internal documentation | Clear, efficient, visual: heavy use of lists and diagrams | "Use the M20 Proposal template for all client-facing proposals." |
 | Marketing and website copy | Engaging, benefit-led | "Streamline your workflows. We handle the complexity." |
 | Support and how-to guides | Helpful, step by step | "First, open Settings. Then select the option that matches your workflow." |
-| Presentations | Punchy, visual-first | Short declarative statements. Let visuals carry the detail. |
+| Client deliverables (artifacts, guides, recommendations) | Honest, practical: a knowledgeable colleague, not a sales pitch | "Three ways to triage requests in Jira Service Management, and where each one falls short." |
+| Presentations | Punchy, visual-first | Short declarative statements that carry the point ("Jira migration: three blockers remain"). Let visuals carry the detail. |
 
 ### Writing principles
 
@@ -437,6 +438,18 @@ Our voice is that of technical experts who communicate clearly and without prete
 | Vague hedges ("kind of", "sort of", "might") | Clear and specific |
 | Impersonal phrasing ("the user", "one should") | Human and direct ("you", "we") |
 | Verbose, flowery language | Concise sentences |
+| Hype words ("best", "powerful", "seamless", "game-changing") | Specific claims the reader can check |
+| Sales-style titles ("Unlock seamless collaboration") | Titles that say what the reader will learn or do |
+
+### Client-facing deliverables
+
+Anything we hand a client (artifacts, guides, decks, docs, reports) reads like advice from a knowledgeable colleague, not like marketing. This is different from M20's own marketing and website copy above: there we sell, here we help.
+
+- **Plain titles.** Say what the reader will learn or do, or what we found or recommend. No slogans or pitch phrasing.
+- **Start from the reader's problem.** Open with their situation, then give concrete tips and steps they can act on.
+- **Show trade-offs and limitations.** Say what a tool or approach doesn't do well, and when to choose something else.
+- **Tools are options, not the hero.** Present products neutrally, side by side where it helps. The client and their outcome stay at the center.
+- **Check before you send.** Read every title and paragraph against the Avoid list above.
 
 ### Case studies and client-facing content
 
