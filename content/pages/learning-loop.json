@@ -1,0 +1,283 @@
+{
+  "seo": {
+    "title": "One Learning Loop: How Our Agents Learn | M20 Technology",
+    "description": "How anything Claude learns at M20, in a meeting, a chat, a coding session or a scheduled job, is checked, routed and put to work in the next piece of work.",
+    "noindex": false
+  },
+  "hero": {
+    "eyebrow": "M20 Intelligence",
+    "title": "One learning loop",
+    "intro": "Anything Claude learns, anywhere in our agent platform, finds its place. A correction in a chat, a decision in a client meeting, a new routine: each one is queued, checked by a person where it matters, and written where the next piece of work will read it.",
+    "note": "Examples on this page use sample clients and people."
+  },
+  "diagram": {
+    "label": "The loop: agent platform, learning queue, sort and gate, destinations, and back to the agent platform.",
+    "top": { "icon": "chat", "title": "Agent platform", "sub": "Meetings, chats, coding, jobs" },
+    "right": { "icon": "ticket", "title": "Learning queue", "sub": "One Jira ticket each" },
+    "bottom": { "icon": "checklist", "title": "Sort and gate", "sub": "Claude checks and routes" },
+    "left": { "icon": "layers", "title": "Destinations", "sub": "Six places to land" }
+  },
+  "overview": {
+    "eyebrow": "Four stops",
+    "title": "Every learning takes the same route",
+    "intro": "It doesn't matter where a lesson comes from. It goes round one loop, so nothing is learned twice and nothing private is kept.",
+    "stages": [
+      {
+        "href": "#agent-platform",
+        "number": "01",
+        "icon": "chat",
+        "title": "Agent platform",
+        "text": "A chat, a coding session, a meeting review or a scheduled job can each surface a learning."
+      },
+      {
+        "href": "#learning-queue",
+        "number": "02",
+        "icon": "ticket",
+        "title": "Learning queue",
+        "text": "Every learning waits in one queue: one Jira ticket each, labelled learning."
+      },
+      {
+        "href": "#sort-and-gate",
+        "number": "03",
+        "icon": "checklist",
+        "title": "Sort and gate",
+        "text": "Claude checks privacy and safety, a person approves where needed, and each one is routed."
+      },
+      {
+        "href": "#destinations",
+        "number": "04",
+        "icon": "layers",
+        "title": "Destinations",
+        "text": "Six places a learning can land, from shared rules in git to facts in Jira and Confluence."
+      }
+    ]
+  },
+  "platform": {
+    "eyebrow": "01 · Agent platform",
+    "title": "Learnings start anywhere in the platform",
+    "text": "Our agent platform has four layers. People work in the top one, in whichever interface or model suits the task. Underneath, every session loads the same context: the M20 Intelligence plugin, which lives in git and ships on push. That's why a lesson learned in one place shows up everywhere else.",
+    "layers": [
+      {
+        "number": "Layer 04",
+        "name": "Interfaces and models",
+        "dark": false,
+        "items": ["Claude chat", "Claude Code", "Claude app", "Claude models", "Gemini", "GPT"]
+      },
+      {
+        "number": "Layer 03",
+        "name": "Context layer",
+        "dark": true,
+        "items": ["M20 Intelligence plugin", "Skills", "Jobs", "Subagents", "Connectors"]
+      },
+      {
+        "number": "Layer 02",
+        "name": "Access layer",
+        "dark": false,
+        "items": ["Teamwork Graph", "MCP servers: Rovo, Meetings app, Google, Slack"]
+      },
+      {
+        "number": "Layer 01",
+        "name": "Data layer",
+        "dark": false,
+        "items": ["Jira", "Confluence", "Loom", "Gmail", "Google Drive", "Google Calendar", "Google Docs", "Slack", "GitHub"]
+      }
+    ]
+  },
+  "queue": {
+    "eyebrow": "02 · Learning queue",
+    "title": "Every learning waits in one queue",
+    "text": "One Jira ticket each, labelled learning, in our AI project. One queue means one place to review, and a record of where every rule came from.",
+    "tableLogo": "/assets/products/jira.svg",
+    "tableLogoAlt": "Jira",
+    "tableTitle": "AI · Learning queue",
+    "tableLabel": "Label = learning",
+    "keyLabel": "Key",
+    "summaryLabel": "Summary",
+    "kindLabel": "Kind",
+    "fromLabel": "From",
+    "rows": [
+      { "key": "AI-341", "summary": "Northwind go-live moves to Jan 12", "kind": "Status update", "from": "Meetings app" },
+      { "key": "AI-342", "summary": "Release notice before major releases", "kind": "SOP", "from": "Claude chat" },
+      { "key": "AI-343", "summary": "Renewals map to the licensing deal", "kind": "Feedback", "from": "Meetings app" },
+      { "key": "AI-344", "summary": "How Northwind's change board works", "kind": "Contextual knowledge", "from": "Claude chat" },
+      { "key": "AI-345", "summary": "Run the tests before every push", "kind": "Feedback", "from": "Claude Code" },
+      { "key": "AI-346", "summary": "Keep my answers short", "kind": "Feedback", "from": "Claude chat" }
+    ],
+    "kinds": [
+      { "name": "Feedback", "text": "Corrections, refinements and clarifications." },
+      { "name": "Status update", "text": "Where a client, project, partner or deal stands." },
+      { "name": "SOP", "text": "A routine: when this happens, do that." },
+      { "name": "Contextual knowledge", "text": "KB articles, client and partner facts." }
+    ]
+  },
+  "gate": {
+    "eyebrow": "03 · Sort and gate",
+    "title": "Checked, then sent where it belongs",
+    "text": "Each ticket passes three checks before anything is written. Most go straight through. Some wait for a person, and some are never kept at all.",
+    "gates": [
+      { "name": "Privacy", "text": "Nothing private passes. Notes from a 1:1 stop here and are never kept." },
+      { "name": "Checks", "text": "Approval and safety. Status needs a person's yes, and anything that loosens a safety rule is held for Team Sync." },
+      { "name": "Routes", "text": "By where it belongs: a rule goes to git, a fact goes to Atlassian, a preference stays with you." }
+    ],
+    "outcomesTitle": "Where each learning goes",
+    "outcomes": [
+      { "learning": "AI-341 · Go-live moves to Jan 12", "result": "Approver said yes. Lands on the Jira record.", "kind": "pass" },
+      { "learning": "AI-342 · Release notice routine", "result": "Goes to the M20 design system and shared policies.", "kind": "pass" },
+      { "learning": "AI-344 · Northwind change board", "result": "Goes to Confluence, on the client's page.", "kind": "pass" },
+      { "learning": "AI-346 · Keep my answers short", "result": "Only yours, so it goes to your own memory.", "kind": "pass" },
+      { "learning": "AI-347 · Skip review on small edits", "result": "Would loosen a check. Held for Team Sync.", "kind": "hold" },
+      { "learning": "1:1 · Notes from a 1:1", "result": "Private. Never kept.", "kind": "stop" }
+    ]
+  },
+  "destinations": {
+    "eyebrow": "04 · Destinations",
+    "title": "Six places a learning can land",
+    "text": "Rules live in git, so every agent loads them. Facts live in Atlassian, where the team already works. Preferences stay with the person who has them.",
+    "groups": [
+      {
+        "label": "Rules, in git",
+        "personal": false,
+        "items": [
+          {
+            "logo": "",
+            "logoAlt": "",
+            "title": "M20 Intelligence plugin",
+            "text": "How Claude works for M20: skills, jobs and rules.",
+            "kinds": ["Feedback", "SOP"]
+          },
+          {
+            "logo": "",
+            "logoAlt": "",
+            "title": "M20 design system",
+            "text": "How everything we make looks.",
+            "kinds": ["Feedback", "SOP"]
+          },
+          {
+            "logo": "",
+            "logoAlt": "",
+            "title": "Shared policies",
+            "text": "How every M20 repo is built and shipped.",
+            "kinds": ["Feedback", "SOP"]
+          }
+        ]
+      },
+      {
+        "label": "Facts, in Atlassian",
+        "personal": false,
+        "items": [
+          {
+            "logo": "/assets/products/jira.svg",
+            "logoAlt": "Jira",
+            "title": "Jira records",
+            "text": "Where each client, project, partner and deal stands.",
+            "kinds": ["Status update"]
+          },
+          {
+            "logo": "/assets/products/confluence.svg",
+            "logoAlt": "Confluence",
+            "title": "Confluence and KB",
+            "text": "Client and partner pages, and Knowledge Base articles.",
+            "kinds": ["Contextual knowledge"]
+          }
+        ]
+      },
+      {
+        "label": "Stays with you",
+        "personal": true,
+        "items": [
+          {
+            "logo": "",
+            "logoAlt": "",
+            "title": "Your own memory",
+            "text": "Preferences that are only yours.",
+            "kinds": ["Feedback"]
+          }
+        ]
+      }
+    ],
+    "closing": "Every session loads the rules, and every answer reads the facts. And the loop starts again."
+  },
+  "examples": {
+    "eyebrow": "Three examples",
+    "title": "The loop at work",
+    "intro": "Three moments from an ordinary week with a client, Northwind, show how one lesson turns into better work later.",
+    "items": [
+      {
+        "label": "Example 1 of 3",
+        "title": "A weekly meeting",
+        "intro": "Loom records a client meeting. Claude proposes status updates, people approve them, and their corrections improve the agents.",
+        "landed": ["Status updates → Jira records", "Feedback → M20 Intelligence plugin"],
+        "steps": [
+          {
+            "title": "The call is recorded in Loom",
+            "text": "Every word is kept, far more than anyone will read again. The recap splits the 32-minute call into topics: the rollout timeline, a licence renewal and Bluefield support."
+          },
+          {
+            "title": "Claude summarizes. People approve.",
+            "text": "Claude proposes one section at a time, mapped to our taxonomy of clients and projects, partners, service deals, licensing deals and initiatives. Each section can be approved, edited, marked private or ignored. For status, a person's approval is the gate."
+          },
+          {
+            "title": "Status lands on the records",
+            "text": "The Northwind rollout's go-live moves to Jan 12, the Northwind Cloud licence renewal is due Jan 31, and Bluefield support rises to 40 hours a month. The weekly status for Team Sync picks all three up, so the whole company sees them."
+          },
+          {
+            "title": "The meeting teaches Claude too",
+            "text": "An approver corrects a mapping from service deal to licensing deal. Someone leaves a note in Loom asking Claude to skip the small talk, and a cue in Team Sync says agendas list renewals first. Each becomes a learning ticket and goes round the same loop."
+          }
+        ]
+      },
+      {
+        "label": "Example 2 of 3",
+        "title": "A chat with Claude",
+        "intro": "One request in a chat becomes a routine for everyone: a new step in our shared policies and a new layout in the design system.",
+        "landed": ["A release step → Shared policies", "An email layout → M20 design system"],
+        "steps": [
+          {
+            "title": "A chat teaches a new routine",
+            "text": "An account manager asks: when a major production release is scheduled, draft a release notice for the client. One format every time: our header, the date in their time zone, what changes, what they need to do, and who to call."
+          },
+          {
+            "title": "Claude files it as a learning",
+            "text": "Claude will draft each notice for the release owner to review and send, so nothing goes out without a person. It files the request as AI-342, an SOP."
+          },
+          {
+            "title": "One learning, two destinations",
+            "text": "There's nothing private in it, and it sends nothing by itself, so there's no hold. It routes to two places: the shared policies and the M20 design system."
+          },
+          {
+            "title": "Two commits, and the loop closes",
+            "text": "The release-workflow skill gets the new step, and design.md gets a release notice email. Both are applied at the next run, one commit each. The next session, in any repo or chat, loads both."
+          }
+        ]
+      },
+      {
+        "label": "Example 3 of 3",
+        "title": "The next time round",
+        "intro": "Later work starts from what the loop has learned, so nobody has to ask twice.",
+        "landed": ["The go-live date, from the meeting", "The release step, from the chat", "The email layout, from the chat"],
+        "steps": [
+          {
+            "title": "The release is scheduled",
+            "text": "The delivery lead asks Claude to schedule the Northwind go-live release for Jan 12, 7 PM Eastern. The Jira project already shows that date, changed at the Nov 18 weekly sync."
+          },
+          {
+            "title": "Claude drafts the notice without being asked",
+            "text": "It's a major production release, so Claude drafts the release notice for the delivery lead to review and send."
+          },
+          {
+            "title": "Both learnings, in one email",
+            "text": "The format comes from the chat: a release step in our policies and a layout in the design system. The date comes from the meeting, approved in review, and it's shown in the client's own time zone."
+          }
+        ]
+      }
+    ]
+  },
+  "cta": {
+    "title": "Every learning makes the next piece of work better.",
+    "text": "Want agents that learn from your team the same way? We'll show you how we set it up.",
+    "button": {
+      "href": "/contact",
+      "label": "Talk to us →"
+    }
+  }
+}

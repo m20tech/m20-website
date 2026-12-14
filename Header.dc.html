@@ -51,6 +51,9 @@
                   <li style="margin:0;">
                     <a href="/ai-value-proposition" style="display:block;padding:10px 14px;border-radius:8px;font:500 14.5px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;white-space:nowrap;" style-hover="background:#F9E9E4;color:#96271C;">[[ nav.valueProp ]]</a>
                   </li>
+                  <li style="margin:0;">
+                    <a href="/learning-loop" style="display:block;padding:10px 14px;border-radius:8px;font:500 14.5px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;white-space:nowrap;" style-hover="background:#F9E9E4;color:#96271C;">[[ nav.learningLoop ]]</a>
+                  </li>
                 </ul>
               </div>
             </sc-if>
@@ -81,6 +84,7 @@
       <a href="/atlassian-services" style="padding:12px 4px;font:600 17px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;">[[ nav.services ]]</a>
       <a href="/case-studies" style="padding:12px 4px;font:600 17px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;">[[ nav.caseStudies ]]</a>
       <a href="/ai-value-proposition" style="padding:12px 4px;font:600 17px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;">[[ nav.valueProp ]]</a>
+      <a href="/learning-loop" style="padding:12px 4px;font:600 17px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;">[[ nav.learningLoop ]]</a>
       <a href="/partners" style="padding:12px 4px;font:600 17px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;">[[ nav.partners ]]</a>
       <a href="/contact" style="margin-top:10px;align-self:flex-start;display:inline-flex;min-height:34px;padding:7px 20px;font:600 15px 'Source Sans 3', system-ui, sans-serif;border-radius:999px;background:#C0392B;color:#fff;text-decoration:none;align-items:center;" style-hover="background:#96271C;box-shadow:0 8px 24px rgba(192,57,43,.28);">[[ cta ]]</a>
     </nav>
@@ -88,7 +92,7 @@
 </header>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;activePage&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;home&quot;, &quot;options&quot;: [&quot;home&quot;, &quot;ai&quot;, &quot;services&quot;, &quot;case-studies&quot;, &quot;value-prop&quot;, &quot;partners&quot;, &quot;privacy&quot;, &quot;contact&quot;], &quot;tsType&quot;: &quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;activePage&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;home&quot;, &quot;options&quot;: [&quot;home&quot;, &quot;ai&quot;, &quot;services&quot;, &quot;case-studies&quot;, &quot;value-prop&quot;, &quot;learning-loop&quot;, &quot;partners&quot;, &quot;privacy&quot;, &quot;contact&quot;], &quot;tsType&quot;: &quot;string&quot;}}">
 class Component extends DCLogic {
   state = { mobileOpen: false, resHover: false, isDesktop: typeof window !== "undefined" ? window.innerWidth > 760 : true };
   componentDidMount() {

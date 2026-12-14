@@ -9,7 +9,7 @@
 
 import {
   string, text, markdown, image, object, list, strings,
-  blocks, block, link, eyebrow, boolean, number, seo, artwork,
+  blocks, block, link, eyebrow, boolean, number, seo, artwork, icon,
 } from "./fields.mjs";
 import { artworkMedia } from "./artwork.mjs";
 
@@ -56,6 +56,7 @@ const components = [
         string("resources", "Resources menu"),
         string("caseStudies", "Case Studies"),
         string("valueProp", "AI Value Proposition"),
+        string("learningLoop", "One Learning Loop"),
         string("partners", "Partners"),
       ]),
       string("cta", "Contact button"),
@@ -117,6 +118,12 @@ const illustration = () => [
 ];
 const section = (name, label, extra = []) =>
   object(name, label, [eyebrow(), string("title", "Heading"), text("text", "Text"), ...extra]);
+
+// The four kinds of learning on /learning-loop; the template colors each one.
+const LEARNING_KINDS = ["Feedback", "Status update", "SOP", "Contextual knowledge"];
+const learningKind = (name, label) => ({
+  name, label, type: "select", required: true, options: { values: LEARNING_KINDS },
+});
 
 const pages = [
   {
@@ -457,6 +464,113 @@ const pages = [
         markdown("items", "Items", { list: true }),
       ]),
       object("cta", "Closing call to action", [text("title", "Heading"), link("button", "Button")]),
+    ],
+  },
+  {
+    name: "learning-loop",
+    label: "One Learning Loop",
+    template: "learning-loop/index.html",
+    path: "content/pages/learning-loop.json",
+    fields: [
+      seo(),
+      object("hero", "Hero", [eyebrow(), string("title", "Heading"), text("intro", "Intro"), text("note", "Small print")]),
+      object("diagram", "Loop diagram", [
+        string("label", "Screen-reader description"),
+        ...["top", "right", "bottom", "left"].map((pos) =>
+          object(pos, `Node: ${pos}`, [icon(), string("title", "Title"), string("sub", "Subtitle")])),
+      ]),
+      object("overview", "Four stops", [
+        eyebrow(),
+        string("title", "Heading"),
+        text("intro", "Intro"),
+        list("stages", "Stage cards", [
+          string("href", "Link", { description: "Anchor of the section below, e.g. #learning-queue." }),
+          string("number", "Number"),
+          icon(),
+          string("title", "Title"),
+          text("text", "Text"),
+        ]),
+      ]),
+      object("platform", "01 · Agent platform", [
+        eyebrow(),
+        string("title", "Heading"),
+        text("text", "Text"),
+        list("layers", "Layers", [
+          string("number", "Layer number"),
+          string("name", "Name"),
+          boolean("dark", "Highlight (dark)", { description: "Shows this layer on ink, like the context layer." }),
+          strings("items", "Items"),
+        ]),
+      ]),
+      object("queue", "02 · Learning queue", [
+        eyebrow(),
+        string("title", "Heading"),
+        text("text", "Text"),
+        image("tableLogo", "Table logo"),
+        string("tableLogoAlt", "Table logo alt text"),
+        string("tableTitle", "Table title"),
+        string("tableLabel", "Table label"),
+        string("keyLabel", "Key column"),
+        string("summaryLabel", "Summary column"),
+        string("kindLabel", "Kind column"),
+        string("fromLabel", "From column"),
+        list("rows", "Rows", [
+          string("key", "Key"),
+          string("summary", "Summary"),
+          learningKind("kind", "Kind"),
+          string("from", "From"),
+        ]),
+        list("kinds", "Kinds of learning", [learningKind("name", "Kind"), text("text", "Text")]),
+      ]),
+      object("gate", "03 · Sort and gate", [
+        eyebrow(),
+        string("title", "Heading"),
+        text("text", "Text"),
+        list("gates", "Gates", [string("name", "Name"), text("text", "Text")]),
+        string("outcomesTitle", "Outcomes label"),
+        list("outcomes", "Outcomes", [
+          string("learning", "Learning"),
+          string("result", "Result"),
+          {
+            name: "kind", label: "Outcome", type: "select", required: true,
+            description: "pass: routed. hold: waits for a person. stop: never kept.",
+            options: { values: ["pass", "hold", "stop"] },
+          },
+        ]),
+      ]),
+      object("destinations", "04 · Destinations", [
+        eyebrow(),
+        string("title", "Heading"),
+        text("text", "Text"),
+        list("groups", "Groups", [
+          string("label", "Label"),
+          boolean("personal", "Personal (dashed outline)"),
+          list("items", "Destinations", [
+            image("logo", "Logo", { required: false, description: "Official logo only. Leave empty when there isn't one." }),
+            string("logoAlt", "Logo alt text", { required: false }),
+            string("title", "Title"),
+            text("text", "Text"),
+            {
+              name: "kinds", label: "Kinds it accepts", type: "select", list: true, required: true,
+              options: { values: LEARNING_KINDS },
+            },
+          ]),
+        ]),
+        text("closing", "Closing line"),
+      ]),
+      object("examples", "Worked examples", [
+        eyebrow(),
+        string("title", "Heading"),
+        text("intro", "Intro"),
+        list("items", "Examples", [
+          string("label", "Label"),
+          string("title", "Title"),
+          text("intro", "Intro"),
+          strings("landed", "Where it landed"),
+          list("steps", "Steps", [string("title", "Title"), text("text", "Text")]),
+        ]),
+      ]),
+      object("cta", "Closing call to action", [text("title", "Heading"), text("text", "Text"), link("button", "Button")]),
     ],
   },
   {

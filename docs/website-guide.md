@@ -75,7 +75,7 @@ Before making changes, use the branch selector at the top of PagesCMS to switch 
 
 The sidebar has two groups:
 
-- **Pages** — one entry per page: Home, AI (Rovo), Services, Partners, Case Studies (index), Privacy Policy, Case Study: Intranet, Case Study: Dashboard, AI Value Proposition, Contact.
+- **Pages** — one entry per page: Home, AI (Rovo), Services, Partners, Case Studies (index), Privacy Policy, Case Study: Intranet, Case Study: Dashboard, AI Value Proposition, One Learning Loop, Contact.
 - **Site-wide** — SEO & site settings, Site header (logo and navigation labels), Site footer (logo, partner badge, footer links, copyright line).
 
 Each page is split into its sections in page order (Hero, What we do, Client logos, …), and every section's text, buttons, and images are fields you can edit.
