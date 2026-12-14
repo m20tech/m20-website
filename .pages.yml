@@ -1983,10 +1983,113 @@ content:
                 label: Intro
                 type: text
                 required: true
+              - name: watch
+                label: Watch button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+                description: "Usually #walkthrough, the video section."
               - name: note
                 label: Small print
                 type: text
                 required: true
+          - name: video
+            label: Walkthrough video
+            type: object
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+                required: true
+                description: Small uppercase label above the heading.
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: intro
+                label: Intro
+                type: text
+                required: true
+              - name: label
+                label: Video description
+                type: string
+                required: true
+                description: Read out by screen readers.
+              - name: file
+                label: Video file
+                type: image
+                required: true
+                description: "An MP4 (H.264) under 25 MB, in assets/video/."
+                options:
+                  extensions:
+                    - mp4
+              - name: poster
+                label: Poster image
+                type: image
+                required: true
+                description: "Shown before the video plays. A 1280×720 JPG."
+              - name: playLabel
+                label: Play button
+                type: string
+                required: true
+              - name: loadingLabel
+                label: Loading text
+                type: string
+                required: true
+                description: "{progress} becomes the percent loaded."
+              - name: speedLabel
+                label: Speed label
+                type: string
+                required: true
+              - name: defaultSpeed
+                label: Starting speed
+                type: number
+                description: "Must match one of the speeds below, e.g. 0.75."
+              - name: speeds
+                label: Speeds
+                type: object
+                list: true
+                fields:
+                  - name: rate
+                    label: Rate
+                    type: number
+                    description: "1 is normal speed."
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+              - name: speedNote
+                label: Speed note
+                type: text
+                required: true
+              - name: chaptersLabel
+                label: Chapters label
+                type: string
+                required: true
+              - name: chapters
+                label: Chapters
+                type: object
+                list: true
+                fields:
+                  - name: start
+                    label: Start (seconds)
+                    type: number
+                  - name: time
+                    label: "Start as shown, e.g. 1:05"
+                    type: string
+                    required: true
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
           - name: diagram
             label: Loop diagram
             type: object

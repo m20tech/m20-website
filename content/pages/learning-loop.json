@@ -8,14 +8,88 @@
     "eyebrow": "M20 Intelligence",
     "title": "One learning loop",
     "intro": "Anything Claude learns, anywhere in our agent platform, finds its place. A correction in a chat, a decision in a client meeting, a new routine: each one is queued, checked by a person where it matters, and written where the next piece of work will read it.",
-    "note": "Examples on this page use sample clients and people."
+    "note": "Examples on this page use sample clients and people.",
+    "watch": {
+      "label": "Watch the walkthrough",
+      "href": "#walkthrough"
+    }
   },
   "diagram": {
     "label": "The loop: agent platform, learning queue, sort and gate, destinations, and back to the agent platform.",
-    "top": { "icon": "chat", "title": "Agent platform", "sub": "Meetings, chats, coding, jobs" },
-    "right": { "icon": "ticket", "title": "Learning queue", "sub": "One Jira ticket each" },
-    "bottom": { "icon": "checklist", "title": "Sort and gate", "sub": "Claude checks and routes" },
-    "left": { "icon": "layers", "title": "Destinations", "sub": "Six places to land" }
+    "top": {
+      "icon": "chat",
+      "title": "Agent platform",
+      "sub": "Meetings, chats, coding, jobs"
+    },
+    "right": {
+      "icon": "ticket",
+      "title": "Learning queue",
+      "sub": "One Jira ticket each"
+    },
+    "bottom": {
+      "icon": "checklist",
+      "title": "Sort and gate",
+      "sub": "Claude checks and routes"
+    },
+    "left": {
+      "icon": "layers",
+      "title": "Destinations",
+      "sub": "Six places to land"
+    }
+  },
+  "video": {
+    "eyebrow": "Watch the walkthrough",
+    "title": "See the loop in five minutes",
+    "intro": "The video moves quickly, so it starts at 0.75× speed: long enough on each scene to read it without pausing. Change the speed or jump to an example below. Everything it shows is also written out on this page.",
+    "label": "One learning loop: a walkthrough of how M20's agents learn",
+    "file": "/assets/video/one-learning-loop.mp4",
+    "poster": "/assets/video/one-learning-loop-poster.jpg",
+    "playLabel": "Play the walkthrough",
+    "loadingLabel": "Loading video… {progress}%",
+    "speedLabel": "Playback speed",
+    "defaultSpeed": 0.75,
+    "speeds": [
+      {
+        "rate": 0.5,
+        "label": "0.5×"
+      },
+      {
+        "rate": 0.75,
+        "label": "0.75×"
+      },
+      {
+        "rate": 1,
+        "label": "1×"
+      },
+      {
+        "rate": 1.25,
+        "label": "1.25×"
+      }
+    ],
+    "speedNote": "About 5 minutes at 0.75×, or 3 minutes 47 at normal speed.",
+    "chaptersLabel": "Jump to",
+    "chapters": [
+      {
+        "start": 0,
+        "time": "0:00",
+        "title": "How the loop works"
+      },
+      {
+        "start": 65,
+        "time": "1:05",
+        "title": "A weekly meeting"
+      },
+      {
+        "start": 130,
+        "time": "2:10",
+        "title": "A chat with Claude"
+      },
+      {
+        "start": 180,
+        "time": "3:00",
+        "title": "The next time round"
+      }
+    ]
   },
   "overview": {
     "eyebrow": "Four stops",
@@ -61,25 +135,51 @@
         "number": "Layer 04",
         "name": "Interfaces and models",
         "dark": false,
-        "items": ["Claude chat", "Claude Code", "Claude app", "Claude models", "Gemini", "GPT"]
+        "items": [
+          "Claude chat",
+          "Claude Code",
+          "Claude app",
+          "Claude models",
+          "Gemini",
+          "GPT"
+        ]
       },
       {
         "number": "Layer 03",
         "name": "Context layer",
         "dark": true,
-        "items": ["M20 Intelligence plugin", "Skills", "Jobs", "Subagents", "Connectors"]
+        "items": [
+          "M20 Intelligence plugin",
+          "Skills",
+          "Jobs",
+          "Subagents",
+          "Connectors"
+        ]
       },
       {
         "number": "Layer 02",
         "name": "Access layer",
         "dark": false,
-        "items": ["Teamwork Graph", "MCP servers: Rovo, Meetings app, Google, Slack"]
+        "items": [
+          "Teamwork Graph",
+          "MCP servers: Rovo, Meetings app, Google, Slack"
+        ]
       },
       {
         "number": "Layer 01",
         "name": "Data layer",
         "dark": false,
-        "items": ["Jira", "Confluence", "Loom", "Gmail", "Google Drive", "Google Calendar", "Google Docs", "Slack", "GitHub"]
+        "items": [
+          "Jira",
+          "Confluence",
+          "Loom",
+          "Gmail",
+          "Google Drive",
+          "Google Calendar",
+          "Google Docs",
+          "Slack",
+          "GitHub"
+        ]
       }
     ]
   },
@@ -96,18 +196,60 @@
     "kindLabel": "Kind",
     "fromLabel": "From",
     "rows": [
-      { "key": "AI-341", "summary": "Northwind go-live moves to Jan 12", "kind": "Status update", "from": "Meetings app" },
-      { "key": "AI-342", "summary": "Release notice before major releases", "kind": "SOP", "from": "Claude chat" },
-      { "key": "AI-343", "summary": "Renewals map to the licensing deal", "kind": "Feedback", "from": "Meetings app" },
-      { "key": "AI-344", "summary": "How Northwind's change board works", "kind": "Contextual knowledge", "from": "Claude chat" },
-      { "key": "AI-345", "summary": "Run the tests before every push", "kind": "Feedback", "from": "Claude Code" },
-      { "key": "AI-346", "summary": "Keep my answers short", "kind": "Feedback", "from": "Claude chat" }
+      {
+        "key": "AI-341",
+        "summary": "Northwind go-live moves to Jan 12",
+        "kind": "Status update",
+        "from": "Meetings app"
+      },
+      {
+        "key": "AI-342",
+        "summary": "Release notice before major releases",
+        "kind": "SOP",
+        "from": "Claude chat"
+      },
+      {
+        "key": "AI-343",
+        "summary": "Renewals map to the licensing deal",
+        "kind": "Feedback",
+        "from": "Meetings app"
+      },
+      {
+        "key": "AI-344",
+        "summary": "How Northwind's change board works",
+        "kind": "Contextual knowledge",
+        "from": "Claude chat"
+      },
+      {
+        "key": "AI-345",
+        "summary": "Run the tests before every push",
+        "kind": "Feedback",
+        "from": "Claude Code"
+      },
+      {
+        "key": "AI-346",
+        "summary": "Keep my answers short",
+        "kind": "Feedback",
+        "from": "Claude chat"
+      }
     ],
     "kinds": [
-      { "name": "Feedback", "text": "Corrections, refinements and clarifications." },
-      { "name": "Status update", "text": "Where a client, project, partner or deal stands." },
-      { "name": "SOP", "text": "A routine: when this happens, do that." },
-      { "name": "Contextual knowledge", "text": "KB articles, client and partner facts." }
+      {
+        "name": "Feedback",
+        "text": "Corrections, refinements and clarifications."
+      },
+      {
+        "name": "Status update",
+        "text": "Where a client, project, partner or deal stands."
+      },
+      {
+        "name": "SOP",
+        "text": "A routine: when this happens, do that."
+      },
+      {
+        "name": "Contextual knowledge",
+        "text": "KB articles, client and partner facts."
+      }
     ]
   },
   "gate": {
@@ -115,18 +257,51 @@
     "title": "Checked, then sent where it belongs",
     "text": "Each ticket passes three checks before anything is written. Most go straight through. Some wait for a person, and some are never kept at all.",
     "gates": [
-      { "name": "Privacy", "text": "Nothing private passes. Notes from a 1:1 stop here and are never kept." },
-      { "name": "Checks", "text": "Approval and safety. Status needs a person's yes, and anything that loosens a safety rule is held for Team Sync." },
-      { "name": "Routes", "text": "By where it belongs: a rule goes to git, a fact goes to Atlassian, a preference stays with you." }
+      {
+        "name": "Privacy",
+        "text": "Nothing private passes. Notes from a 1:1 stop here and are never kept."
+      },
+      {
+        "name": "Checks",
+        "text": "Approval and safety. Status needs a person's yes, and anything that loosens a safety rule is held for Team Sync."
+      },
+      {
+        "name": "Routes",
+        "text": "By where it belongs: a rule goes to git, a fact goes to Atlassian, a preference stays with you."
+      }
     ],
     "outcomesTitle": "Where each learning goes",
     "outcomes": [
-      { "learning": "AI-341 · Go-live moves to Jan 12", "result": "Approver said yes. Lands on the Jira record.", "kind": "pass" },
-      { "learning": "AI-342 · Release notice routine", "result": "Goes to the M20 design system and shared policies.", "kind": "pass" },
-      { "learning": "AI-344 · Northwind change board", "result": "Goes to Confluence, on the client's page.", "kind": "pass" },
-      { "learning": "AI-346 · Keep my answers short", "result": "Only yours, so it goes to your own memory.", "kind": "pass" },
-      { "learning": "AI-347 · Skip review on small edits", "result": "Would loosen a check. Held for Team Sync.", "kind": "hold" },
-      { "learning": "1:1 · Notes from a 1:1", "result": "Private. Never kept.", "kind": "stop" }
+      {
+        "learning": "AI-341 · Go-live moves to Jan 12",
+        "result": "Approver said yes. Lands on the Jira record.",
+        "kind": "pass"
+      },
+      {
+        "learning": "AI-342 · Release notice routine",
+        "result": "Goes to the M20 design system and shared policies.",
+        "kind": "pass"
+      },
+      {
+        "learning": "AI-344 · Northwind change board",
+        "result": "Goes to Confluence, on the client's page.",
+        "kind": "pass"
+      },
+      {
+        "learning": "AI-346 · Keep my answers short",
+        "result": "Only yours, so it goes to your own memory.",
+        "kind": "pass"
+      },
+      {
+        "learning": "AI-347 · Skip review on small edits",
+        "result": "Would loosen a check. Held for Team Sync.",
+        "kind": "hold"
+      },
+      {
+        "learning": "1:1 · Notes from a 1:1",
+        "result": "Private. Never kept.",
+        "kind": "stop"
+      }
     ]
   },
   "destinations": {
@@ -143,21 +318,30 @@
             "logoAlt": "",
             "title": "M20 Intelligence plugin",
             "text": "How Claude works for M20: skills, jobs and rules.",
-            "kinds": ["Feedback", "SOP"]
+            "kinds": [
+              "Feedback",
+              "SOP"
+            ]
           },
           {
             "logo": "",
             "logoAlt": "",
             "title": "M20 design system",
             "text": "How everything we make looks.",
-            "kinds": ["Feedback", "SOP"]
+            "kinds": [
+              "Feedback",
+              "SOP"
+            ]
           },
           {
             "logo": "",
             "logoAlt": "",
             "title": "Shared policies",
             "text": "How every M20 repo is built and shipped.",
-            "kinds": ["Feedback", "SOP"]
+            "kinds": [
+              "Feedback",
+              "SOP"
+            ]
           }
         ]
       },
@@ -170,14 +354,18 @@
             "logoAlt": "Jira",
             "title": "Jira records",
             "text": "Where each client, project, partner and deal stands.",
-            "kinds": ["Status update"]
+            "kinds": [
+              "Status update"
+            ]
           },
           {
             "logo": "/assets/products/confluence.svg",
             "logoAlt": "Confluence",
             "title": "Confluence and KB",
             "text": "Client and partner pages, and Knowledge Base articles.",
-            "kinds": ["Contextual knowledge"]
+            "kinds": [
+              "Contextual knowledge"
+            ]
           }
         ]
       },
@@ -190,7 +378,9 @@
             "logoAlt": "",
             "title": "Your own memory",
             "text": "Preferences that are only yours.",
-            "kinds": ["Feedback"]
+            "kinds": [
+              "Feedback"
+            ]
           }
         ]
       }
@@ -206,7 +396,10 @@
         "label": "Example 1 of 3",
         "title": "A weekly meeting",
         "intro": "Loom records a client meeting. Claude proposes status updates, people approve them, and their corrections improve the agents.",
-        "landed": ["Status updates → Jira records", "Feedback → M20 Intelligence plugin"],
+        "landed": [
+          "Status updates → Jira records",
+          "Feedback → M20 Intelligence plugin"
+        ],
         "steps": [
           {
             "title": "The call is recorded in Loom",
@@ -230,7 +423,10 @@
         "label": "Example 2 of 3",
         "title": "A chat with Claude",
         "intro": "One request in a chat becomes a routine for everyone: a new step in our shared policies and a new layout in the design system.",
-        "landed": ["A release step → Shared policies", "An email layout → M20 design system"],
+        "landed": [
+          "A release step → Shared policies",
+          "An email layout → M20 design system"
+        ],
         "steps": [
           {
             "title": "A chat teaches a new routine",
@@ -254,7 +450,11 @@
         "label": "Example 3 of 3",
         "title": "The next time round",
         "intro": "Later work starts from what the loop has learned, so nobody has to ask twice.",
-        "landed": ["The go-live date, from the meeting", "The release step, from the chat", "The email layout, from the chat"],
+        "landed": [
+          "The go-live date, from the meeting",
+          "The release step, from the chat",
+          "The email layout, from the chat"
+        ],
         "steps": [
           {
             "title": "The release is scheduled",

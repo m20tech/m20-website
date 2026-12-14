@@ -473,7 +473,33 @@ const pages = [
     path: "content/pages/learning-loop.json",
     fields: [
       seo(),
-      object("hero", "Hero", [eyebrow(), string("title", "Heading"), text("intro", "Intro"), text("note", "Small print")]),
+      object("hero", "Hero", [
+        eyebrow(),
+        string("title", "Heading"),
+        text("intro", "Intro"),
+        link("watch", "Watch button", { description: "Usually #walkthrough, the video section." }),
+        text("note", "Small print"),
+      ]),
+      object("video", "Walkthrough video", [
+        eyebrow(),
+        string("title", "Heading"),
+        text("intro", "Intro"),
+        string("label", "Video description", { description: "Read out by screen readers." }),
+        image("file", "Video file", { description: "An MP4 (H.264) under 25 MB, in assets/video/.", options: { extensions: ["mp4"] } }),
+        image("poster", "Poster image", { description: "Shown before the video plays. A 1280×720 JPG." }),
+        string("playLabel", "Play button"),
+        string("loadingLabel", "Loading text", { description: "{progress} becomes the percent loaded." }),
+        string("speedLabel", "Speed label"),
+        number("defaultSpeed", "Starting speed", { description: "Must match one of the speeds below, e.g. 0.75." }),
+        list("speeds", "Speeds", [number("rate", "Rate", { description: "1 is normal speed." }), string("label", "Button text")]),
+        text("speedNote", "Speed note"),
+        string("chaptersLabel", "Chapters label"),
+        list("chapters", "Chapters", [
+          number("start", "Start (seconds)"),
+          string("time", "Start as shown, e.g. 1:05"),
+          string("title", "Title"),
+        ]),
+      ]),
       object("diagram", "Loop diagram", [
         string("label", "Screen-reader description"),
         ...["top", "right", "bottom", "left"].map((pos) =>
