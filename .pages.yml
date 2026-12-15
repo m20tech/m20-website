@@ -2036,6 +2036,10 @@ content:
                 type: image
                 required: true
                 description: "Shown before the video plays. A 1280×720 JPG."
+              - name: duration
+                label: Length (seconds)
+                type: number
+                description: At normal speed. Places the chapter marks before the video loads.
               - name: playLabel
                 label: Play button
                 type: string
@@ -2045,6 +2049,27 @@ content:
                 type: string
                 required: true
                 description: "{progress} becomes the percent loaded."
+              - name: controls
+                label: Player button names
+                type: object
+                fields:
+                  - name: play
+                    label: Play
+                    type: string
+                    required: true
+                  - name: pause
+                    label: Pause
+                    type: string
+                    required: true
+                  - name: seek
+                    label: Seek bar
+                    type: string
+                    required: true
+                  - name: fullscreen
+                    label: Full screen
+                    type: string
+                    required: true
+                description: Read out by screen readers and shown as tooltips.
               - name: speedLabel
                 label: Speed label
                 type: string
@@ -2066,10 +2091,6 @@ content:
                     label: Button text
                     type: string
                     required: true
-              - name: speedNote
-                label: Speed note
-                type: text
-                required: true
               - name: chaptersLabel
                 label: Chapters label
                 type: string
@@ -2086,9 +2107,19 @@ content:
                     label: "Start as shown, e.g. 1:05"
                     type: string
                     required: true
+                  - name: label
+                    label: Label
+                    type: string
+                    required: true
+                    description: "e.g. Overview, or Example 1 of 3."
                   - name: title
                     label: Title
                     type: string
+                    required: true
+                    description: "What the viewer will see, in a few words."
+                  - name: text
+                    label: One-line description
+                    type: text
                     required: true
           - name: diagram
             label: Loop diagram

@@ -40,12 +40,19 @@
   "video": {
     "eyebrow": "Watch the walkthrough",
     "title": "See the loop in five minutes",
-    "intro": "The video moves quickly, so it starts at 0.75× speed: long enough on each scene to read it without pausing. Change the speed or jump to an example below. Everything it shows is also written out on this page.",
+    "intro": "The video moves quickly, so it starts at 0.75× speed, about 5 minutes in all. Pause it whenever you like, change the speed from the bottom-right corner of the player, or skip to one of the four parts below. Everything the video shows is also written out on this page.",
     "label": "One learning loop: a walkthrough of how M20's agents learn",
     "file": "/assets/video/one-learning-loop.mp4",
     "poster": "/assets/video/one-learning-loop-poster.jpg",
+    "duration": 227,
     "playLabel": "Play the walkthrough",
     "loadingLabel": "Loading video… {progress}%",
+    "controls": {
+      "play": "Play",
+      "pause": "Pause",
+      "seek": "Video position",
+      "fullscreen": "Full screen"
+    },
     "speedLabel": "Playback speed",
     "defaultSpeed": 0.75,
     "speeds": [
@@ -66,28 +73,35 @@
         "label": "1.25×"
       }
     ],
-    "speedNote": "About 5 minutes at 0.75×, or 3 minutes 47 at normal speed.",
-    "chaptersLabel": "Jump to",
+    "chaptersLabel": "Skip to a part",
     "chapters": [
       {
         "start": 0,
         "time": "0:00",
-        "title": "How the loop works"
+        "label": "Overview",
+        "title": "How the loop works",
+        "text": "The four stops every learning passes through: where it starts, the queue, the checks and where it lands."
       },
       {
         "start": 65,
         "time": "1:05",
-        "title": "A weekly meeting"
+        "label": "Example 1 of 3",
+        "title": "A client meeting updates Jira",
+        "text": "A recorded meeting becomes approved status updates, and the approvers' corrections teach Claude."
       },
       {
         "start": 130,
         "time": "2:10",
-        "title": "A chat with Claude"
+        "label": "Example 2 of 3",
+        "title": "A chat request becomes a team routine",
+        "text": "One request in a chat adds a release step to our policies and an email layout to the design system."
       },
       {
         "start": 180,
         "time": "3:00",
-        "title": "The next time round"
+        "label": "Example 3 of 3",
+        "title": "The next release uses both lessons",
+        "text": "Claude drafts a client release notice on its own, with the date from the meeting and the format from the chat."
       }
     ]
   },
