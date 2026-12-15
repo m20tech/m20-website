@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "One Learning Loop: How Our Agents Learn | M20 Technology",
-    "description": "How anything Claude learns at M20, in a meeting, a chat, a coding session or a scheduled job, is checked, routed and put to work in the next piece of work.",
+    "description": "How anything Claude learns at M20, in a meeting, a chat, a coding session or a scheduled job, is checked, routed and used in the next piece of work.",
     "noindex": false
   },
   "hero": {
@@ -424,7 +424,7 @@
         ],
         "outcome": {
           "title": "No more quarterly scramble",
-          "text": "Reports draw on records kept current after every meeting, not on weeks of history."
+          "text": "Reports use records that are updated after every meeting, so nobody digs back through weeks of history."
         },
         "steps": [
           {
@@ -509,7 +509,7 @@
   "plugin": {
     "eyebrow": "Under the loop · The plugin",
     "title": "One plugin gives every session the same context and rules",
-    "text": "Your work lives in Atlassian, Claude brings the intelligence, and one plugin connects them. Access alone gives Claude your data; the M20 Intelligence plugin tells it how the work is organized and what it may do. It's also where most learnings land.",
+    "text": "Your work lives in Atlassian, and Claude reaches it through one plugin. Access alone gives Claude your data; the M20 Intelligence plugin tells it how the work is organized and what it may do. It's also where most learnings land.",
     "deployLabel": "Deployed to everyone",
     "deploy": [
       {
@@ -528,7 +528,7 @@
         "text": "Every push ships a new version to the whole team, so a learning applied today is in tomorrow's sessions."
       }
     ],
-    "modelLabel": "A data model Claude reads, not guesses",
+    "modelLabel": "The data model Claude reads",
     "modelText": "Modelled on the map our plugin runs on today, with sample project keys.",
     "modelTag": "Illustrative example",
     "entityLabel": "Entity",
@@ -638,7 +638,7 @@
       {
         "icon": "bolt",
         "title": "Fewer input tokens",
-        "text": "The Teamwork Graph CLI passes curated, AI-ready context instead of raw app payloads."
+        "text": "The Teamwork Graph CLI passes a curated summary of the ticket and its links instead of raw app payloads."
       },
       {
         "icon": "checklist",
