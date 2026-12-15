@@ -646,30 +646,6 @@
         "title": "Better Jira governance",
         "text": "Every code change updates its ticket, or files one if there isn't one yet."
       }
-    ],
-    "demosLabel": "Watch the demos",
-    "demos": [
-      {
-        "title": "How Teamwork Graph saves agent tokens",
-        "href": "https://www.youtube.com/watch?v=tcYIv-XR6aE",
-        "length": "5 min",
-        "source": "YouTube",
-        "text": "How graph context improves an agent's plan and cuts tokens."
-      },
-      {
-        "title": "Transforming the SDLC with the Teamwork Collection",
-        "href": "https://www.loom.com/share/f16efedcb47342c5bc8aa366d19792a8",
-        "length": "13 min",
-        "source": "Loom",
-        "text": "An end-to-end Jira, Confluence, Loom and Rovo workflow."
-      },
-      {
-        "title": "Video to pull request with Loom",
-        "href": "https://www.loom.com/share/b077156937a84d788a55947f9b031f61",
-        "length": "3 min",
-        "source": "Loom",
-        "text": "Loom bug reports speed up Jira intake and resolution."
-      }
     ]
   },
   "cta": {

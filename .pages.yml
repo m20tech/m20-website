@@ -2943,36 +2943,6 @@ content:
                     label: Text
                     type: text
                     required: true
-              - name: demosLabel
-                label: Demos label
-                type: string
-                required: true
-              - name: demos
-                label: Demos
-                type: object
-                list: true
-                fields:
-                  - name: title
-                    label: Title
-                    type: string
-                    required: true
-                  - name: href
-                    label: Link
-                    type: string
-                    required: true
-                    description: "A full https:// URL. Opens in a new tab."
-                  - name: length
-                    label: "Length, e.g. 5 min"
-                    type: string
-                    required: true
-                  - name: source
-                    label: "Source, e.g. Atlassian on YouTube"
-                    type: string
-                    required: true
-                  - name: text
-                    label: Text
-                    type: text
-                    required: true
           - name: cta
             label: Closing call to action
             type: object
