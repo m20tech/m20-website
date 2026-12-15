@@ -50,6 +50,8 @@
     "controls": {
       "play": "Play",
       "pause": "Pause",
+      "mute": "Mute",
+      "unmute": "Turn sound on",
       "seek": "Video position",
       "fullscreen": "Full screen"
     },
@@ -94,7 +96,7 @@
         "time": "2:10",
         "label": "Example 2 of 3",
         "title": "A chat request becomes a team routine",
-        "text": "One request in a chat adds a release step to our policies and an email layout to the design system."
+        "text": "An account manager's request becomes a release step for everyone and a new email layout."
       },
       {
         "start": 180,
@@ -122,7 +124,7 @@
         "number": "02",
         "icon": "ticket",
         "title": "Learning queue",
-        "text": "Every learning waits in one queue: one Jira ticket each, labelled learning."
+        "text": "Each learning becomes one Jira ticket, tagged with its kind and where it came from."
       },
       {
         "href": "#sort-and-gate",
@@ -136,14 +138,14 @@
         "number": "04",
         "icon": "layers",
         "title": "Destinations",
-        "text": "Six places a learning can land, from shared rules in git to facts in Jira and Confluence."
+        "text": "Shared rules in git, facts in Jira and Confluence, or your own memory."
       }
     ]
   },
   "platform": {
     "eyebrow": "01 · Agent platform",
     "title": "Learnings start anywhere in the platform",
-    "text": "Our agent platform has four layers. People work in the top one, in whichever interface or model suits the task. Underneath, every session loads the same context: the M20 Intelligence plugin, which lives in git and ships on push. That's why a lesson learned in one place shows up everywhere else.",
+    "text": "Our agent platform has four layers. People work in the top one, in whichever interface or model suits the task. Underneath, every session loads the same context: the M20 Intelligence plugin, described further down this page. That's why a lesson learned in one place shows up everywhere else.",
     "layers": [
       {
         "number": "Layer 04",
@@ -156,7 +158,8 @@
           "Claude models",
           "Gemini",
           "GPT"
-        ]
+        ],
+        "note": ""
       },
       {
         "number": "Layer 03",
@@ -164,11 +167,12 @@
         "dark": true,
         "items": [
           "M20 Intelligence plugin",
-          "Skills",
+          "Skills and commands",
           "Jobs",
-          "Subagents",
+          "Agents",
           "Connectors"
-        ]
+        ],
+        "note": ""
       },
       {
         "number": "Layer 02",
@@ -176,8 +180,11 @@
         "dark": false,
         "items": [
           "Teamwork Graph",
-          "MCP servers: Rovo, Meetings app, Google, Slack"
-        ]
+          "Atlassian Remote MCP",
+          "Google and Slack MCP servers",
+          "Meetings app"
+        ],
+        "note": "Teamwork Graph links people, work and knowledge across Atlassian, Google and Slack. MCP servers let Claude read and act in each tool."
       },
       {
         "number": "Layer 01",
@@ -193,9 +200,11 @@
           "Google Docs",
           "Slack",
           "GitHub"
-        ]
+        ],
+        "note": ""
       }
-    ]
+    ],
+    "flow": "Context flows down from the data to every session. Actions flow back up, always through the person's own access."
   },
   "queue": {
     "eyebrow": "02 · Learning queue",
@@ -414,6 +423,10 @@
           "Status updates → Jira records",
           "Feedback → M20 Intelligence plugin"
         ],
+        "outcome": {
+          "title": "No more quarterly scramble",
+          "text": "Reports draw on records kept current after every meeting, not on weeks of history."
+        },
         "steps": [
           {
             "title": "The call is recorded in Loom",
@@ -441,6 +454,10 @@
           "A release step → Shared policies",
           "An email layout → M20 design system"
         ],
+        "outcome": {
+          "title": "",
+          "text": ""
+        },
         "steps": [
           {
             "title": "A chat teaches a new routine",
@@ -469,6 +486,10 @@
           "The release step, from the chat",
           "The email layout, from the chat"
         ],
+        "outcome": {
+          "title": "",
+          "text": ""
+        },
         "steps": [
           {
             "title": "The release is scheduled",
@@ -483,6 +504,171 @@
             "text": "The format comes from the chat: a release step in our policies and a layout in the design system. The date comes from the meeting, approved in review, and it's shown in the client's own time zone."
           }
         ]
+      }
+    ]
+  },
+  "plugin": {
+    "eyebrow": "Under the loop · The plugin",
+    "title": "One plugin gives every session the same context and rules",
+    "text": "Your work lives in Atlassian, Claude brings the intelligence, and one plugin connects them. Access alone gives Claude your data; the M20 Intelligence plugin tells it how the work is organized and what it may do. It's also where most learnings land.",
+    "deployLabel": "Deployed to everyone",
+    "deploy": [
+      {
+        "icon": "gear",
+        "title": "Required",
+        "text": "Set to Required in Claude's organization settings: pre-installed and always on, so nobody can switch it off."
+      },
+      {
+        "icon": "globe-nodes",
+        "title": "Atlassian MCP built in",
+        "text": "Bundled with the plugin and running on each person's own Jira and Confluence permissions."
+      },
+      {
+        "icon": "sync",
+        "title": "Versioned in GitHub",
+        "text": "Every push ships a new version to the whole team, so a learning applied today is in tomorrow's sessions."
+      }
+    ],
+    "modelLabel": "A data model Claude reads, not guesses",
+    "modelText": "Modelled on the map our plugin runs on today, with sample project keys.",
+    "modelTag": "Illustrative example",
+    "entityLabel": "Entity",
+    "whereLabel": "Where",
+    "roleLabel": "Role",
+    "entities": [
+      {
+        "entity": "Client record",
+        "where": "Jira CRM, issue type Client",
+        "role": "The anchor, one per client. Its key, such as CRM-12, is the client's identity."
+      },
+      {
+        "entity": "Client page",
+        "where": "Confluence, Clients space, one page per client",
+        "role": "Narrative and contacts. Linked from the client record's Page field."
+      },
+      {
+        "entity": "Assets object",
+        "where": "Assets, Clients object type",
+        "role": "The system-of-record object. Linked from the client record's Asset field."
+      },
+      {
+        "entity": "Delivery project",
+        "where": "Jira, one per client, such as NOVA",
+        "role": "Where the work happens."
+      },
+      {
+        "entity": "Deal",
+        "where": "Jira CRM, issue type Deal",
+        "role": "A sales engagement. Links a client to delivery work."
+      },
+      {
+        "entity": "Shared project",
+        "where": "Jira OPS, FIN, LEGAL",
+        "role": "Holds items for many clients."
+      }
+    ],
+    "modelPoints": [
+      {
+        "title": "Every entity mapped",
+        "text": "Where each record lives and how it links to the rest."
+      },
+      {
+        "title": "Rules, not guesses",
+        "text": "Claude works out which client or project a ticket belongs to from these rules, and asks only when they can't decide. It never follows links across unrelated records, so client data doesn't mix."
+      },
+      {
+        "title": "Built from your own setup",
+        "text": "For a client, we build the same map from their own Jira projects and Confluence spaces."
+      }
+    ],
+    "rulesLabel": "Guardrails, written as plain-language rules",
+    "rulesText": "The plugin's rules load into every session. They keep Claude to what a person could do, on records it has actually read.",
+    "rules": [
+      {
+        "title": "Their access only",
+        "short": "Exactly their permissions",
+        "text": "The Atlassian tools act as the signed-in person, with exactly their Jira and Confluence permissions. No pasted tokens, no scraping."
+      },
+      {
+        "title": "Reads, then answers",
+        "short": "Cites what it used",
+        "text": "Answers come from what the tools return, with the ticket keys and page links Claude used, and it says when a search came back empty instead of guessing."
+      },
+      {
+        "title": "Writes need a yes",
+        "short": "A person approves changes",
+        "text": "In a chat, Claude shows exactly what it will create or change and waits for confirmation. Bulk changes are listed first and applied after one approval."
+      },
+      {
+        "title": "Jobs only report",
+        "short": "Scheduled runs don't edit",
+        "text": "A scheduled job publishes its report and recommends the rest. It never edits, moves or comments on tickets by itself."
+      }
+    ],
+    "rulesNote": "These are four of the many rules in our plugin."
+  },
+  "code": {
+    "eyebrow": "Under the loop · Claude Code",
+    "title": "Developers hand Claude Code a Jira ticket",
+    "text": "Coding sessions are part of the same platform. Claude Code starts from the ticket and its links, and every change is tracked back in Jira.",
+    "stepLabel": "Step",
+    "steps": [
+      {
+        "title": "Jira ticket",
+        "text": "Work is captured as a ticket, as it is today."
+      },
+      {
+        "title": "Claude Code",
+        "text": "A developer says “work on this ticket”."
+      },
+      {
+        "title": "Full context",
+        "text": "The Atlassian MCP and the Teamwork Graph CLI pass in the ticket and everything it links to."
+      },
+      {
+        "title": "Change and update",
+        "text": "Claude Code builds the change and updates the ticket."
+      }
+    ],
+    "benefits": [
+      {
+        "icon": "chat",
+        "title": "Simpler prompts",
+        "text": "The full ticket goes into Claude Code, so developers don't retype it."
+      },
+      {
+        "icon": "bolt",
+        "title": "Fewer input tokens",
+        "text": "The Teamwork Graph CLI passes curated, AI-ready context instead of raw app payloads."
+      },
+      {
+        "icon": "checklist",
+        "title": "Better Jira governance",
+        "text": "Every code change updates its ticket, or files one if there isn't one yet."
+      }
+    ],
+    "demosLabel": "Watch the demos",
+    "demos": [
+      {
+        "title": "How Teamwork Graph saves agent tokens",
+        "href": "https://www.youtube.com/watch?v=tcYIv-XR6aE",
+        "length": "5 min",
+        "source": "YouTube",
+        "text": "How graph context improves an agent's plan and cuts tokens."
+      },
+      {
+        "title": "Transforming the SDLC with the Teamwork Collection",
+        "href": "https://www.loom.com/share/f16efedcb47342c5bc8aa366d19792a8",
+        "length": "13 min",
+        "source": "Loom",
+        "text": "An end-to-end Jira, Confluence, Loom and Rovo workflow."
+      },
+      {
+        "title": "Video to pull request with Loom",
+        "href": "https://www.loom.com/share/b077156937a84d788a55947f9b031f61",
+        "length": "3 min",
+        "source": "Loom",
+        "text": "Loom bug reports speed up Jira intake and resolution."
       }
     ]
   },

@@ -2061,6 +2061,14 @@ content:
                     label: Pause
                     type: string
                     required: true
+                  - name: mute
+                    label: Mute
+                    type: string
+                    required: true
+                  - name: unmute
+                    label: Sound on
+                    type: string
+                    required: true
                   - name: seek
                     label: Seek bar
                     type: string
@@ -2410,10 +2418,19 @@ content:
                     label: Highlight (dark)
                     type: boolean
                     description: "Shows this layer on ink, like the context layer."
+                  - name: note
+                    label: Note
+                    type: text
+                    required: false
                   - name: items
                     label: Items
                     type: string
                     list: true
+              - name: flow
+                label: Flow note
+                type: text
+                required: true
+                description: "Under the layers: how context and actions move between them."
           - name: queue
             label: "02 · Learning queue"
             type: object
@@ -2670,6 +2687,19 @@ content:
                     label: Where it landed
                     type: string
                     list: true
+                  - name: outcome
+                    label: Why it matters
+                    type: object
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: false
+                      - name: text
+                        label: Text
+                        type: text
+                        required: false
+                    description: Optional. Leave both empty to hide it.
                   - name: steps
                     label: Steps
                     type: object
@@ -2683,6 +2713,266 @@ content:
                         label: Text
                         type: text
                         required: true
+          - name: plugin
+            label: "Under the loop: the plugin"
+            type: object
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+                required: true
+                description: Small uppercase label above the heading.
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: deployLabel
+                label: Deployment label
+                type: string
+                required: true
+              - name: deploy
+                label: Deployment
+                type: object
+                list: true
+                fields:
+                  - name: icon
+                    label: Icon
+                    type: select
+                    description: "Icons live in cms/icons/ — ask a developer to add a new one."
+                    required: true
+                    options:
+                      values:
+                        - alert
+                        - bolt
+                        - calendar-check
+                        - chat
+                        - checklist
+                        - cloud-bolt
+                        - cycle
+                        - document-clock
+                        - gear
+                        - globe
+                        - globe-nodes
+                        - invoice
+                        - invoice-overdue
+                        - layers
+                        - org-chart
+                        - org-chart-small
+                        - price-tag
+                        - search
+                        - sparkles
+                        - sync
+                        - team-add
+                        - team-flag
+                        - team-partner
+                        - ticket
+                        - window
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+              - name: modelLabel
+                label: Data model label
+                type: string
+                required: true
+              - name: modelText
+                label: Data model text
+                type: text
+                required: true
+              - name: modelTag
+                label: Data model tag
+                type: string
+                required: true
+                description: e.g. Illustrative example.
+              - name: entityLabel
+                label: Entity column
+                type: string
+                required: true
+              - name: whereLabel
+                label: Where column
+                type: string
+                required: true
+              - name: roleLabel
+                label: Role column
+                type: string
+                required: true
+              - name: entities
+                label: Entities
+                type: object
+                list: true
+                fields:
+                  - name: entity
+                    label: Entity
+                    type: string
+                    required: true
+                  - name: where
+                    label: Where
+                    type: string
+                    required: true
+                  - name: role
+                    label: Role
+                    type: text
+                    required: true
+              - name: modelPoints
+                label: Data model points
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+              - name: rulesLabel
+                label: Guardrails label
+                type: string
+                required: true
+              - name: rulesText
+                label: Guardrails text
+                type: text
+                required: true
+              - name: rules
+                label: Guardrails
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
+                  - name: short
+                    label: In short
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+              - name: rulesNote
+                label: Guardrails note
+                type: text
+                required: true
+          - name: code
+            label: "Under the loop: Claude Code"
+            type: object
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+                required: true
+                description: Small uppercase label above the heading.
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: stepLabel
+                label: Step label
+                type: string
+                required: true
+                description: Shown before each step number.
+              - name: steps
+                label: Steps
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+              - name: benefits
+                label: Benefits
+                type: object
+                list: true
+                fields:
+                  - name: icon
+                    label: Icon
+                    type: select
+                    description: "Icons live in cms/icons/ — ask a developer to add a new one."
+                    required: true
+                    options:
+                      values:
+                        - alert
+                        - bolt
+                        - calendar-check
+                        - chat
+                        - checklist
+                        - cloud-bolt
+                        - cycle
+                        - document-clock
+                        - gear
+                        - globe
+                        - globe-nodes
+                        - invoice
+                        - invoice-overdue
+                        - layers
+                        - org-chart
+                        - org-chart-small
+                        - price-tag
+                        - search
+                        - sparkles
+                        - sync
+                        - team-add
+                        - team-flag
+                        - team-partner
+                        - ticket
+                        - window
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+              - name: demosLabel
+                label: Demos label
+                type: string
+                required: true
+              - name: demos
+                label: Demos
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A full https:// URL. Opens in a new tab."
+                  - name: length
+                    label: "Length, e.g. 5 min"
+                    type: string
+                    required: true
+                  - name: source
+                    label: "Source, e.g. Atlassian on YouTube"
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
           - name: cta
             label: Closing call to action
             type: object
