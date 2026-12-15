@@ -40,7 +40,6 @@
   "video": {
     "eyebrow": "Watch the walkthrough",
     "title": "See the loop in five minutes",
-    "intro": "The video moves quickly, so it starts at 0.75× speed, about 5 minutes in all. Pause it whenever you like, change the speed from the bottom-right corner of the player, or skip to one of the four parts below. Everything the video shows is also written out on this page.",
     "label": "One learning loop: a walkthrough of how M20's agents learn",
     "file": "/assets/video/one-learning-loop.mp4",
     "poster": "/assets/video/one-learning-loop-poster.jpg",

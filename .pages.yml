@@ -2014,10 +2014,6 @@ content:
                 label: Heading
                 type: string
                 required: true
-              - name: intro
-                label: Intro
-                type: text
-                required: true
               - name: label
                 label: Video description
                 type: string

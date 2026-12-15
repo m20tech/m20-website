@@ -483,7 +483,6 @@ const pages = [
       object("video", "Walkthrough video", [
         eyebrow(),
         string("title", "Heading"),
-        text("intro", "Intro"),
         string("label", "Video description", { description: "Read out by screen readers." }),
         image("file", "Video file", { description: "An MP4 (H.264) under 25 MB, in assets/video/.", options: { extensions: ["mp4"] } }),
         image("poster", "Poster image", { description: "Shown before the video plays. A 1280×720 JPG." }),
