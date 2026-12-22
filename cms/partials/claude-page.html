@@ -154,7 +154,10 @@
           <h3>[[ title ]]</h3>
           <ul>
             [[#each parts]]
-            <li>[[#if logo]]<img src="[[ logo ]]" alt="[[ name ]]">[[else]][[ name ]][[/if]][[#if sub]]<small>[[ sub ]]</small>[[/if]]</li>
+            <li>
+              [[#if logo]]<img src="[[ logo ]]" alt="" width="32" height="32">[[/if]]
+              <span>[[ name ]][[#if sub]]<small>[[ sub ]]</small>[[/if]]</span>
+            </li>
             [[/each]]
           </ul>
         </div>

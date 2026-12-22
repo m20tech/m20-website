@@ -192,7 +192,7 @@ const claudeFields = () => [
         string("title", "Title"), boolean("main", "Highlight this layer"), boolean("wide", "Wide tiles"),
         list("parts", "Tiles", [
           string("name", "Name"), string("sub", "Small text", opt),
-          image("logo", "Logo", { ...opt, description: "Official product logo. Shown instead of the name." }),
+          image("logo", "Logo", { ...opt, description: "Official product mark (no wordmark). Shown with the name." }),
         ]),
       ]),
       string("up", "Upward arrow label"), string("down", "Downward arrow label"),

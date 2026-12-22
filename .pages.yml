@@ -1357,7 +1357,7 @@ content:
                             label: Logo
                             type: image
                             required: false
-                            description: Official product logo. Shown instead of the name.
+                            description: Official product mark (no wordmark). Shown with the name.
                   - name: up
                     label: Upward arrow label
                     type: string
@@ -1946,7 +1946,7 @@ content:
                             label: Logo
                             type: image
                             required: false
-                            description: Official product logo. Shown instead of the name.
+                            description: Official product mark (no wordmark). Shown with the name.
                   - name: up
                     label: Upward arrow label
                     type: string
@@ -2535,7 +2535,7 @@ content:
                             label: Logo
                             type: image
                             required: false
-                            description: Official product logo. Shown instead of the name.
+                            description: Official product mark (no wordmark). Shown with the name.
                   - name: up
                     label: Upward arrow label
                     type: string
@@ -3124,7 +3124,7 @@ content:
                             label: Logo
                             type: image
                             required: false
-                            description: Official product logo. Shown instead of the name.
+                            description: Official product mark (no wordmark). Shown with the name.
                   - name: up
                     label: Upward arrow label
                     type: string

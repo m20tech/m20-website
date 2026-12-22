@@ -93,27 +93,27 @@
             {
               "name": "Claude app",
               "sub": "",
-              "logo": ""
+              "logo": "/assets/technology/claude.svg"
             },
             {
               "name": "Claude Code",
               "sub": "",
-              "logo": ""
+              "logo": "/assets/technology/claude-code.svg"
             },
             {
               "name": "Claude models",
               "sub": "",
-              "logo": ""
+              "logo": "/assets/technology/anthropic.svg"
             },
             {
               "name": "Gemini",
               "sub": "",
-              "logo": ""
+              "logo": "/assets/technology/gemini.svg"
             },
             {
               "name": "GPT",
               "sub": "",
-              "logo": ""
+              "logo": "/assets/technology/openai.svg"
             }
           ]
         },
@@ -125,7 +125,7 @@
             {
               "name": "M20 Claude plugin",
               "sub": "Your data model, rules and workflows",
-              "logo": ""
+              "logo": "/assets/artwork/app-icons/m20-intelligence.svg"
             },
             {
               "name": "Guardrails",
@@ -147,12 +147,12 @@
             {
               "name": "Atlassian Teamwork Graph",
               "sub": "People, work and knowledge across Atlassian, Google and Slack",
-              "logo": ""
+              "logo": "/assets/products/atlassian-mark.svg"
             },
             {
               "name": "Model Context Protocol",
               "sub": "Atlassian Remote MCP plus Google and Slack servers",
-              "logo": ""
+              "logo": "/assets/technology/model-context-protocol.svg"
             }
           ]
         },
@@ -164,42 +164,47 @@
             {
               "name": "Jira",
               "sub": "",
-              "logo": "/assets/products/jira.svg"
+              "logo": "/assets/products/jira-mark.svg"
             },
             {
               "name": "Confluence",
               "sub": "",
-              "logo": "/assets/products/confluence.svg"
+              "logo": "/assets/products/confluence-mark.svg"
             },
             {
               "name": "Loom",
               "sub": "",
-              "logo": ""
+              "logo": "/assets/products/loom-mark.svg"
             },
             {
               "name": "Gmail",
               "sub": "",
-              "logo": ""
+              "logo": "/assets/technology/gmail.svg"
             },
             {
               "name": "Drive",
               "sub": "",
-              "logo": ""
+              "logo": "/assets/technology/google-drive.svg"
             },
             {
               "name": "Calendar",
               "sub": "",
-              "logo": ""
+              "logo": "/assets/technology/google-calendar.svg"
+            },
+            {
+              "name": "Docs",
+              "sub": "",
+              "logo": "/assets/technology/google-docs.svg"
             },
             {
               "name": "Slack",
               "sub": "",
-              "logo": ""
+              "logo": "/assets/technology/slack.svg"
             },
             {
               "name": "GitHub",
               "sub": "",
-              "logo": ""
+              "logo": "/assets/technology/github.svg"
             }
           ]
         }
