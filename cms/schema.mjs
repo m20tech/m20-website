@@ -146,11 +146,14 @@ const claudeExample = () => object("example", "Example conversation", [
   string("sources", "Sources line", opt),
   text("note", "Note under the reply"),
 ], opt);
+const claudeCrumbs = () => list("crumbs", "Breadcrumb", [
+  string("label", "Label"),
+  string("href", "Link", { ...opt, description: "Leave empty for the page you're on." }),
+]);
 const claudeFields = () => [
   seo(),
+  claudeCrumbs(),
   object("hero", "Hero", [
-    string("eyebrow", "Eyebrow", opt),
-    string("current", "Breadcrumb name", { ...opt, description: "This page's name in the breadcrumb. Leave empty on the hub." }),
     string("title", "Heading"),
     text("intro", "Intro"),
     link("button", "Main button"),
@@ -162,7 +165,7 @@ const claudeFields = () => [
     block("columns", "Columns", [...claudeHead(), claudeExample(), list("items", "Columns", [
       string("title", "Title"), text("text", "Text", opt), strings("points", "Checklist", opt),
     ])]),
-    block("steps", "Steps", [...claudeHead(), claudeExample(), claudeItems("Steps")]),
+    block("steps", "Steps", [...claudeHead(), string("stepLabel", "Word before the step number"), claudeExample(), claudeItems("Steps")]),
     block("links", "Linked rows", [...claudeHead(),
       boolean("split", "Heading beside the rows"),
       list("items", "Rows", [
@@ -392,6 +395,7 @@ const pages = [
     path: "content/pages/claude-walkthrough.json",
     fields: [
       seo(),
+      claudeCrumbs(),
       object("intro", "Intro", [string("title", "Heading"), text("text", "Text")]),
       object("controls", "Buttons and labels", [
         string("stepsLabel", "Step list label"),

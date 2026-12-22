@@ -50,10 +50,14 @@
     .wt-out { min-height: 172px; }
     .wt-in { display: grid; gap: 14px; animation: wt-in .4s cubic-bezier(.16,1,.3,1); }
     .wt-note { display: flex; gap: 10px; margin: 0; font-size: 16px; line-height: 1.5; color: #EDE7DE; }
-    .wt-mark { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background-repeat: no-repeat; background-position: center; background-size: 14px 14px; }
-    .wt-mark[data-mark="pass"] { background-color: #2F9460; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
-    .wt-mark[data-mark="hold"] { background-color: #E8A04C; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2314171C' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M12 4.5v9M12 19v.2'/%3E%3C/svg%3E"); }
-    .wt-mark[data-mark="stop"] { background-color: #E0533F; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E"); }
+    .wt-mark { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .wt-mark circle { stroke: none; }
+    .wt-mark path { display: none; }
+    .wt-mark[data-mark="pass"] circle { fill: #2F9460; }
+    .wt-mark[data-mark="hold"] circle { fill: #E8A04C; }
+    .wt-mark[data-mark="stop"] circle { fill: #E0533F; }
+    .wt-mark[data-mark="hold"] { stroke: #14171C; }
+    .wt-mark[data-mark="pass"] .g-pass, .wt-mark[data-mark="hold"] .g-hold, .wt-mark[data-mark="stop"] .g-stop { display: block; }
 
     /* The loop */
     .wt-loop { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: clamp(24px,3.4vw,44px); align-items: start; }
@@ -124,7 +128,7 @@
     <div class="cl-wrap">
       <div class="wt-top">
         <div>
-          <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/ai">AI</a> / <a href="/claude">Claude on Atlassian</a> / <span aria-current="page">Walkthrough</span></nav>
+          [[> claude-crumbs]]
           <h1>[[ intro.title ]]</h1>
         </div>
         <p>[[ intro.text ]]</p>
@@ -186,7 +190,7 @@
                   <sc-if value="{{ picks['[[ id ]]'] === [[ @index ]] }}">
                     <div class="wt-in">
                       <p class="cl-reply">[[ reply ]][[#if sources]]<span>[[ sources ]]</span>[[/if]]</p>
-                      <p class="wt-note"><i class="wt-mark" data-mark="[[ mark ]]" aria-hidden="true"></i><span>[[ note ]]</span></p>
+                      <p class="wt-note"><svg class="wt-mark" viewBox="0 0 24 24" data-mark="[[ mark ]]" aria-hidden="true"><circle cx="12" cy="12" r="12"></circle><path class="g-pass" d="M7 12.4l3.4 3.4L17 9"></path><path class="g-hold" d="M12 6.5v6.5M12 17v.1"></path><path class="g-stop" d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"></path></svg><span>[[ note ]]</span></p>
                     </div>
                   </sc-if>
                   [[/each]]
@@ -251,7 +255,7 @@
                   <sc-if value="{{ show === 'check-[[ @index ]]' }}">
                     <div class="wt-scene">
                       <dl class="wt-card"><div><dt>[[ loop.capture.lessonLabel ]]</dt><dd>[[ captured ]]</dd></div></dl>
-                      <p class="wt-verdict"><i class="wt-mark" data-mark="{{ verdictMark }}" aria-hidden="true"></i>{{ verdict }}</p>
+                      <p class="wt-verdict"><svg class="wt-mark" viewBox="0 0 24 24" data-mark="{{ verdictMark }}" aria-hidden="true"><circle cx="12" cy="12" r="12"></circle><path class="g-pass" d="M7 12.4l3.4 3.4L17 9"></path><path class="g-hold" d="M12 6.5v6.5M12 17v.1"></path><path class="g-stop" d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"></path></svg>{{ verdict }}</p>
                       <p class="wt-why" aria-live="polite">{{ why }}</p>
                       <sc-if value="{{ needsPerson }}">
                         <div class="wt-choices">
@@ -297,7 +301,7 @@
                   <sc-if value="{{ picks['[[ id ]]'] === [[ @index ]] }}">
                     <div class="wt-in">
                       <p class="cl-reply">[[ reply ]][[#if sources]]<span>[[ sources ]]</span>[[/if]]</p>
-                      <p class="wt-note"><i class="wt-mark" data-mark="[[ mark ]]" aria-hidden="true"></i><span>[[ note ]]</span></p>
+                      <p class="wt-note"><svg class="wt-mark" viewBox="0 0 24 24" data-mark="[[ mark ]]" aria-hidden="true"><circle cx="12" cy="12" r="12"></circle><path class="g-pass" d="M7 12.4l3.4 3.4L17 9"></path><path class="g-hold" d="M12 6.5v6.5M12 17v.1"></path><path class="g-stop" d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"></path></svg><span>[[ note ]]</span></p>
                     </div>
                   </sc-if>
                   [[/each]]
@@ -363,13 +367,13 @@ class Component extends DCLogic {
     if (n < 0 || n >= this.steps.length) return;
     this.setState({ ...extra, n }, () => {
       history.replaceState(null, "", "#" + this.steps[n].id);
-      requestAnimationFrame(() => {
+      setTimeout(() => {
         const h = document.querySelector("#stage .wt-h");
         if (h) h.focus({ preventScroll: true });
         const stage = document.getElementById("stage");
         const top = stage ? stage.getBoundingClientRect().top : 0;
         if (top < 76 || top > window.innerHeight * 0.6) window.scrollTo({ top: window.scrollY + top - 92 });
-      });
+      }, 0);
     });
   }
   fromHash() {

@@ -3,13 +3,8 @@
     <div class="cl-cover"><img src="[[ hero.cover ]]" alt="" width="1200" height="630"></div>
     [[/if]]
     <div class="cl-wrap">
-      [[#if hero.current]]
-      <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/ai">AI</a> / <a href="/claude">Claude on Atlassian</a> / <span aria-current="page">[[ hero.current ]]</span></nav>
-      [[/if]]
+      [[> claude-crumbs]]
       <div class="cl-hero-text">
-        [[#if hero.eyebrow]]
-        <p class="cl-kicker">[[ hero.eyebrow ]]</p>
-        [[/if]]
         <h1>[[ hero.title ]]</h1>
         <p class="cl-hero-intro">[[ hero.intro ]]</p>
         <div class="cl-actions">
@@ -73,7 +68,7 @@
       <ol class="cl-body cl-steps" style="margin-top:clamp(32px,4vw,48px);">
         [[#each items]]
         <li class="cl-step">
-          <span class="cl-step-n">Step [[ @number ]]</span>
+          <span class="cl-step-n">[[ stepLabel ]] [[ @number ]]</span>
           <span class="cl-step-t">[[ title ]]</span>
           <span class="cl-step-x">[[ text ]]</span>
         </li>

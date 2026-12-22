@@ -5,6 +5,20 @@
     "image": "/assets/artwork/covers/claude-context-layer.png",
     "noindex": false
   },
+  "crumbs": [
+    {
+      "label": "AI",
+      "href": "/ai"
+    },
+    {
+      "label": "Claude on Atlassian",
+      "href": "/claude"
+    },
+    {
+      "label": "Walkthrough",
+      "href": ""
+    }
+  ],
   "intro": {
     "title": "Claude on Atlassian, step by step",
     "text": "Ten short steps in three parts. Every name, ticket and answer here is made up."

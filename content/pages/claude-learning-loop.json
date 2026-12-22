@@ -5,9 +5,21 @@
     "image": "/assets/artwork/covers/meetings-to-status.png",
     "noindex": false
   },
+  "crumbs": [
+    {
+      "label": "AI",
+      "href": "/ai"
+    },
+    {
+      "label": "Claude on Atlassian",
+      "href": "/claude"
+    },
+    {
+      "label": "Learning loop",
+      "href": ""
+    }
+  ],
   "hero": {
-    "eyebrow": "",
-    "current": "Learning loop",
     "title": "Status that stays current. Agents that keep getting better.",
     "intro": "Your meetings update the records your reports draw on, and every correction your team makes teaches the agents for next time.",
     "button": {
@@ -49,6 +61,7 @@
     },
     {
       "_block": "steps",
+      "stepLabel": "Step",
       "anchor": "status",
       "ground": "ink",
       "eyebrow": "",
@@ -75,6 +88,7 @@
     },
     {
       "_block": "steps",
+      "stepLabel": "Step",
       "anchor": "learning",
       "ground": "paper-alt",
       "eyebrow": "",

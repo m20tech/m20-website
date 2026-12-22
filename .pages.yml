@@ -870,19 +870,24 @@ content:
                 label: Hide from search engines
                 type: boolean
                 description: Adds noindex and leaves the page out of sitemap.xml.
+          - name: crumbs
+            label: Breadcrumb
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: href
+                label: Link
+                type: string
+                required: false
+                description: "Leave empty for the page you're on."
           - name: hero
             label: Hero
             type: object
             fields:
-              - name: eyebrow
-                label: Eyebrow
-                type: string
-                required: false
-              - name: current
-                label: Breadcrumb name
-                type: string
-                required: false
-                description: "This page's name in the breadcrumb. Leave empty on the hub."
               - name: title
                 label: Heading
                 type: string
@@ -1044,6 +1049,10 @@ content:
                     label: Text
                     type: text
                     required: false
+                  - name: stepLabel
+                    label: Word before the step number
+                    type: string
+                    required: true
                   - name: example
                     label: Example conversation
                     type: object
@@ -1450,19 +1459,24 @@ content:
                 label: Hide from search engines
                 type: boolean
                 description: Adds noindex and leaves the page out of sitemap.xml.
+          - name: crumbs
+            label: Breadcrumb
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: href
+                label: Link
+                type: string
+                required: false
+                description: "Leave empty for the page you're on."
           - name: hero
             label: Hero
             type: object
             fields:
-              - name: eyebrow
-                label: Eyebrow
-                type: string
-                required: false
-              - name: current
-                label: Breadcrumb name
-                type: string
-                required: false
-                description: "This page's name in the breadcrumb. Leave empty on the hub."
               - name: title
                 label: Heading
                 type: string
@@ -1624,6 +1638,10 @@ content:
                     label: Text
                     type: text
                     required: false
+                  - name: stepLabel
+                    label: Word before the step number
+                    type: string
+                    required: true
                   - name: example
                     label: Example conversation
                     type: object
@@ -2030,19 +2048,24 @@ content:
                 label: Hide from search engines
                 type: boolean
                 description: Adds noindex and leaves the page out of sitemap.xml.
+          - name: crumbs
+            label: Breadcrumb
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: href
+                label: Link
+                type: string
+                required: false
+                description: "Leave empty for the page you're on."
           - name: hero
             label: Hero
             type: object
             fields:
-              - name: eyebrow
-                label: Eyebrow
-                type: string
-                required: false
-              - name: current
-                label: Breadcrumb name
-                type: string
-                required: false
-                description: "This page's name in the breadcrumb. Leave empty on the hub."
               - name: title
                 label: Heading
                 type: string
@@ -2204,6 +2227,10 @@ content:
                     label: Text
                     type: text
                     required: false
+                  - name: stepLabel
+                    label: Word before the step number
+                    type: string
+                    required: true
                   - name: example
                     label: Example conversation
                     type: object
@@ -2610,19 +2637,24 @@ content:
                 label: Hide from search engines
                 type: boolean
                 description: Adds noindex and leaves the page out of sitemap.xml.
+          - name: crumbs
+            label: Breadcrumb
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: href
+                label: Link
+                type: string
+                required: false
+                description: "Leave empty for the page you're on."
           - name: hero
             label: Hero
             type: object
             fields:
-              - name: eyebrow
-                label: Eyebrow
-                type: string
-                required: false
-              - name: current
-                label: Breadcrumb name
-                type: string
-                required: false
-                description: "This page's name in the breadcrumb. Leave empty on the hub."
               - name: title
                 label: Heading
                 type: string
@@ -2784,6 +2816,10 @@ content:
                     label: Text
                     type: text
                     required: false
+                  - name: stepLabel
+                    label: Word before the step number
+                    type: string
+                    required: true
                   - name: example
                     label: Example conversation
                     type: object
@@ -3190,6 +3226,20 @@ content:
                 label: Hide from search engines
                 type: boolean
                 description: Adds noindex and leaves the page out of sitemap.xml.
+          - name: crumbs
+            label: Breadcrumb
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: href
+                label: Link
+                type: string
+                required: false
+                description: "Leave empty for the page you're on."
           - name: intro
             label: Intro
             type: object

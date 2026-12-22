@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 </helmet>
 <header style="position:sticky;top:0;z-index:50;background:rgba(250,247,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid #E4DCD3;">
-  <div style="max-width:1180px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px);display:flex;align-items:center;gap:28px;min-height:76px;">
+  <div style="max-width:1180px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px);display:flex;align-items:center;gap:clamp(18px,2.4vw,28px);min-height:76px;">
     <a href="/" aria-label="M20 Technology — home" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;">
       <img src="[[ logo ]]" alt="[[ logoAlt ]]" style="width:42px;height:auto;display:block;">
       <span style="display:flex;flex-direction:column;line-height:1;">
@@ -24,7 +24,7 @@
 
     <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
       <nav aria-label="Primary" style="margin-left:auto;">
-        <ul style="display:flex;gap:30px;list-style:none;margin:0;padding:0;">
+        <ul style="display:flex;gap:clamp(16px,2.4vw,30px);list-style:none;margin:0;padding:0;">
           <li style="position:relative;display:inline-flex;flex-direction:column;align-items:center;">
             <a href="/" style="font:600 15px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;padding:8px 2px;">[[ nav.home ]]</a>
             <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:2px;right:2px;bottom:4px;height:2px;background:#C0392B;"></span></sc-if>
@@ -80,7 +80,7 @@
         </ul>
       </nav>
 
-      <a href="/contact" style="min-height:34px;padding:7px 20px;font:600 15px 'Source Sans 3', system-ui, sans-serif;letter-spacing:.02em;border-radius:999px;background:#C0392B;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;" style-hover="background:#96271C;box-shadow:0 8px 24px rgba(192,57,43,.28);">[[ cta ]]</a>
+      <a href="/contact" style="white-space:nowrap;min-height:34px;padding:7px 20px;font:600 15px 'Source Sans 3', system-ui, sans-serif;letter-spacing:.02em;border-radius:999px;background:#C0392B;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;" style-hover="background:#96271C;box-shadow:0 8px 24px rgba(192,57,43,.28);">[[ cta ]]</a>
     </sc-if>
 
     <sc-if value="{{ !isDesktop }}" hint-placeholder-val="{{ false }}">

@@ -5,9 +5,21 @@
     "image": "/assets/artwork/covers/org-wide-plugin.png",
     "noindex": false
   },
+  "crumbs": [
+    {
+      "label": "AI",
+      "href": "/ai"
+    },
+    {
+      "label": "Claude on Atlassian",
+      "href": "/claude"
+    },
+    {
+      "label": "Org-wide plugin",
+      "href": ""
+    }
+  ],
   "hero": {
-    "eyebrow": "",
-    "current": "Org-wide plugin",
     "title": "Context and guardrails, deployed to everyone",
     "intro": "Claude learns how your Jira and Confluence are organized, stays inside each person's permissions, and works the same way for your whole team.",
     "button": {

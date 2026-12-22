@@ -5,9 +5,17 @@
     "image": "/assets/artwork/covers/claude-context-layer.png",
     "noindex": false
   },
+  "crumbs": [
+    {
+      "label": "AI",
+      "href": "/ai"
+    },
+    {
+      "label": "Claude on Atlassian",
+      "href": ""
+    }
+  ],
   "hero": {
-    "eyebrow": "AI · Claude on Atlassian",
-    "current": "",
     "title": "Use Claude over your Atlassian data",
     "intro": "Three ways to put Claude to work across Jira, Confluence and Claude Code, built on a context layer that knows how your work is organized.",
     "button": {

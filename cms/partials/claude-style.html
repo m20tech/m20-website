@@ -10,6 +10,7 @@
     .cl-page [data-ground="ink"] :focus-visible, .cl-hero :focus-visible { outline-color: #E8A04C; }
     .cl-wrap { max-width: 1180px; margin-inline: auto; padding-inline: clamp(20px,4vw,48px); box-sizing: border-box; }
     .cl-page h1, .cl-page h2, .cl-page h3 { text-wrap: balance; letter-spacing: -0.01em; }
+    .cl-page p, .cl-page li, .cl-page dd { text-wrap: pretty; }
 
     .cl-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; box-sizing: border-box; padding: 8px 20px;
       border: 2px solid transparent; border-radius: 999px; font: 600 15px/1.25 'Source Sans 3', system-ui, sans-serif; letter-spacing: .02em; cursor: pointer;
@@ -57,7 +58,8 @@
     .cl-split h2 { font-size: clamp(28px,3.6vw,42px); }
 
     /* Open columns under a rule */
-    .cl-columns { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); gap: 32px clamp(28px,4vw,56px); }
+    .cl-columns { display: grid; grid-template-columns: minmax(0,1fr); gap: 32px clamp(24px,4vw,56px); }
+    @media (min-width: 700px) { .cl-columns { grid-template-columns: repeat(3,minmax(0,1fr)); } }
     .cl-column { border-top: 1px solid var(--rule); padding-top: 20px; }
     .cl-column h3 { font: 600 22px/1.25 'Source Serif 4', Georgia, serif; margin: 0 0 12px; }
     .cl-column p { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--muted); }
