@@ -15,39 +15,66 @@
   <script src="/image-slot.js"></script>
 [[> claude-style]]
   <style>
-    .wt { background: #14171C; color: #fff; padding-block: clamp(28px,3.4vw,44px) clamp(36px,4.5vw,52px); }
-    .wt-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 32px; margin-bottom: clamp(22px,2.6vw,32px); }
-    .wt-top .cl-crumb { margin: 0 0 10px; }
-    .wt-top h1 { font: 700 clamp(30px,3.8vw,44px)/1.14 'Source Serif 4', Georgia, serif; margin: 0; }
-    .wt-top > p { margin: 0; max-width: 40ch; color: #C9CDD6; font-size: 16.5px; line-height: 1.5; }
-    .wt-grid { display: grid; grid-template-columns: 218px minmax(0,1fr); gap: clamp(24px,3.4vw,48px); align-items: stretch; }
+    .wt { background: #14171C; color: #fff; padding-block: clamp(24px,2.4vw,34px) clamp(36px,4.5vw,56px); }
+    .wt .cl-crumb { margin: 0 0 10px; }
+    .wt h1 { font: 700 clamp(29px,3.2vw,38px)/1.14 'Source Serif 4', Georgia, serif; margin: 0 0 22px; }
 
-    /* Step list */
-    .wt-part { margin: 0 0 22px; }
-    .wt-part-t { display: flex; align-items: baseline; gap: 9px; margin: 0 0 6px; font: 600 19px/1.3 'Source Serif 4', Georgia, serif; color: #C9CDD6; }
-    .wt-part-t span { font: 600 14px/1.3 'Source Sans 3', system-ui, sans-serif; color: #9AA1AD; }
-    .wt-part[data-on="true"] .wt-part-t { color: #fff; }
-    .wt-part[data-on="true"] .wt-part-t span { color: #E8A04C; }
-    .wt-stops { list-style: none; margin: 0; padding: 0; }
-    .wt-stop { display: block; width: 100%; text-align: left; min-height: 38px; padding: 7px 12px; margin-left: -12px; border: 0; border-radius: 10px; background: none; color: #C9CDD6; font: 500 16px/1.4 'Source Sans 3', system-ui, sans-serif; cursor: pointer; transition: background .18s ease, color .18s ease; }
-    .wt-stop:hover { background: rgba(255,255,255,.07); color: #fff; }
-    .wt-stop[aria-current="step"] { background: #FAF7F4; color: #14171C; font-weight: 600; }
+    /* Parts */
+    .wt-parts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(8px,1.6vw,20px); margin-bottom: 16px; }
+    .wt-part { display: flex; flex-direction: column; justify-content: flex-start; text-align: left; padding: 10px 0 8px; border: 0; border-top: 3px solid rgba(255,255,255,.24); background: none; color: #C9CDD6; cursor: pointer; font: 600 clamp(16px,1.9vw,23px)/1.25 'Source Serif 4', Georgia, serif; transition: border-color .18s ease, color .18s ease; }
+    .wt-part span { display: block; margin-bottom: 3px; font: 600 15px/1.3 'Source Sans 3', system-ui, sans-serif; color: #C9CDD6; }
+    .wt-part:hover { color: #fff; border-color: rgba(255,255,255,.6); }
+    .wt-part[aria-current="step"] { color: #fff; border-color: #E8A04C; }
+    .wt-part[aria-current="step"] span { color: #E8A04C; }
 
-    /* Stage */
-    .wt-stage { min-width: 0; display: flex; flex-direction: column; background: #23282F; border: 1px solid rgba(255,255,255,.08); border-radius: 22px; }
-    .wt-body { flex: 1; padding: clamp(22px,3vw,38px); min-height: 440px; box-sizing: border-box; }
-    .wt-panel { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: clamp(24px,3.4vw,44px); align-items: start; animation: wt-in .45s cubic-bezier(.16,1,.3,1); }
-    .wt-copy h2 { font: 600 clamp(25px,2.7vw,33px)/1.18 'Source Serif 4', Georgia, serif; margin: 0 0 14px; }
+    /* Stage: what it means on paper, what happens on the dark side */
+    .wt-stage { overflow: hidden; background: #23282F; border: 1px solid rgba(255,255,255,.08); border-radius: 22px; }
+    .wt-panel { display: grid; grid-template-columns: minmax(0,37fr) minmax(0,63fr); min-height: 430px; }
+    .wt-copy { background: #FAF7F4; color: #14171C; padding: clamp(24px,3.2vw,42px); }
+    .wt-copy h2 { font: 600 clamp(26px,2.8vw,35px)/1.18 'Source Serif 4', Georgia, serif; margin: 0 0 16px; }
     .wt-h:focus { outline: none; }
-    .wt-copy p { margin: 0; color: #D5D9E1; font-size: 17px; line-height: 1.6; }
-    .wt-scene { display: grid; gap: 16px; align-content: start; }
+    .wt-copy p { margin: 0; color: #5A6270; font-size: 18px; line-height: 1.6; }
+    .wt-copy p + p { margin-top: 16px; padding-top: 16px; border-top: 1px solid #D9CFC4; font-size: 16px; }
+    .wt-scene { display: grid; gap: 16px; align-content: start; min-width: 0; }
+    .wt-panel > .wt-scene { padding: clamp(22px,2.4vw,32px) clamp(24px,3.2vw,42px); }
+    .wt-panel > .wt-copy, .wt-panel > .wt-scene > * { animation: wt-in .45s cubic-bezier(.16,1,.3,1); }
+    .wt-eg { margin: 0; font-size: 15px; color: #C9CDD6; }
+    .wt-records { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.18); }
+    .wt-records li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.18); font-size: 16px; line-height: 1.4; }
+    .wt-records .wt-mark { margin: 0; }
+    .wt-records span:last-child { margin-left: auto; text-align: right; color: #C9CDD6; font-size: 15px; }
+
+    /* Side by side run */
+    .wt-race-top { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 18px 48px; align-items: center; background: #FAF7F4; color: #14171C; padding: clamp(24px,2.8vw,34px) clamp(24px,3.2vw,42px); }
+    .wt-race-top h2 { margin-bottom: 8px; }
+    .wt-race-top.wt-copy p { max-width: 64ch; font-size: 17px; }
+    .wt-race-top .cl-btn { min-height: 44px; min-width: 148px; padding-inline: 26px; }
+    .wt-race { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .wt-run { display: flex; flex-direction: column; gap: 16px; padding: clamp(22px,2.6vw,34px) clamp(24px,3.2vw,42px); min-width: 0; }
+    .wt-run + .wt-run { border-left: 1px solid rgba(255,255,255,.16); }
+    .wt-run h3 { margin: 0; font: 600 21px/1.3 'Source Serif 4', Georgia, serif; }
+    .wt-run h3 span { display: block; font: 600 15px/1.4 'Source Sans 3', system-ui, sans-serif; color: #C9CDD6; }
+    .wt-ask { margin: 0; min-height: 174px; box-sizing: border-box; background: #14171C; border-radius: 14px; padding: 14px 18px; font: 500 15px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .wt-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 16px; line-height: 1.45; color: #EDE7DE; }
+    .wt-log li { display: flex; gap: 11px; transition: opacity .3s ease; }
+    .wt-log li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 8px; border-radius: 50%; background: #9AA1AD; }
+    .wt-log[data-shown="0"] li, .wt-log[data-shown="1"] li:nth-child(n+2), .wt-log[data-shown="2"] li:nth-child(n+3), .wt-log[data-shown="3"] li:nth-child(n+4), .wt-log[data-shown="4"] li:nth-child(n+5), .wt-log[data-shown="5"] li:nth-child(n+6) { visibility: hidden; opacity: 0; }
+    .wt-end { margin: 0; display: flex; gap: 10px; font-size: 16px; line-height: 1.5; transition: opacity .3s ease; }
+    .wt-end[data-on="false"] { visibility: hidden; opacity: 0; }
+    .wt-meters { margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; border-bottom: 1px solid rgba(255,255,255,.18); padding-bottom: 18px; }
+    .wt-meters dt { font-size: 15px; color: #C9CDD6; }
+    .wt-meters dd { margin: 0; font: 600 29px/1.25 'Source Serif 4', Georgia, serif; font-variant-numeric: tabular-nums; }
+    .wt-meters i { display: block; height: 6px; margin-top: 7px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; }
+    .wt-meters b { display: block; height: 100%; border-radius: 999px; background: #9AA1AD; transform-origin: 0 50%; }
+    .wt-run + .wt-run .wt-meters b { background: #E8A04C; }
+    .wt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
     .wt-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .wt-prompt { margin-right: 6px; font-size: 15px; color: #C9CDD6; }
     .wt-choice { min-height: 40px; padding: 7px 18px; border-radius: 999px; border: 2px solid rgba(255,255,255,.6); background: transparent; color: #fff; font: 600 15px/1.3 'Source Sans 3', system-ui, sans-serif; cursor: pointer; transition: background .18s ease, border-color .18s ease; }
     .wt-choice:hover { background: rgba(255,255,255,.12); }
     .wt-choice[aria-pressed="true"] { background: #C0392B; border-color: #C0392B; }
     .cl-page .wt-choice:focus-visible { border-radius: 999px; }
-    .wt-out { min-height: 172px; }
     .wt-in { display: grid; gap: 14px; animation: wt-in .4s cubic-bezier(.16,1,.3,1); }
     .wt-note { display: flex; gap: 10px; margin: 0; font-size: 16px; line-height: 1.5; color: #EDE7DE; }
     .wt-mark { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -60,9 +87,9 @@
     .wt-mark[data-mark="pass"] .g-pass, .wt-mark[data-mark="hold"] .g-hold, .wt-mark[data-mark="stop"] .g-stop { display: block; }
 
     /* The loop */
-    .wt-loop { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: clamp(24px,3.4vw,44px); align-items: start; }
-    .wt-ring { display: block; width: 100%; max-width: 250px; height: auto; margin: 26px auto 0; overflow: visible; }
-    .wt-ring text { font: 600 15px 'Source Sans 3', system-ui, sans-serif; fill: #C9CDD6; }
+    .wt-loop { display: grid; grid-template-columns: 210px minmax(0,1fr); gap: clamp(24px,3vw,38px); align-items: start; }
+    .wt-ring { display: block; width: 100%; height: auto; overflow: visible; }
+    .wt-ring text { font: 600 20px 'Source Sans 3', system-ui, sans-serif; fill: #C9CDD6; }
     .wt-ring .wt-arc { transition: stroke-dashoffset .7s cubic-bezier(.16,1,.3,1); }
     .wt-ring .wt-dot { transform-origin: 130px 130px; transition: transform .7s cubic-bezier(.16,1,.3,1); }
     .wt-node circle { fill: #23282F; stroke: rgba(255,255,255,.45); stroke-width: 2; }
@@ -94,28 +121,23 @@
     .wt-move { margin-left: auto; display: flex; gap: 10px; }
     .wt-move .cl-btn { min-height: 42px; min-width: 92px; }
     .cl-btn:disabled { opacity: .4; cursor: default; }
+    .wt-race-top .cl-btn:disabled, .wt-race-top .cl-btn:disabled:hover { opacity: 1; background: #5A6270; box-shadow: none; }
     .cl-btn-ghost:disabled:hover { background: rgba(20,23,28,.4); }
     @keyframes wt-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-    @media (max-width: 960px) {
-      .wt-grid { grid-template-columns: minmax(0,1fr); }
-      .wt-nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
-      .wt-part { margin: 0; }
-      .wt-part-t { flex-direction: column; gap: 0; margin: 0; padding-top: 10px; border-top: 3px solid rgba(255,255,255,.2); font-size: 17px; }
-      .wt-part[data-on="true"] .wt-part-t { border-color: #E8A04C; }
-      .wt-stops { display: flex; gap: 2px; margin: 2px 0 0 -8px; }
-      .wt-stops li { flex: 0 1 40px; }
-      .wt-stop { margin: 0; min-height: 40px; padding: 0; position: relative; font-size: 0; }
-      .wt-stop::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: rgba(255,255,255,.4); }
-      .wt-stop[aria-current="step"] { background: none; }
-      .wt-stop[aria-current="step"]::before { background: #E8A04C; width: 14px; height: 14px; margin: -7px; }
+    @media (max-width: 1000px) {
+      .wt-loop { grid-template-columns: minmax(0,1fr); }
+      .wt-ring { width: 210px; margin-inline: auto; }
     }
     @media (max-width: 760px) {
-      .wt-panel, .wt-loop { grid-template-columns: minmax(0,1fr); }
-      .wt-ring { max-width: 190px; margin-top: 18px; }
-      .wt-body { min-height: 0; }
-      .wt-move { width: 100%; margin: 0; }
+      .wt-panel, .wt-race, .wt-race-top { grid-template-columns: minmax(0,1fr); min-height: 0; }
+      .wt-run + .wt-run { border-left: 0; border-top: 1px solid rgba(255,255,255,.16); }
+      .wt-ask { min-height: 0; }
+      .wt-log li { transition: none; }
+      .wt-log[data-shown="0"], .wt-end[data-on="false"] { display: none; }
+      .wt-move { width: 100%; margin: 0; flex-wrap: wrap; }
       .wt-move .cl-btn { flex: 1; min-height: 46px; }
+      .wt-move a.cl-btn { flex-basis: 100%; }
     }
   </style>
 </helmet>
@@ -126,107 +148,95 @@
 
   <section class="wt" data-ground="ink">
     <div class="cl-wrap">
-      <div class="wt-top">
-        <div>
-          [[> claude-crumbs]]
-          <h1>[[ intro.title ]]</h1>
-        </div>
-        <p>[[ intro.text ]]</p>
-      </div>
+      [[> claude-crumbs]]
+      <h1>[[ intro.title ]]</h1>
 
-      <div class="wt-grid">
-        <nav class="wt-nav" aria-label="[[ controls.stepsLabel ]]">
-            <div class="wt-part" data-on="{{ part === 'governance' }}">
-              <p class="wt-part-t"><span>[[ governance.label ]]</span>[[ governance.title ]]</p>
-              <ul class="wt-stops">
-              [[#each governance.steps]]
-              <li><button type="button" class="wt-stop" data-id="[[ id ]]" aria-current="{{ current['[[ id ]]'] }}" onClick="{{ go }}">[[ short ]]</button></li>
-              [[/each]]
-              </ul>
-            </div>
-            <div class="wt-part" data-on="{{ part === 'loop' }}">
-              <p class="wt-part-t"><span>[[ loop.label ]]</span>[[ loop.title ]]</p>
-              <ul class="wt-stops">
-              <li><button type="button" class="wt-stop" data-id="[[ loop.notice.id ]]" aria-current="{{ current['[[ loop.notice.id ]]'] }}" onClick="{{ go }}">[[ loop.notice.short ]]</button></li>
-              <li><button type="button" class="wt-stop" data-id="[[ loop.capture.id ]]" aria-current="{{ current['[[ loop.capture.id ]]'] }}" onClick="{{ go }}">[[ loop.capture.short ]]</button></li>
-              <li><button type="button" class="wt-stop" data-id="[[ loop.check.id ]]" aria-current="{{ current['[[ loop.check.id ]]'] }}" onClick="{{ go }}">[[ loop.check.short ]]</button></li>
-              <li><button type="button" class="wt-stop" data-id="[[ loop.apply.id ]]" aria-current="{{ current['[[ loop.apply.id ]]'] }}" onClick="{{ go }}">[[ loop.apply.short ]]</button></li>
-              </ul>
-            </div>
-            <div class="wt-part" data-on="{{ part === 'code' }}">
-              <p class="wt-part-t"><span>[[ code.label ]]</span>[[ code.title ]]</p>
-              <ul class="wt-stops">
-              [[#each code.steps]]
-              <li><button type="button" class="wt-stop" data-id="[[ id ]]" aria-current="{{ current['[[ id ]]'] }}" onClick="{{ go }}">[[ short ]]</button></li>
-              [[/each]]
-              </ul>
-            </div>
-        </nav>
+      <nav class="wt-parts" aria-label="[[ controls.partsLabel ]]">
+        <button type="button" class="wt-part" data-id="{{ firstOf.governance }}" aria-current="{{ partNow.governance }}" onClick="{{ go }}"><span>[[ governance.label ]]</span>[[ governance.title ]]</button>
+        <button type="button" class="wt-part" data-id="{{ firstOf.loop }}" aria-current="{{ partNow.loop }}" onClick="{{ go }}"><span>[[ loop.label ]]</span>[[ loop.title ]]</button>
+        <button type="button" class="wt-part" data-id="{{ firstOf.code }}" aria-current="{{ partNow.code }}" onClick="{{ go }}"><span>[[ code.label ]]</span>[[ code.title ]]</button>
+      </nav>
 
-        <div class="wt-stage" id="stage">
-          <div class="wt-body">
-          [[#each governance.steps]]
-          <sc-if value="{{ at === '[[ id ]]' }}">
-            <div class="wt-panel" data-kind="[[ kind ]]">
-              <div class="wt-copy">
-                <h2 class="wt-h" tabindex="-1">[[ title ]]</h2>
-                <p>[[ text ]]</p>
+      <div class="wt-stage" id="stage">
+        [[#each governance.steps]]
+        <sc-if value="{{ at === '[[ id ]]' }}">
+          <div class="wt-panel">
+            <div class="wt-copy">
+              <h2 class="wt-h" tabindex="-1">[[ title ]]</h2>
+              <p>[[ text ]]</p>
+              [[#if aside]]
+              <p>[[ aside ]]</p>
+              [[/if]]
+            </div>
+            <div class="wt-scene">
+              <p class="wt-eg">[[ controls.example ]]</p>
+              <p class="cl-ask">[[ ask ]]</p>
+              <div class="wt-choices" role="group" aria-label="[[ prompt ]]">
+                <span class="wt-prompt">[[ prompt ]]</span>
+                [[#each choices]]
+                <button type="button" class="wt-choice" data-step="[[ id ]]" data-i="[[ @index ]]" aria-pressed="{{ picks['[[ id ]]'] === [[ @index ]] }}" onClick="{{ pick }}">[[ label ]]</button>
+                [[/each]]
               </div>
-              <div class="wt-scene">
-                <p class="cl-ask" data-kind="[[ kind ]]">[[ ask ]]</p>
-                <div class="wt-choices" role="group" aria-label="[[ prompt ]]">
-                  <span class="wt-prompt">[[ prompt ]]</span>
-                  [[#each choices]]
-                  <button type="button" class="wt-choice" data-step="[[ id ]]" data-i="[[ @index ]]" aria-pressed="{{ picks['[[ id ]]'] === [[ @index ]] }}" onClick="{{ pick }}">[[ label ]]</button>
-                  [[/each]]
-                </div>
-                <div class="wt-out" aria-live="polite">
-                  [[#if start]]
-                  <sc-if value="{{ picks['[[ id ]]'] === -1 }}">
-                    <p class="cl-reply">[[ start ]]</p>
-                  </sc-if>
-                  [[/if]]
-                  [[#each choices]]
-                  <sc-if value="{{ picks['[[ id ]]'] === [[ @index ]] }}">
-                    <div class="wt-in">
-                      <p class="cl-reply">[[ reply ]][[#if sources]]<span>[[ sources ]]</span>[[/if]]</p>
-                      <p class="wt-note"><svg class="wt-mark" viewBox="0 0 24 24" data-mark="[[ mark ]]" aria-hidden="true"><circle cx="12" cy="12" r="12"></circle><path class="g-pass" d="M7 12.4l3.4 3.4L17 9"></path><path class="g-hold" d="M12 6.5v6.5M12 17v.1"></path><path class="g-stop" d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"></path></svg><span>[[ note ]]</span></p>
-                    </div>
-                  </sc-if>
-                  [[/each]]
-                </div>
+              <div aria-live="polite">
+                [[#if start]]
+                <sc-if value="{{ picks['[[ id ]]'] === -1 }}">
+                  <p class="cl-reply">[[ start ]]</p>
+                </sc-if>
+                [[/if]]
+                [[#each choices]]
+                <sc-if value="{{ picks['[[ id ]]'] === [[ @index ]] }}">
+                  <div class="wt-in">
+                    <p class="cl-reply">[[ reply ]][[#if sources]]<span>[[ sources ]]</span>[[/if]]</p>
+                    [[#if records]]
+                    <ul class="wt-records">
+                      [[#each records]]
+                      <li><svg class="wt-mark" viewBox="0 0 24 24" data-mark="[[ mark ]]" aria-hidden="true"><circle cx="12" cy="12" r="12"></circle><path class="g-pass" d="M7 12.4l3.4 3.4L17 9"></path><path class="g-hold" d="M12 6.5v6.5M12 17v.1"></path><path class="g-stop" d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"></path></svg><span>[[ name ]]</span><span>[[ status ]]</span></li>
+                      [[/each]]
+                    </ul>
+                    <p class="wt-why">[[ note ]]</p>
+                    [[else]]
+                    <p class="wt-note"><svg class="wt-mark" viewBox="0 0 24 24" data-mark="[[ mark ]]" aria-hidden="true"><circle cx="12" cy="12" r="12"></circle><path class="g-pass" d="M7 12.4l3.4 3.4L17 9"></path><path class="g-hold" d="M12 6.5v6.5M12 17v.1"></path><path class="g-stop" d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"></path></svg><span>[[ note ]]</span></p>
+                    [[/if]]
+                  </div>
+                </sc-if>
+                [[/each]]
               </div>
             </div>
-          </sc-if>
-          [[/each]]
-            <sc-if value="{{ part === 'loop' }}">
+          </div>
+        </sc-if>
+        [[/each]]
+        <sc-if value="{{ part === 'loop' }}">
+          <div class="wt-panel">
+            <div class="wt-copy">
+              <sc-if value="{{ at === '[[ loop.notice.id ]]' }}">
+                <div>
+                  <h2 class="wt-h" tabindex="-1">[[ loop.notice.title ]]</h2>
+                  <p>[[ loop.notice.text ]]</p>
+                </div>
+              </sc-if>
+              <sc-if value="{{ at === '[[ loop.capture.id ]]' }}">
+                <div>
+                  <h2 class="wt-h" tabindex="-1">[[ loop.capture.title ]]</h2>
+                  <p>[[ loop.capture.text ]]</p>
+                </div>
+              </sc-if>
+              <sc-if value="{{ at === '[[ loop.check.id ]]' }}">
+                <div>
+                  <h2 class="wt-h" tabindex="-1">[[ loop.check.title ]]</h2>
+                  <p>[[ loop.check.text ]]</p>
+                </div>
+              </sc-if>
+              <sc-if value="{{ at === '[[ loop.apply.id ]]' }}">
+                <div>
+                  <h2 class="wt-h" tabindex="-1">[[ loop.apply.title ]]</h2>
+                  <p>[[ loop.apply.text ]]</p>
+                </div>
+              </sc-if>
+            </div>
+            <div class="wt-scene">
+              <p class="wt-eg">[[ controls.example ]]</p>
               <div class="wt-loop">
-                <div class="wt-copy">
-                <sc-if value="{{ at === '[[ loop.notice.id ]]' }}">
-                  <div>
-                    <h2 class="wt-h" tabindex="-1">[[ loop.notice.title ]]</h2>
-                    <p>[[ loop.notice.text ]]</p>
-                  </div>
-                </sc-if>
-                <sc-if value="{{ at === '[[ loop.capture.id ]]' }}">
-                  <div>
-                    <h2 class="wt-h" tabindex="-1">[[ loop.capture.title ]]</h2>
-                    <p>[[ loop.capture.text ]]</p>
-                  </div>
-                </sc-if>
-                <sc-if value="{{ at === '[[ loop.check.id ]]' }}">
-                  <div>
-                    <h2 class="wt-h" tabindex="-1">[[ loop.check.title ]]</h2>
-                    <p>[[ loop.check.text ]]</p>
-                  </div>
-                </sc-if>
-                <sc-if value="{{ at === '[[ loop.apply.id ]]' }}">
-                  <div>
-                    <h2 class="wt-h" tabindex="-1">[[ loop.apply.title ]]</h2>
-                    <p>[[ loop.apply.text ]]</p>
-                  </div>
-                </sc-if>
-                  <svg class="wt-ring" viewBox="0 0 260 260" role="img" aria-label="[[ loop.ringLabel ]]">
+                <svg class="wt-ring" viewBox="-24 4 312 252" role="img" aria-label="[[ loop.ringLabel ]]">
                     <circle cx="130" cy="130" r="80" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"></circle>
                     <circle class="wt-arc" cx="130" cy="130" r="80" fill="none" stroke="#E8A04C" stroke-width="4" stroke-linecap="round" transform="rotate(-90 130 130)" stroke-dasharray="502.7" stroke-dashoffset="{{ arc }}"></circle>
                     <g class="wt-node" data-on="{{ reached.0 }}"><circle cx="130" cy="50" r="13"></circle><text x="130" y="26" text-anchor="middle">[[ loop.notice.short ]]</text></g>
@@ -235,7 +245,6 @@
                     <g class="wt-node" data-on="{{ reached.3 }}"><circle cx="50" cy="130" r="13"></circle><text x="30" y="135" text-anchor="end">[[ loop.apply.short ]]</text></g>
                     <g class="wt-dot" style="{{ dotStyle }}"><circle cx="130" cy="50" r="7" fill="#E8A04C"></circle></g>
                   </svg>
-                </div>
 
                 <div class="wt-scene">
                   <sc-if value="{{ at === '[[ loop.notice.id ]]' }}">
@@ -275,62 +284,56 @@
                   [[/each]]
                 </div>
               </div>
-            </sc-if>
-          [[#each code.steps]]
-          <sc-if value="{{ at === '[[ id ]]' }}">
-            <div class="wt-panel" data-kind="[[ kind ]]">
-              <div class="wt-copy">
-                <h2 class="wt-h" tabindex="-1">[[ title ]]</h2>
-                <p>[[ text ]]</p>
-              </div>
-              <div class="wt-scene">
-                <p class="cl-ask" data-kind="[[ kind ]]">[[ ask ]]</p>
-                <div class="wt-choices" role="group" aria-label="[[ prompt ]]">
-                  <span class="wt-prompt">[[ prompt ]]</span>
-                  [[#each choices]]
-                  <button type="button" class="wt-choice" data-step="[[ id ]]" data-i="[[ @index ]]" aria-pressed="{{ picks['[[ id ]]'] === [[ @index ]] }}" onClick="{{ pick }}">[[ label ]]</button>
-                  [[/each]]
-                </div>
-                <div class="wt-out" aria-live="polite">
-                  [[#if start]]
-                  <sc-if value="{{ picks['[[ id ]]'] === -1 }}">
-                    <p class="cl-reply">[[ start ]]</p>
-                  </sc-if>
-                  [[/if]]
-                  [[#each choices]]
-                  <sc-if value="{{ picks['[[ id ]]'] === [[ @index ]] }}">
-                    <div class="wt-in">
-                      <p class="cl-reply">[[ reply ]][[#if sources]]<span>[[ sources ]]</span>[[/if]]</p>
-                      <p class="wt-note"><svg class="wt-mark" viewBox="0 0 24 24" data-mark="[[ mark ]]" aria-hidden="true"><circle cx="12" cy="12" r="12"></circle><path class="g-pass" d="M7 12.4l3.4 3.4L17 9"></path><path class="g-hold" d="M12 6.5v6.5M12 17v.1"></path><path class="g-stop" d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"></path></svg><span>[[ note ]]</span></p>
-                    </div>
-                  </sc-if>
-                  [[/each]]
-                </div>
-              </div>
             </div>
-          </sc-if>
-          [[/each]]
           </div>
-
-          <div class="wt-bar">
-            <p class="wt-count">{{ counter }}</p>
-            <sc-if value="{{ part === 'governance' }}"><a class="wt-more" href="[[ governance.more.href ]]">[[ governance.more.label ]]</a></sc-if>
-            <sc-if value="{{ part === 'loop' }}"><a class="wt-more" href="[[ loop.more.href ]]">[[ loop.more.label ]]</a></sc-if>
-            <sc-if value="{{ part === 'code' }}"><a class="wt-more" href="[[ code.more.href ]]">[[ code.more.label ]]</a></sc-if>
-            <div class="wt-move">
-              <sc-if value="{{ !last }}">
-                <button type="button" class="cl-btn cl-btn-ghost" disabled="{{ first }}" onClick="{{ back }}">[[ controls.back ]]</button>
-              </sc-if>
-              <sc-if value="{{ !last }}">
-                <button type="button" class="cl-btn cl-btn-red" onClick="{{ next }}">[[ controls.next ]]</button>
-              </sc-if>
-              <sc-if value="{{ last }}">
-                <button type="button" class="cl-btn cl-btn-ghost" onClick="{{ restart }}">[[ controls.restart ]]</button>
-              </sc-if>
-              <sc-if value="{{ last }}">
-                <a class="cl-btn cl-btn-red" href="[[ controls.finish.href ]]">[[ controls.finish.label ]]</a>
-              </sc-if>
+        </sc-if>
+        <sc-if value="{{ part === 'code' }}">
+          <div>
+            <div class="wt-copy wt-race-top">
+              <div>
+                <h2 class="wt-h" tabindex="-1">[[ code.heading ]]</h2>
+                <p>[[ code.text ]]</p>
+              </div>
+              <button type="button" class="cl-btn cl-btn-red" disabled="{{ running }}" onClick="{{ run }}">{{ runLabel }}</button>
             </div>
+            <div class="wt-race">
+              [[#each code.options]]
+              <section class="wt-run">
+                <h3><span>[[ label ]]</span>[[ title ]]</h3>
+                <p class="wt-ask">[[ prompt ]]</p>
+                <dl class="wt-meters">
+                  <div><dt>[[ code.timeLabel ]]</dt><dd>{{ sims.[[ @index ]].time }}</dd><i><b style="{{ sims.[[ @index ]].timeBar }}"></b></i></div>
+                  <div><dt>[[ code.tokensLabel ]]</dt><dd>{{ sims.[[ @index ]].tokens }}</dd><i><b style="{{ sims.[[ @index ]].tokenBar }}"></b></i></div>
+                </dl>
+                <ul class="wt-log" data-shown="{{ sims.[[ @index ]].shown }}">
+                  [[#each log]]
+                  <li>[[ . ]]</li>
+                  [[/each]]
+                </ul>
+                <p class="wt-end" data-on="{{ sims.[[ @index ]].done }}"><svg class="wt-mark" viewBox="0 0 24 24" data-mark="[[ mark ]]" aria-hidden="true"><circle cx="12" cy="12" r="12"></circle><path class="g-pass" d="M7 12.4l3.4 3.4L17 9"></path><path class="g-hold" d="M12 6.5v6.5M12 17v.1"></path><path class="g-stop" d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"></path></svg><span>[[ result ]]</span></p>
+              </section>
+              [[/each]]
+            </div>
+            <p class="wt-sr" role="status">{{ summary }}</p>
+          </div>
+        </sc-if>
+        <div class="wt-bar">
+          <sc-if value="{{ counter }}"><p class="wt-count">{{ counter }}</p></sc-if>
+          <sc-if value="{{ part === 'code' }}"><p class="wt-count">[[ code.note ]]</p></sc-if>
+          <sc-if value="{{ part === 'governance' }}"><a class="wt-more" href="[[ governance.more.href ]]">[[ governance.more.label ]]</a></sc-if>
+          <sc-if value="{{ part === 'loop' }}"><a class="wt-more" href="[[ loop.more.href ]]">[[ loop.more.label ]]</a></sc-if>
+          <sc-if value="{{ part === 'code' }}"><a class="wt-more" href="[[ code.more.href ]]">[[ code.more.label ]]</a></sc-if>
+          <div class="wt-move">
+            <button type="button" class="cl-btn cl-btn-ghost" disabled="{{ first }}" onClick="{{ back }}">[[ controls.back ]]</button>
+            <sc-if value="{{ !last }}">
+              <button type="button" class="cl-btn cl-btn-red" onClick="{{ next }}">{{ nextLabel }}</button>
+            </sc-if>
+            <sc-if value="{{ last }}">
+              <button type="button" class="cl-btn cl-btn-ghost" onClick="{{ restart }}">[[ controls.restart ]]</button>
+            </sc-if>
+            <sc-if value="{{ last }}">
+              <a class="cl-btn cl-btn-red" href="[[ controls.finish.href ]]">[[ controls.finish.label ]]</a>
+            </sc-if>
           </div>
         </div>
       </div>
@@ -348,16 +351,19 @@ class Component extends DCLogic {
   steps = [].concat(
     [[json governance.steps]].map((s) => ({ id: s.id, part: "governance", pick: s.start ? -1 : 0 })),
     [ [[json loop.notice.id]], [[json loop.capture.id]], [[json loop.check.id]], [[json loop.apply.id]]].map((id, i) => ({ id, part: "loop", stop: i })),
-    [[json code.steps]].map((s) => ({ id: s.id, part: "code", pick: s.start ? -1 : 0 })));
+    [{ id: [[json code.id]], part: "code" }]);
+  titles = { governance: [[json governance.title]], loop: [[json loop.title]], code: [[json code.title]] };
+  runs = [ [[#each code.options]]{ minutes: [[json minutes]], tokens: [[json tokens]], lines: [[json log]].length }, [[/each]]];
   lessons = [ [[#each loop.lessons]]{ outcome: [[json outcome]], check: [[json check]], reply: [[json reply]] }, [[/each]]];
   words = {
     check: { passLabel: [[json loop.check.passLabel]], holdLabel: [[json loop.check.holdLabel]], stopLabel: [[json loop.check.stopLabel]], approved: [[json loop.check.approved]], declined: [[json loop.check.declined]] },
     apply: { pendingReply: [[json loop.apply.pendingReply]], declinedReply: [[json loop.apply.declinedReply]] },
-    step: [[json controls.step]] };
+    step: [[json controls.step]], next: [[json controls.next]], nextPart: [[json controls.nextPart]],
+    run: [[json code.run]], running: [[json code.running]], again: [[json code.again]], summary: [[json code.summary]] };
   fresh() {
     const picks = {};
     this.steps.forEach((s) => { if (s.pick !== undefined) picks[s.id] = s.pick; });
-    return { n: 0, picks, lesson: 0, decision: "" };
+    return { n: 0, picks, lesson: 0, decision: "", clock: 0, running: false };
   }
   state = this.fresh();
   indexOf(id) { return this.steps.findIndex((s) => s.id === id); }
@@ -365,15 +371,53 @@ class Component extends DCLogic {
   // the new heading so keyboard and screen reader users follow along.
   show(n, extra) {
     if (n < 0 || n >= this.steps.length) return;
+    this.stopRun();
     this.setState({ ...extra, n }, () => {
       history.replaceState(null, "", "#" + this.steps[n].id);
       setTimeout(() => {
         const h = document.querySelector("#stage .wt-h");
         if (h) h.focus({ preventScroll: true });
         const stage = document.getElementById("stage");
-        const top = stage ? stage.getBoundingClientRect().top : 0;
-        if (top < 76 || top > window.innerHeight * 0.6) window.scrollTo({ top: window.scrollY + top - 92 });
+        const top = stage.getBoundingClientRect().top;
+        const parts = document.querySelector(".wt-parts").offsetHeight;
+        const cut = stage.getBoundingClientRect().bottom > window.innerHeight;
+        if (top < 76 || cut) window.scrollTo({ top: window.scrollY + top - (cut && window.innerWidth > 760 ? parts + 104 : 92) });
       }, 0);
+    });
+  }
+  // The side-by-side run: `clock` is the pretend minutes both runs have been
+  // going, played at 2.4 seconds a minute. Reduced motion skips to the end.
+  stopRun() {
+    clearInterval(this._run);
+    if (this.state.clock) this.setState({ running: false, clock: 0 });
+  }
+  startRun() {
+    clearInterval(this._run);
+    const end = Math.max(...this.runs.map((r) => r.minutes));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return this.setState({ clock: end, running: false });
+    const began = Date.now();
+    this.setState({ clock: 0, running: true });
+    this._run = setInterval(() => {
+      const clock = Math.min(end, (Date.now() - began) / 2400);
+      if (clock >= end) clearInterval(this._run);
+      this.setState({ clock, running: clock < end });
+    }, 80);
+  }
+  simulate(clock) {
+    const maxTime = Math.max(...this.runs.map((r) => r.minutes));
+    const maxTokens = Math.max(...this.runs.map((r) => r.tokens));
+    return this.runs.map((r) => {
+      const at = Math.min(clock, r.minutes);
+      const share = at / r.minutes;
+      const seconds = Math.round(at * 60);
+      return {
+        done: share === 1 ? "true" : "false",
+        shown: String(clock ? Math.min(r.lines, 1 + Math.floor(share * r.lines)) : 0),
+        time: Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0"),
+        tokens: (r.tokens * share).toFixed(1).replace(/\.0$/, share === 1 || !clock ? "" : ".0") + "M",
+        timeBar: "transform:scaleX(" + at / maxTime + ")",
+        tokenBar: "transform:scaleX(" + (r.tokens * share) / maxTokens + ")",
+      };
     });
   }
   fromHash() {
@@ -385,7 +429,7 @@ class Component extends DCLogic {
     this._onHash = () => this.fromHash();
     window.addEventListener("hashchange", this._onHash);
   }
-  componentWillUnmount() { window.removeEventListener("hashchange", this._onHash); }
+  componentWillUnmount() { clearInterval(this._run); window.removeEventListener("hashchange", this._onHash); }
   renderVals() {
     const { n, picks, lesson, decision } = this.state;
     const step = this.steps[n];
@@ -395,12 +439,25 @@ class Component extends DCLogic {
     const mark = held && decision ? (decision === "approved" ? "pass" : "stop") : l.outcome;
     const stop = step.stop === undefined ? 0 : step.stop;
     const names = ["notice", "capture", "check", "apply"];
-    const current = {};
-    this.steps.forEach((s, i) => { current[s.id] = i === n ? "step" : "false"; });
+    const { clock, running } = this.state;
+    const mine = this.steps.filter((x) => x.part === step.part);
+    const upNext = this.steps[n + 1];
+    const partNow = {}, firstOf = {};
+    Object.keys(this.titles).forEach((p) => {
+      partNow[p] = p === step.part ? "step" : "false";
+      firstOf[p] = this.steps.find((x) => x.part === p).id;
+    });
+    const ended = clock > 0 && !running;
     return {
       at: step.id,
       part: step.part,
-      current,
+      partNow,
+      firstOf,
+      sims: this.simulate(clock),
+      running,
+      runLabel: running ? this.words.running : ended ? this.words.again : this.words.run,
+      summary: ended ? this.words.summary : "",
+      run: () => this.startRun(),
       picks,
       lesson,
       decision,
@@ -415,7 +472,8 @@ class Component extends DCLogic {
       applied: held && !decision ? a.pendingReply : held && decision === "declined" ? a.declinedReply : l.reply,
       first: n === 0,
       last: n === this.steps.length - 1,
-      counter: this.words.step.replace("{n}", n + 1).replace("{total}", this.steps.length),
+      counter: mine.length > 1 ? this.words.step.replace("{n}", mine.indexOf(step) + 1).replace("{total}", mine.length) : "",
+      nextLabel: upNext && upNext.part !== step.part ? this.words.nextPart.replace("{part}", this.titles[upNext.part]) : this.words.next,
       go: (e) => this.show(this.indexOf(e.currentTarget.dataset.id)),
       next: () => this.show(n + 1),
       back: () => this.show(n - 1),

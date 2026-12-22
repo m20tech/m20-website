@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Interactive Walkthrough: Claude on Atlassian | M20",
-    "description": "Click through governance, the learning loop and Claude Code on Atlassian: ask, approve, teach and hand over a ticket in about three minutes.",
+    "description": "See Claude work with context and guardrails, follow a lesson round the learning loop, and compare a long prompt with a Jira ticket in Claude Code.",
     "image": "/assets/artwork/covers/claude-context-layer.png",
     "noindex": false
   },
@@ -20,14 +20,15 @@
     }
   ],
   "intro": {
-    "title": "Claude on Atlassian, step by step",
-    "text": "Ten short steps in three parts. Every name, ticket and answer here is made up."
+    "title": "Claude on Atlassian, step by step"
   },
   "controls": {
-    "stepsLabel": "Walkthrough steps",
+    "partsLabel": "Walkthrough parts",
+    "example": "Illustrative example",
     "step": "Step {n} of {total}",
     "back": "Back",
     "next": "Next",
+    "nextPart": "Next: {part}",
     "restart": "Start Again",
     "finish": {
       "label": "Book a Walkthrough",
@@ -36,70 +37,102 @@
   },
   "governance": {
     "label": "Part 1",
-    "title": "Governance",
+    "title": "Context and guardrails",
     "more": {
-      "label": "About the plugin",
+      "label": "About context and guardrails",
       "href": "/claude/plugin"
     },
     "steps": [
       {
         "id": "context",
-        "short": "Add context",
         "title": "The same question, with and without context",
         "text": "Access alone gives Claude your data. Context tells it how your work is organized. Switch between the two and compare the answers.",
-        "kind": "chat",
         "ask": "What's still open for Northwind before the renewal?",
         "start": "",
         "prompt": "Claude has",
         "choices": [
           {
             "label": "Access only",
-            "reply": "I found 41 results that mention Northwind. Some look like another client's work, and I can't tell which project the renewal belongs to.",
+            "reply": "I found 41 results that mention Northwind. I can't tell which are still open, or which project the renewal belongs to.",
             "sources": "",
             "mark": "stop",
-            "note": "It searched everything and left the sorting to you."
+            "note": "It searched everything and left the sorting to you.",
+            "records": []
           },
           {
             "label": "Access and context",
             "reply": "Three items: two open tickets in the delivery project and one unanswered question on the client page.",
             "sources": "Sources: 2 Jira tickets, 1 Confluence page",
             "mark": "pass",
-            "note": "It knew which records belong to this client, and it cites them."
+            "note": "It knew which records belong to this client, and it cites them.",
+            "records": []
           }
-        ]
+        ],
+        "aside": ""
       },
       {
-        "id": "permissions",
-        "short": "Change who asks",
-        "title": "The answer depends on who's asking",
-        "text": "Claude works with the signed-in person's own permissions. It can't show anyone something they couldn't already open.",
-        "kind": "chat",
-        "ask": "Summarize the contract terms for Northwind.",
+        "id": "data-walls",
+        "title": "One client's data stays out of another client's answer",
+        "text": "People often work across several clients or teams, so their access covers all of them. Without guardrails, Claude can commingle those records in one answer. With guardrails, it works inside the client or team the question is about.",
+        "aside": "This is about your own records mixing with each other. How AI models are trained is a separate question.",
+        "ask": "Draft the renewal summary for Northwind.",
         "start": "",
-        "prompt": "Asked by",
+        "prompt": "Claude has",
         "choices": [
           {
-            "label": "Account lead",
-            "reply": "The term runs 12 months, with a review in March. Two clauses are still being discussed.",
-            "sources": "Source: 1 Confluence page",
-            "mark": "pass",
-            "note": "This person can already open the contract page."
+            "label": "No guardrails",
+            "reply": "Northwind renews in March. I'd offer the 15% discount in the pricing notes and use the same contract terms as last time.",
+            "sources": "",
+            "records": [
+              {
+                "name": "Northwind renewal ticket",
+                "mark": "pass",
+                "status": "Northwind"
+              },
+              {
+                "name": "Pricing notes",
+                "mark": "stop",
+                "status": "Fabrikam, another client"
+              },
+              {
+                "name": "Contract terms",
+                "mark": "stop",
+                "status": "Fabrikam, another client"
+              }
+            ],
+            "mark": "stop",
+            "note": "The discount and terms belong to Fabrikam. This person can open both clients' records, so permissions alone didn't stop the mix."
           },
           {
-            "label": "New starter",
-            "reply": "I can't find a contract page you have access to. The account lead can share it with you.",
+            "label": "With guardrails",
+            "reply": "Northwind renews in March. The contract is up for review and two tickets are still open. I didn't find a discount in Northwind's records.",
             "sources": "",
-            "mark": "hold",
-            "note": "The page is restricted, so Claude can't read it for this person."
+            "records": [
+              {
+                "name": "Northwind renewal ticket",
+                "mark": "pass",
+                "status": "Northwind"
+              },
+              {
+                "name": "Northwind contract page",
+                "mark": "pass",
+                "status": "Northwind"
+              },
+              {
+                "name": "Fabrikam records",
+                "mark": "hold",
+                "status": "Left out"
+              }
+            ],
+            "mark": "pass",
+            "note": "The answer uses Northwind's records only, and says what's missing instead of filling the gap from another client."
           }
         ]
       },
       {
         "id": "approve",
-        "short": "Approve a change",
         "title": "Nothing changes without a yes",
         "text": "Claude can draft a change, but a person decides. You're that person here.",
-        "kind": "chat",
         "ask": "Move the launch to 12 March and tell the team.",
         "start": "I'd change the due date on ABC-118 to 12 March and add a comment for the team. Should I go ahead?",
         "prompt": "Your call",
@@ -109,16 +142,19 @@
             "reply": "Done. The launch date is 12 March, and the team has a comment on the ticket.",
             "sources": "",
             "mark": "pass",
-            "note": "The change is on the ticket, with your name as the approver."
+            "note": "The change is on the ticket, with your name as the approver.",
+            "records": []
           },
           {
             "label": "Reject",
             "reply": "Understood. The ticket stays as it was.",
             "sources": "",
             "mark": "stop",
-            "note": "Nothing was written."
+            "note": "Nothing was written.",
+            "records": []
           }
-        ]
+        ],
+        "aside": ""
       }
     ]
   },
@@ -220,77 +256,48 @@
       "label": "About the Claude Code integration",
       "href": "/claude/claude-code"
     },
-    "steps": [
+    "id": "hand-over",
+    "heading": "The same fix, asked for two ways",
+    "text": "One developer writes everything out. The other names the Jira ticket, and the details come from the ticket and the work linked to it.",
+    "run": "Run Both",
+    "running": "Running",
+    "again": "Run Again",
+    "timeLabel": "Time",
+    "tokensLabel": "Tokens",
+    "summary": "Both runs finished. The long prompt took 3 minutes 30 seconds and 12 million tokens. The Jira ticket took 2 minutes and 5 million tokens.",
+    "note": "Illustrative figures",
+    "options": [
       {
-        "id": "hand-over",
-        "short": "Hand over a ticket",
-        "title": "Start from the ticket you already have",
-        "text": "Work is captured in Jira, as it is today. A developer names the ticket instead of writing a long prompt.",
-        "kind": "code",
-        "ask": "work on ABC-142",
-        "start": "Ready when you are.",
-        "prompt": "Send it",
-        "choices": [
-          {
-            "label": "Run",
-            "reply": "Picked up ABC-142: \"Export button does nothing on mobile\". I'm reading the ticket and the work linked to it.",
-            "sources": "",
-            "mark": "pass",
-            "note": "One short line, and no requirements pasted in."
-          }
-        ]
+        "label": "Option 1",
+        "title": "Write a long prompt",
+        "prompt": "Update the Northwind app. The export button does nothing on mobile. When someone taps it, build the file and open the share sheet. If the list is empty, show a message instead. If it takes a while, show a spinner. I think it's in the reports screen.",
+        "log": [
+          "Searching the codebase for \"export\"",
+          "Reading 38 files to find the right screen",
+          "Trying the reports screen, then the orders screen",
+          "Working out how the desktop version behaves",
+          "Fixing the export button"
+        ],
+        "mark": "hold",
+        "result": "Fixed. The Jira ticket still needs updating by hand.",
+        "minutes": 3.5,
+        "tokens": 12
       },
       {
-        "id": "full-context",
-        "short": "Bring the context",
-        "title": "The linked work comes along",
-        "text": "The ticket rarely holds the whole story. Compare what Claude Code starts with in each case.",
-        "kind": "code",
-        "ask": "What do you know about this change?",
-        "start": "",
-        "prompt": "Starting from",
-        "choices": [
-          {
-            "label": "A pasted description",
-            "reply": "The export button is broken on mobile. I don't know which export, or what it should do. I'll search the codebase for anything that matches.",
-            "sources": "",
-            "mark": "hold",
-            "note": "More searching, more tokens and more guesswork."
-          },
-          {
-            "label": "The Jira ticket",
-            "reply": "The export should match the linked spec. A related ticket fixed the same fault on tablets last month, so I'll start there.",
-            "sources": "Read: 1 ticket, 1 linked spec, 2 related tickets",
-            "mark": "pass",
-            "note": "It starts with what's relevant instead of everything."
-          }
-        ]
-      },
-      {
-        "id": "tracked",
-        "short": "Track it in Jira",
-        "title": "Jira keeps the record",
-        "text": "Every code change updates its ticket. If there isn't a ticket yet, Claude Code files one.",
-        "kind": "code",
-        "ask": "Wrap this up.",
-        "start": "",
-        "prompt": "The work started from",
-        "choices": [
-          {
-            "label": "A ticket",
-            "reply": "The change is ready for review. ABC-142 now says what changed, why, and where to find it.",
-            "sources": "",
-            "mark": "pass",
-            "note": "Anyone can open the ticket and see where the work stands."
-          },
-          {
-            "label": "No ticket",
-            "reply": "There wasn't a ticket for this, so I filed ABC-151 and linked the change to it.",
-            "sources": "",
-            "mark": "pass",
-            "note": "Work that starts in the editor still shows up in Jira."
-          }
-        ]
+        "label": "Option 2",
+        "title": "Name the Jira ticket",
+        "prompt": "work on ABC-142",
+        "log": [
+          "Picked up ABC-142: \"Export button does nothing on mobile\"",
+          "Read the linked spec and two related tickets",
+          "Fixed the export button",
+          "Opened a pull request",
+          "Moved ABC-142 to In Review"
+        ],
+        "mark": "pass",
+        "result": "Fixed, ready for review, and tracked in Jira.",
+        "minutes": 2,
+        "tokens": 5
       }
     ]
   },

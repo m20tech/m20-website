@@ -208,20 +208,6 @@ const claudeFields = () => [
 const STATUS = ["pass", "hold", "stop"];
 const status = (name, label) => ({ name, label, type: "select", required: true, options: { values: STATUS } });
 const stepId = () => string("id", "ID", { description: "Used in links, e.g. notice for /claude/walkthrough#notice. Don't change it once shared.", pattern: { regex: "^[a-z][a-z-]*$", message: "Use lowercase letters and hyphens." } });
-const walkPart = (name, label) => object(name, label, [
-  string("label", "Label"), string("title", "Title"), link("more", "Link to the solution page"),
-  list("steps", "Steps", [
-    stepId(), string("short", "Name in the step list"), string("title", "Heading"), text("text", "Text"),
-    { name: "kind", label: "Kind", type: "select", required: true, options: { values: ["chat", "code"] } },
-    text("ask", "What the person says"),
-    text("start", "Reply before anything is picked", { ...opt, description: "Leave empty to show the first choice straight away." }),
-    string("prompt", "Label for the choices"),
-    list("choices", "Choices", [
-      string("label", "Button"), text("reply", "Claude's reply"), string("sources", "Sources line", opt),
-      status("mark", "Mark"), text("note", "What this shows"),
-    ]),
-  ]),
-]);
 const loopStep = (name, label, extra = []) => object(name, label, [
   stepId(), string("short", "Name in the step list"), string("title", "Heading"), text("text", "Text"), ...extra,
 ]);
@@ -396,14 +382,30 @@ const pages = [
     fields: [
       seo(),
       claudeCrumbs(),
-      object("intro", "Intro", [string("title", "Heading"), text("text", "Text")]),
+      object("intro", "Intro", [string("title", "Heading")]),
       object("controls", "Buttons and labels", [
-        string("stepsLabel", "Step list label"),
+        string("partsLabel", "Part list label (screen readers)"),
+        string("example", "Example label", { description: "Shown above every made-up example." }),
         string("step", "Step counter", { description: "{n} and {total} are filled in." }),
-        string("back", "Back"), string("next", "Next"), string("restart", "Start again"),
+        string("back", "Back"), string("next", "Next"),
+        string("nextPart", "Next, at the end of a part", { description: "{part} is the next part's title." }), string("restart", "Start again"),
         link("finish", "Button on the last step"),
       ]),
-      walkPart("governance", "Part 1: governance"),
+      object("governance", "Part 1: context and guardrails", [
+        string("label", "Label"), string("title", "Title"), link("more", "Link to the solution page"),
+        list("steps", "Steps", [
+          stepId(), string("title", "Heading"), text("text", "Text"),
+          text("aside", "Second paragraph", opt),
+          text("ask", "What the person says"),
+          text("start", "Reply before anything is picked", { ...opt, description: "Leave empty to show the first choice straight away." }),
+          string("prompt", "Label for the choices"),
+          list("choices", "Choices", [
+            string("label", "Button"), text("reply", "Claude's reply"), string("sources", "Sources line", opt),
+            list("records", "Records used", [string("name", "Record"), status("mark", "Mark"), string("status", "Status")], opt),
+            status("mark", "Mark"), text("note", "What this shows"),
+          ]),
+        ]),
+      ]),
       object("loop", "Part 2: learning loop", [
         string("label", "Label"), string("title", "Title"), link("more", "Link to the solution page"),
         string("ringLabel", "Diagram description for screen readers"),
@@ -423,7 +425,20 @@ const pages = [
           text("ask", "The next question"), text("reply", "Claude's next answer"),
         ]),
       ]),
-      walkPart("code", "Part 3: Claude Code"),
+      object("code", "Part 3: Claude Code, side by side", [
+        string("label", "Label"), string("title", "Title"), link("more", "Link to the solution page"),
+        stepId(), string("heading", "Heading"), text("text", "Text"),
+        string("run", "Run button"), string("running", "Run button while running"), string("again", "Run button afterwards"),
+        string("timeLabel", "Time label"), string("tokensLabel", "Tokens label"),
+        text("summary", "Result for screen readers"),
+        string("note", "Note about the figures", { description: "The figures are made up. Keep this note unless they're measured." }),
+        list("options", "Options", [
+          string("label", "Label"), string("title", "Title"), text("prompt", "What the developer types"),
+          strings("log", "What Claude Code does", { description: "Up to six lines. They appear one by one." }),
+          status("mark", "Mark"), text("result", "Result"),
+          number("minutes", "Minutes taken"), number("tokens", "Tokens used (millions)"),
+        ]),
+      ]),
       object("cta", "Closing call to action", [string("title", "Heading"), text("text", "Text"), link("button", "Button")]),
     ],
   },

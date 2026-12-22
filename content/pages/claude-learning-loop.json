@@ -133,8 +133,8 @@
       "split": true,
       "items": [
         {
-          "title": "Org-wide Claude plugin",
-          "text": "Context and guardrails over Jira and Confluence, on for everyone.",
+          "title": "Context and guardrails for Claude",
+          "text": "Claude knows how your work is organized and keeps client data separate.",
           "href": "/claude/plugin",
           "spot": "",
           "meta": "",

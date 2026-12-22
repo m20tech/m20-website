@@ -40,8 +40,8 @@
       "split": false,
       "items": [
         {
-          "title": "Org-wide Claude plugin",
-          "text": "Context and guardrails over Jira, Confluence and the Atlassian MCP, deployed to everyone automatically.",
+          "title": "Context and guardrails for Claude",
+          "text": "Claude learns how your work is organized and keeps each client's and team's data separate, for everyone in your company.",
           "href": "/claude/plugin",
           "spot": "/assets/artwork/spots/layers.svg",
           "meta": "",
@@ -71,7 +71,7 @@
       "_block": "invite",
       "anchor": "walkthrough",
       "title": "Click through all three, one step at a time",
-      "text": "Ask a question, approve a change, follow a lesson round the loop and hand over a ticket. It takes about three minutes, and every example is made up.",
+      "text": "Compare answers, approve a change, follow a lesson round the loop and watch two coding runs side by side. Every example is made up.",
       "button": {
         "label": "Start the Walkthrough",
         "href": "/claude/walkthrough"
@@ -129,7 +129,7 @@
             },
             {
               "name": "Guardrails",
-              "sub": "What Claude can and can't do",
+              "sub": "Keep client and team data separate",
               "logo": ""
             },
             {

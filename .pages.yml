@@ -3248,18 +3248,19 @@ content:
                 label: Heading
                 type: string
                 required: true
-              - name: text
-                label: Text
-                type: text
-                required: true
           - name: controls
             label: Buttons and labels
             type: object
             fields:
-              - name: stepsLabel
-                label: Step list label
+              - name: partsLabel
+                label: Part list label (screen readers)
                 type: string
                 required: true
+              - name: example
+                label: Example label
+                type: string
+                required: true
+                description: Shown above every made-up example.
               - name: step
                 label: Step counter
                 type: string
@@ -3273,6 +3274,11 @@ content:
                 label: Next
                 type: string
                 required: true
+              - name: nextPart
+                label: "Next, at the end of a part"
+                type: string
+                required: true
+                description: "{part} is the next part's title."
               - name: restart
                 label: Start again
                 type: string
@@ -3291,7 +3297,7 @@ content:
                     required: true
                     description: "A site path like /contact, or a full https:// URL."
           - name: governance
-            label: "Part 1: governance"
+            label: "Part 1: context and guardrails"
             type: object
             fields:
               - name: label
@@ -3328,10 +3334,6 @@ content:
                     pattern:
                       regex: "^[a-z][a-z-]*$"
                       message: Use lowercase letters and hyphens.
-                  - name: short
-                    label: Name in the step list
-                    type: string
-                    required: true
                   - name: title
                     label: Heading
                     type: string
@@ -3340,14 +3342,10 @@ content:
                     label: Text
                     type: text
                     required: true
-                  - name: kind
-                    label: Kind
-                    type: select
-                    required: true
-                    options:
-                      values:
-                        - chat
-                        - code
+                  - name: aside
+                    label: Second paragraph
+                    type: text
+                    required: false
                   - name: ask
                     label: What the person says
                     type: text
@@ -3377,6 +3375,29 @@ content:
                       - name: sources
                         label: Sources line
                         type: string
+                        required: false
+                      - name: records
+                        label: Records used
+                        type: object
+                        list: true
+                        fields:
+                          - name: name
+                            label: Record
+                            type: string
+                            required: true
+                          - name: mark
+                            label: Mark
+                            type: select
+                            required: true
+                            options:
+                              values:
+                                - pass
+                                - hold
+                                - stop
+                          - name: status
+                            label: Status
+                            type: string
+                            required: true
                         required: false
                       - name: mark
                         label: Mark
@@ -3639,7 +3660,7 @@ content:
                     type: text
                     required: true
           - name: code
-            label: "Part 3: Claude Code"
+            label: "Part 3: Claude Code, side by side"
             type: object
             fields:
               - name: label
@@ -3663,82 +3684,92 @@ content:
                     type: string
                     required: true
                     description: "A site path like /contact, or a full https:// URL."
-              - name: steps
-                label: Steps
+              - name: id
+                label: ID
+                type: string
+                required: true
+                description: "Used in links, e.g. notice for /claude/walkthrough#notice. Don't change it once shared."
+                pattern:
+                  regex: "^[a-z][a-z-]*$"
+                  message: Use lowercase letters and hyphens.
+              - name: heading
+                label: Heading
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: run
+                label: Run button
+                type: string
+                required: true
+              - name: running
+                label: Run button while running
+                type: string
+                required: true
+              - name: again
+                label: Run button afterwards
+                type: string
+                required: true
+              - name: timeLabel
+                label: Time label
+                type: string
+                required: true
+              - name: tokensLabel
+                label: Tokens label
+                type: string
+                required: true
+              - name: summary
+                label: Result for screen readers
+                type: text
+                required: true
+              - name: note
+                label: Note about the figures
+                type: string
+                required: true
+                description: "The figures are made up. Keep this note unless they're measured."
+              - name: options
+                label: Options
                 type: object
                 list: true
                 fields:
-                  - name: id
-                    label: ID
-                    type: string
-                    required: true
-                    description: "Used in links, e.g. notice for /claude/walkthrough#notice. Don't change it once shared."
-                    pattern:
-                      regex: "^[a-z][a-z-]*$"
-                      message: Use lowercase letters and hyphens.
-                  - name: short
-                    label: Name in the step list
+                  - name: label
+                    label: Label
                     type: string
                     required: true
                   - name: title
-                    label: Heading
+                    label: Title
                     type: string
                     required: true
-                  - name: text
-                    label: Text
+                  - name: prompt
+                    label: What the developer types
                     type: text
                     required: true
-                  - name: kind
-                    label: Kind
+                  - name: log
+                    label: What Claude Code does
+                    type: string
+                    list: true
+                    description: Up to six lines. They appear one by one.
+                  - name: mark
+                    label: Mark
                     type: select
                     required: true
                     options:
                       values:
-                        - chat
-                        - code
-                  - name: ask
-                    label: What the person says
+                        - pass
+                        - hold
+                        - stop
+                  - name: result
+                    label: Result
                     type: text
                     required: true
-                  - name: start
-                    label: Reply before anything is picked
-                    type: text
-                    required: false
-                    description: Leave empty to show the first choice straight away.
-                  - name: prompt
-                    label: Label for the choices
-                    type: string
-                    required: true
-                  - name: choices
-                    label: Choices
-                    type: object
-                    list: true
-                    fields:
-                      - name: label
-                        label: Button
-                        type: string
-                        required: true
-                      - name: reply
-                        label: "Claude's reply"
-                        type: text
-                        required: true
-                      - name: sources
-                        label: Sources line
-                        type: string
-                        required: false
-                      - name: mark
-                        label: Mark
-                        type: select
-                        required: true
-                        options:
-                          values:
-                            - pass
-                            - hold
-                            - stop
-                      - name: note
-                        label: What this shows
-                        type: text
-                        required: true
+                  - name: minutes
+                    label: Minutes taken
+                    type: number
+                  - name: tokens
+                    label: Tokens used (millions)
+                    type: number
           - name: cta
             label: Closing call to action
             type: object

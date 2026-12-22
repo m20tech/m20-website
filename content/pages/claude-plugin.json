@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Org-wide Claude Plugin for Jira and Confluence | M20",
-    "description": "Claude learns how your Jira and Confluence are organized, stays inside each person's permissions, and works the same way for your whole team.",
+    "title": "Context and Guardrails for Claude on Atlassian | M20",
+    "description": "Claude learns how your Jira and Confluence are organized, keeps each client's and team's data separate, and works the same way for everyone.",
     "image": "/assets/artwork/covers/org-wide-plugin.png",
     "noindex": false
   },
@@ -15,13 +15,13 @@
       "href": "/claude"
     },
     {
-      "label": "Org-wide plugin",
+      "label": "Context and guardrails",
       "href": ""
     }
   ],
   "hero": {
     "title": "Context and guardrails, deployed to everyone",
-    "intro": "Claude learns how your Jira and Confluence are organized, stays inside each person's permissions, and works the same way for your whole team.",
+    "intro": "Claude learns how your Jira and Confluence are organized, keeps each client's and team's data separate, and works the same way for everyone.",
     "button": {
       "label": "Book a Walkthrough",
       "href": "/contact"
@@ -40,7 +40,7 @@
       "ground": "paper",
       "eyebrow": "",
       "title": "Access gives Claude your data. Context tells it how your work runs.",
-      "text": "Connecting Claude to Jira is the easy part. Without context it guesses which project a ticket belongs to, mixes records that shouldn't meet, and changes things nobody approved.",
+      "text": "Connecting Claude to Jira is the easy part. Without context it guesses which project a ticket belongs to, commingles records that should stay apart, and changes things nobody approved.",
       "example": {
         "label": "What your team sees (illustrative)",
         "kind": "chat",
@@ -60,11 +60,11 @@
           ]
         },
         {
-          "title": "Guardrails against data leaks and made-up answers",
+          "title": "Guardrails that keep data separate",
           "text": "",
           "points": [
-            "Reads record fields instead of inferring them",
-            "Never follows links across unrelated records, so data doesn't mix",
+            "Works inside the client or team you asked about, so records aren't commingled",
+            "Reads record fields instead of guessing at them",
             "Asks before any change and cites the tickets and pages it used"
           ]
         },
@@ -134,9 +134,13 @@
       "anchor": "guardrails",
       "ground": "paper",
       "eyebrow": "",
-      "title": "Guardrails your team can read",
-      "text": "The rules apply to every conversation, for everyone. Your team can see what they are, and every change to them is reviewed before it goes out.",
+      "title": "Guardrails that respect your data walls",
+      "text": "Privacy, security and compliance often depend on keeping one client's or team's information away from another's. Permissions decide what each person can open. Guardrails go further and keep records from being commingled in an answer. Your team can read every rule, and each change to them is reviewed first.",
       "items": [
+        {
+          "title": "One client or team at a time",
+          "text": "Records from one aren't used to answer about another"
+        },
         {
           "title": "Their access only",
           "text": "Only what each person can already see"
