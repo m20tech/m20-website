@@ -1,0 +1,196 @@
+  <section class="cl-hero">
+    [[#if hero.cover]]
+    <div class="cl-cover"><img src="[[ hero.cover ]]" alt="" width="1200" height="630"></div>
+    [[/if]]
+    <div class="cl-wrap">
+      [[#if hero.current]]
+      <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/ai">AI</a> / <a href="/claude">Claude on Atlassian</a> / <span aria-current="page">[[ hero.current ]]</span></nav>
+      [[/if]]
+      <div class="cl-hero-text">
+        [[#if hero.eyebrow]]
+        <p class="cl-kicker">[[ hero.eyebrow ]]</p>
+        [[/if]]
+        <h1>[[ hero.title ]]</h1>
+        <p class="cl-hero-intro">[[ hero.intro ]]</p>
+        <div class="cl-actions">
+          <a class="cl-btn cl-btn-red" href="[[ hero.button.href ]]">[[ hero.button.label ]]</a>
+          <a class="cl-btn cl-btn-ghost" href="[[ hero.second.href ]]">[[ hero.second.label ]]</a>
+        </div>
+        [[#if hero.note]]
+        <p class="cl-hero-note">[[ hero.note ]]</p>
+        [[/if]]
+      </div>
+    </div>
+  </section>
+
+  [[#each sections]]
+  [[#block columns]]
+  <section id="[[ anchor ]]" class="cl-section" data-ground="[[ ground ]]">
+    <div class="cl-wrap">
+      [[#if example]]
+      <div class="cl-split">
+        <div>
+          [[> claude-head]]
+        </div>
+        [[> claude-example]]
+      </div>
+      [[else]]
+      [[> claude-head]]
+      [[/if]]
+      <div class="cl-body cl-columns" style="margin-top:clamp(32px,4vw,48px);">
+        [[#each items]]
+        <div class="cl-column">
+          <h3>[[ title ]]</h3>
+          [[#if text]]
+          <p>[[ text ]]</p>
+          [[/if]]
+          [[#if points]]
+          <ul class="cl-points">
+            [[#each points]]
+            <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><span>[[ . ]]</span></li>
+            [[/each]]
+          </ul>
+          [[/if]]
+        </div>
+        [[/each]]
+      </div>
+    </div>
+  </section>
+  [[/block]]
+  [[#block steps]]
+  <section id="[[ anchor ]]" class="cl-section" data-ground="[[ ground ]]">
+    <div class="cl-wrap">
+      [[#if example]]
+      <div class="cl-split">
+        <div>
+          [[> claude-head]]
+        </div>
+        [[> claude-example]]
+      </div>
+      [[else]]
+      [[> claude-head]]
+      [[/if]]
+      <ol class="cl-body cl-steps" style="margin-top:clamp(32px,4vw,48px);">
+        [[#each items]]
+        <li class="cl-step">
+          <span class="cl-step-n">Step [[ @number ]]</span>
+          <span class="cl-step-t">[[ title ]]</span>
+          <span class="cl-step-x">[[ text ]]</span>
+        </li>
+        [[/each]]
+      </ol>
+    </div>
+  </section>
+  [[/block]]
+  [[#block links]]
+  <section id="[[ anchor ]]" class="cl-section" data-ground="[[ ground ]]">
+    <div class="cl-wrap">
+      <div class="[[#if split]]cl-split[[/if]]" data-align="start">
+        <div>
+          [[> claude-head]]
+        </div>
+        <ul class="cl-body cl-rows">
+          [[#each items]]
+          <li>
+            <a class="cl-row" href="[[ href ]]"[[#if external]] target="_blank" rel="noopener"[[/if]]>
+              [[#if spot]]
+              <img src="[[ spot ]]" alt="" width="88" height="88">
+              [[/if]]
+              <span class="cl-row-main">
+                <span class="cl-row-title">[[ title ]][[#if meta]] <span class="cl-row-meta">[[ meta ]]</span>[[/if]]</span>
+                <span class="cl-row-text">[[ text ]]</span>
+              </span>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </li>
+          [[/each]]
+        </ul>
+      </div>
+      [[#if threadTitle]]
+      <p class="cl-thread"><strong>[[ threadTitle ]]</strong><span>[[ threadText ]]</span></p>
+      [[/if]]
+    </div>
+  </section>
+  [[/block]]
+  [[#block facts]]
+  <section id="[[ anchor ]]" class="cl-section" data-ground="[[ ground ]]">
+    <div class="cl-wrap cl-split">
+      <div>
+        [[> claude-head]]
+      </div>
+      <dl class="cl-body cl-facts">
+        [[#each items]]
+        <div><dt>[[ title ]]</dt><dd>[[ text ]]</dd></div>
+        [[/each]]
+      </dl>
+    </div>
+  </section>
+  [[/block]]
+  [[#block map]]
+  <section id="[[ anchor ]]" class="cl-section" data-ground="[[ ground ]]">
+    <div class="cl-wrap cl-split">
+      <div>
+        [[> claude-head]]
+        <dl class="cl-facts" style="margin-top:24px;">
+          [[#each items]]
+          <div><dt>[[ title ]]</dt><dd>[[ text ]]</dd></div>
+          [[/each]]
+        </dl>
+      </div>
+      <figure class="cl-figure">
+        <div class="cl-map" role="img" aria-label="[[ figureAlt ]]">
+          <div class="cl-map-row cl-map-head"><span>[[ headName ]]</span><span>[[ headPlace ]]</span><span>[[ headUse ]]</span></div>
+          [[#each rows]]
+          <div class="cl-map-row"><span>[[ name ]]</span><img src="[[ logo ]]" alt=""><span class="cl-bar" style="width:[[ bar ]]%;"></span></div>
+          [[/each]]
+        </div>
+        <figcaption>[[ caption ]]</figcaption>
+      </figure>
+    </div>
+  </section>
+  [[/block]]
+  [[#block layers]]
+  <section id="[[ anchor ]]" class="cl-section" data-ground="[[ ground ]]">
+    <div class="cl-wrap">
+      [[> claude-head]]
+      <div class="cl-body cl-layers">
+        [[#each items]]
+        <div class="cl-layer" data-main="[[ main ]]" data-wide="[[ wide ]]">
+          <h3>[[ title ]]</h3>
+          <ul>
+            [[#each parts]]
+            <li>[[#if logo]]<img src="[[ logo ]]" alt="[[ name ]]">[[else]][[ name ]][[/if]][[#if sub]]<small>[[ sub ]]</small>[[/if]]</li>
+            [[/each]]
+          </ul>
+        </div>
+        [[/each]]
+      </div>
+      <p class="cl-flow" style="margin-top:18px;">
+        <span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13.5v-11M3.5 7L8 2.5 12.5 7"></path></svg>[[ up ]]</span>
+        <span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"></path></svg>[[ down ]]</span>
+      </p>
+    </div>
+  </section>
+  [[/block]]
+  [[#block invite]]
+  <section id="[[ anchor ]]" class="cl-section" data-ground="paper">
+    <div class="cl-wrap">
+      <div class="cl-invite" data-ground="ink">
+        <div>
+          <h2>[[ title ]]</h2>
+          <p>[[ text ]]</p>
+          <a class="cl-btn cl-btn-red" href="[[ button.href ]]">[[ button.label ]]</a>
+        </div>
+        <svg viewBox="0 0 200 200" aria-hidden="true" fill="none">
+          <circle cx="100" cy="100" r="72" stroke="#fff" stroke-opacity=".25" stroke-width="2"></circle>
+          <path d="M100 28a72 72 0 0 1 72 72" stroke="#E8A04C" stroke-width="4" stroke-linecap="round"></path>
+          <g fill="#23282F" stroke="#fff" stroke-opacity=".5" stroke-width="2"><circle cx="100" cy="172" r="17"></circle><circle cx="28" cy="100" r="17"></circle></g>
+          <g fill="#23282F" stroke="#E8A04C" stroke-width="3"><circle cx="100" cy="28" r="17"></circle><circle cx="172" cy="100" r="17"></circle></g>
+          <path d="M93 28l5 5 9-10M165 100l5 5 9-10" stroke="#E8A04C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+    </div>
+  </section>
+  [[/block]]
+  [[/each]]
+

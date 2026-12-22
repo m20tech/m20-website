@@ -138,6 +138,10 @@ export const LIBRARY = [
     items: {
       "intranet-transformation": { title: "Intranet transformation", tags: ["confluence", "intranet", "before and after", "refined", "case study", "hero"] },
       "jira-executive-dashboard": { title: "Jira executive dashboard", tags: ["jira", "dashboard", "kpi", "rag", "reporting", "case study", "hero"] },
+      "claude-context-layer": { title: "Claude context layer", tags: ["claude", "ai", "context", "guardrails", "jira", "confluence", "hero"] },
+      "org-wide-plugin": { title: "Org-wide plugin", tags: ["claude", "plugin", "rollout", "permissions", "deployment", "hero"] },
+      "meetings-to-status": { title: "Meetings to status", tags: ["claude", "learning loop", "meetings", "status", "reporting", "hero"] },
+      "ticket-to-change": { title: "Ticket to change", tags: ["claude code", "jira", "ticket", "development", "git", "hero"] },
     },
   },
   {

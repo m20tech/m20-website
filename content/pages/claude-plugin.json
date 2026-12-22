@@ -1,0 +1,209 @@
+{
+  "seo": {
+    "title": "Org-wide Claude Plugin for Jira and Confluence | M20",
+    "description": "Claude learns how your Jira and Confluence are organized, stays inside each person's permissions, and works the same way for your whole team.",
+    "image": "/assets/artwork/covers/org-wide-plugin.png",
+    "noindex": false
+  },
+  "hero": {
+    "eyebrow": "",
+    "current": "Org-wide plugin",
+    "title": "Context and guardrails, deployed to everyone",
+    "intro": "Claude learns how your Jira and Confluence are organized, stays inside each person's permissions, and works the same way for your whole team.",
+    "button": {
+      "label": "Book a Walkthrough",
+      "href": "/contact"
+    },
+    "second": {
+      "label": "Try the Walkthrough",
+      "href": "/claude/walkthrough"
+    },
+    "note": "",
+    "cover": "/assets/artwork/covers/org-wide-plugin.svg"
+  },
+  "sections": [
+    {
+      "_block": "columns",
+      "anchor": "why",
+      "ground": "paper",
+      "eyebrow": "",
+      "title": "Access gives Claude your data. Context tells it how your work runs.",
+      "text": "Connecting Claude to Jira is the easy part. Without context it guesses which project a ticket belongs to, mixes records that shouldn't meet, and changes things nobody approved.",
+      "example": {
+        "label": "What your team sees (illustrative)",
+        "kind": "chat",
+        "ask": "What's still open for this client before the renewal?",
+        "reply": "Three items: two open tickets in the delivery project and one unanswered question on the client page.",
+        "sources": "Sources: 2 Jira tickets, 1 Confluence page",
+        "note": "Answered from the right client's records only, within your own permissions."
+      },
+      "items": [
+        {
+          "title": "Built-in context around your data",
+          "text": "",
+          "points": [
+            "Knows your projects, records and how they connect",
+            "Follows your conventions and workflows in every conversation",
+            "Works out which client or project you mean, without guessing"
+          ]
+        },
+        {
+          "title": "Guardrails against data leaks and made-up answers",
+          "text": "",
+          "points": [
+            "Reads record fields instead of inferring them",
+            "Never follows links across unrelated records, so data doesn't mix",
+            "Asks before any change and cites the tickets and pages it used"
+          ]
+        },
+        {
+          "title": "Deployed to everyone automatically",
+          "text": "",
+          "points": [
+            "On for everyone from day one, with nothing to install",
+            "Sees only what each person can already see in Jira and Confluence",
+            "Improvements reach the whole team at once"
+          ]
+        }
+      ]
+    },
+    {
+      "_block": "map",
+      "anchor": "model",
+      "ground": "paper-alt",
+      "eyebrow": "",
+      "title": "A data model Claude reads, not guesses",
+      "text": "We map how your clients, work and documents connect across Jira and Confluence. Claude uses that map to tell which client or project a question is about, and asks when it can't tell.",
+      "items": [
+        {
+          "title": "Every entity mapped",
+          "text": "Where each record lives and how it links to the rest."
+        },
+        {
+          "title": "Built from your projects and spaces",
+          "text": "We write it from how your Jira and Confluence are set up today."
+        }
+      ],
+      "headName": "What it is",
+      "headPlace": "Where it lives",
+      "headUse": "How it connects",
+      "rows": [
+        {
+          "name": "Client",
+          "logo": "/assets/products/confluence.svg",
+          "bar": 82
+        },
+        {
+          "name": "Project",
+          "logo": "/assets/products/jira.svg",
+          "bar": 64
+        },
+        {
+          "name": "Request",
+          "logo": "/assets/products/jira.svg",
+          "bar": 90
+        },
+        {
+          "name": "Decision",
+          "logo": "/assets/products/confluence.svg",
+          "bar": 52
+        },
+        {
+          "name": "Team guide",
+          "logo": "/assets/products/confluence.svg",
+          "bar": 73
+        }
+      ],
+      "figureAlt": "Example map: clients, decisions and team guides live in Confluence, projects and requests live in Jira. How they connect is left blank.",
+      "caption": "Illustrative example. We fill in the connections with you, from your own setup."
+    },
+    {
+      "_block": "facts",
+      "anchor": "guardrails",
+      "ground": "paper",
+      "eyebrow": "",
+      "title": "Guardrails your team can read",
+      "text": "The rules apply to every conversation, for everyone. Your team can see what they are, and every change to them is reviewed before it goes out.",
+      "items": [
+        {
+          "title": "Their access only",
+          "text": "Only what each person can already see"
+        },
+        {
+          "title": "Reads, then answers",
+          "text": "Cites the tickets and pages it used"
+        },
+        {
+          "title": "Writes need a yes",
+          "text": "A person approves every change"
+        },
+        {
+          "title": "Jobs only report",
+          "text": "Scheduled runs never change tickets"
+        }
+      ]
+    },
+    {
+      "_block": "columns",
+      "anchor": "deploy",
+      "ground": "ink",
+      "eyebrow": "",
+      "title": "Everyone gets the same Claude",
+      "text": "This is how it runs at M20 today, for the whole team.",
+      "items": [
+        {
+          "title": "Always on",
+          "text": "Ready for every person from day one. No one runs an unmanaged setup.",
+          "points": []
+        },
+        {
+          "title": "Your permissions, nothing more",
+          "text": "Each person reaches only what they can already open in Jira and Confluence.",
+          "points": []
+        },
+        {
+          "title": "Reviewed updates",
+          "text": "Every improvement is reviewed, then reaches the whole team at once.",
+          "points": []
+        }
+      ]
+    },
+    {
+      "_block": "links",
+      "anchor": "more",
+      "ground": "paper",
+      "eyebrow": "",
+      "title": "The other two solutions",
+      "text": "Both run on the same plugin.",
+      "split": true,
+      "items": [
+        {
+          "title": "Learning and improvement loop",
+          "text": "Meetings keep status current. Corrections make the agents better.",
+          "href": "/claude/learning-loop",
+          "spot": "",
+          "meta": "",
+          "external": false
+        },
+        {
+          "title": "Claude Code integration",
+          "text": "Hand Claude Code a Jira ticket. Every change is tracked back in Jira.",
+          "href": "/claude/claude-code",
+          "spot": "",
+          "meta": "",
+          "external": false
+        }
+      ],
+      "threadTitle": "",
+      "threadText": ""
+    }
+  ],
+  "cta": {
+    "title": "Want this plugin built for your team?",
+    "text": "We tailor it to how your team works and roll it out with you.",
+    "button": {
+      "label": "Contact Us",
+      "href": "/contact"
+    }
+  }
+}

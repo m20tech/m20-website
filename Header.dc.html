@@ -29,9 +29,24 @@
             <a href="/" style="font:600 15px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;padding:8px 2px;">[[ nav.home ]]</a>
             <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:2px;right:2px;bottom:4px;height:2px;background:#C0392B;"></span></sc-if>
           </li>
-          <li style="position:relative;display:inline-flex;flex-direction:column;align-items:center;">
-            <a href="/ai" style="font:600 15px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;padding:8px 2px;">[[ nav.ai ]]</a>
+          <li style="position:relative;display:inline-flex;flex-direction:column;align-items:center;" onMouseEnter="{{ hoverAi }}" onMouseLeave="{{ unhoverAi }}" onFocus="{{ hoverAi }}" onBlur="{{ blurAi }}">
+            <a href="/ai" aria-haspopup="true" aria-expanded="{{ aiOpen }}" style="display:inline-flex;align-items:center;gap:7px;font:600 15px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;padding:8px 2px;">
+              [[ nav.ai ]]
+              <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" style="{{ aiChevronStyle }}"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+            </a>
             <sc-if value="{{ isAi }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:2px;right:2px;bottom:4px;height:2px;background:#C0392B;"></span></sc-if>
+            <sc-if value="{{ aiOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:12px;z-index:60;">
+                <ul style="min-width:200px;margin:0;padding:8px;list-style:none;background:#FAF7F4;border:1px solid #E4DCD3;border-radius:12px;box-shadow:0 18px 44px rgba(20,23,28,.16);">
+                  <li style="margin:0;">
+                    <a href="/ai" style="display:block;padding:10px 14px;border-radius:8px;font:500 14.5px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;white-space:nowrap;" style-hover="background:#F9E9E4;color:#96271C;">[[ nav.rovo ]]</a>
+                  </li>
+                  <li style="margin:0;">
+                    <a href="/claude" style="display:block;padding:10px 14px;border-radius:8px;font:500 14.5px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;white-space:nowrap;" style-hover="background:#F9E9E4;color:#96271C;">[[ nav.claude ]]</a>
+                  </li>
+                </ul>
+              </div>
+            </sc-if>
           </li>
           <li style="position:relative;display:inline-flex;flex-direction:column;align-items:center;">
             <a href="/atlassian-services" style="font:600 15px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;padding:8px 2px;">[[ nav.services ]]</a>
@@ -81,6 +96,7 @@
     <nav aria-label="Mobile" style="display:flex;flex-direction:column;gap:4px;padding:12px clamp(20px,4vw,48px) 24px;background:#FAF7F4;border-bottom:1px solid #E4DCD3;">
       <a href="/" style="padding:12px 4px;font:600 17px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;">[[ nav.home ]]</a>
       <a href="/ai" style="padding:12px 4px;font:600 17px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;">[[ nav.ai ]]</a>
+      <a href="/claude" style="padding:12px 4px;font:600 17px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;">[[ nav.claude ]]</a>
       <a href="/atlassian-services" style="padding:12px 4px;font:600 17px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;">[[ nav.services ]]</a>
       <a href="/case-studies" style="padding:12px 4px;font:600 17px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;">[[ nav.caseStudies ]]</a>
       <a href="/ai-value-proposition" style="padding:12px 4px;font:600 17px 'Source Sans 3', system-ui, sans-serif;color:#14171C;text-decoration:none;">[[ nav.valueProp ]]</a>
@@ -94,17 +110,18 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;activePage&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;home&quot;, &quot;options&quot;: [&quot;home&quot;, &quot;ai&quot;, &quot;services&quot;, &quot;case-studies&quot;, &quot;value-prop&quot;, &quot;learning-loop&quot;, &quot;partners&quot;, &quot;privacy&quot;, &quot;contact&quot;], &quot;tsType&quot;: &quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { mobileOpen: false, resHover: false, isDesktop: typeof window !== "undefined" ? window.innerWidth > 760 : true };
+  state = { mobileOpen: false, resHover: false, aiHover: false, isDesktop: typeof window !== "undefined" ? window.innerWidth > 760 : true };
   componentDidMount() {
     this._onResize = () => this.setState({ isDesktop: window.innerWidth > 760 });
     window.addEventListener("resize", this._onResize);
-    this._onKey = (e) => { if (e.key === "Escape") this.setState({ resHover: false }); };
+    this._onKey = (e) => { if (e.key === "Escape") this.setState({ resHover: false, aiHover: false }); };
     document.addEventListener("keydown", this._onKey);
   }
   componentWillUnmount() {
     window.removeEventListener("resize", this._onResize);
     document.removeEventListener("keydown", this._onKey);
     clearTimeout(this._resT);
+    clearTimeout(this._aiT);
   }
   renderVals() {
     const p = this.props.activePage || "home";
@@ -119,6 +136,15 @@ class Component extends DCLogic {
       resourcesOpen: resOpen,
       chevronStyle: resOpen ? "transform:rotate(180deg);transition:transform .18s ease" : "transition:transform .18s ease",
       toggleMobile: () => this.setState(s => ({ mobileOpen: !s.mobileOpen })),
+      aiOpen: this.state.aiHover,
+      aiChevronStyle: this.state.aiHover ? "transform:rotate(180deg);transition:transform .18s ease" : "transition:transform .18s ease",
+      hoverAi: () => { clearTimeout(this._aiT); this.setState({ aiHover: true }); },
+      unhoverAi: () => { clearTimeout(this._aiT); this._aiT = setTimeout(() => this.setState({ aiHover: false }), 220); },
+      blurAi: (e) => {
+        if (e.currentTarget && e.relatedTarget && e.currentTarget.contains(e.relatedTarget)) return;
+        clearTimeout(this._aiT);
+        this.setState({ aiHover: false });
+      },
       hoverResources: () => { clearTimeout(this._resT); this.setState({ resHover: true }); },
       unhoverResources: () => { clearTimeout(this._resT); this._resT = setTimeout(() => this.setState({ resHover: false }), 220); },
       blurResources: (e) => {

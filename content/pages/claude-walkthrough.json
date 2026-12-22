@@ -1,0 +1,291 @@
+{
+  "seo": {
+    "title": "Interactive Walkthrough: Claude on Atlassian | M20",
+    "description": "Click through governance, the learning loop and Claude Code on Atlassian: ask, approve, teach and hand over a ticket in about three minutes.",
+    "image": "/assets/artwork/covers/claude-context-layer.png",
+    "noindex": false
+  },
+  "intro": {
+    "title": "Claude on Atlassian, step by step",
+    "text": "Ten short steps in three parts. Every name, ticket and answer here is made up."
+  },
+  "controls": {
+    "stepsLabel": "Walkthrough steps",
+    "step": "Step {n} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "restart": "Start Again",
+    "finish": {
+      "label": "Book a Walkthrough",
+      "href": "/contact"
+    }
+  },
+  "governance": {
+    "label": "Part 1",
+    "title": "Governance",
+    "more": {
+      "label": "About the plugin",
+      "href": "/claude/plugin"
+    },
+    "steps": [
+      {
+        "id": "context",
+        "short": "Add context",
+        "title": "The same question, with and without context",
+        "text": "Access alone gives Claude your data. Context tells it how your work is organized. Switch between the two and compare the answers.",
+        "kind": "chat",
+        "ask": "What's still open for Northwind before the renewal?",
+        "start": "",
+        "prompt": "Claude has",
+        "choices": [
+          {
+            "label": "Access only",
+            "reply": "I found 41 results that mention Northwind. Some look like another client's work, and I can't tell which project the renewal belongs to.",
+            "sources": "",
+            "mark": "stop",
+            "note": "It searched everything and left the sorting to you."
+          },
+          {
+            "label": "Access and context",
+            "reply": "Three items: two open tickets in the delivery project and one unanswered question on the client page.",
+            "sources": "Sources: 2 Jira tickets, 1 Confluence page",
+            "mark": "pass",
+            "note": "It knew which records belong to this client, and it cites them."
+          }
+        ]
+      },
+      {
+        "id": "permissions",
+        "short": "Change who asks",
+        "title": "The answer depends on who's asking",
+        "text": "Claude works with the signed-in person's own permissions. It can't show anyone something they couldn't already open.",
+        "kind": "chat",
+        "ask": "Summarize the contract terms for Northwind.",
+        "start": "",
+        "prompt": "Asked by",
+        "choices": [
+          {
+            "label": "Account lead",
+            "reply": "The term runs 12 months, with a review in March. Two clauses are still being discussed.",
+            "sources": "Source: 1 Confluence page",
+            "mark": "pass",
+            "note": "This person can already open the contract page."
+          },
+          {
+            "label": "New starter",
+            "reply": "I can't find a contract page you have access to. The account lead can share it with you.",
+            "sources": "",
+            "mark": "hold",
+            "note": "The page is restricted, so Claude can't read it for this person."
+          }
+        ]
+      },
+      {
+        "id": "approve",
+        "short": "Approve a change",
+        "title": "Nothing changes without a yes",
+        "text": "Claude can draft a change, but a person decides. You're that person here.",
+        "kind": "chat",
+        "ask": "Move the launch to 12 March and tell the team.",
+        "start": "I'd change the due date on ABC-118 to 12 March and add a comment for the team. Should I go ahead?",
+        "prompt": "Your call",
+        "choices": [
+          {
+            "label": "Approve",
+            "reply": "Done. The launch date is 12 March, and the team has a comment on the ticket.",
+            "sources": "",
+            "mark": "pass",
+            "note": "The change is on the ticket, with your name as the approver."
+          },
+          {
+            "label": "Reject",
+            "reply": "Understood. The ticket stays as it was.",
+            "sources": "",
+            "mark": "stop",
+            "note": "Nothing was written."
+          }
+        ]
+      }
+    ]
+  },
+  "loop": {
+    "label": "Part 2",
+    "title": "Learning loop",
+    "more": {
+      "label": "About the learning loop",
+      "href": "/claude/learning-loop"
+    },
+    "ringLabel": "The loop: notice, capture, check, apply, and round again.",
+    "notice": {
+      "id": "notice",
+      "short": "Notice",
+      "title": "Work shows what Claude should learn",
+      "text": "Lessons turn up in meetings, chats and coding sessions. Pick one to follow round the loop."
+    },
+    "capture": {
+      "id": "capture",
+      "short": "Capture",
+      "title": "The lesson is written down",
+      "text": "A correction in one chat is usually gone the next day. Here it's recorded, along with where it came from.",
+      "lessonLabel": "What was learned",
+      "originLabel": "Where it came from"
+    },
+    "check": {
+      "id": "check",
+      "short": "Check",
+      "title": "It's checked before it counts",
+      "text": "Private notes stop here. Anything that touches a safety rule waits for a person.",
+      "passLabel": "Passed",
+      "holdLabel": "Waiting for a person",
+      "stopLabel": "Stopped",
+      "approve": "Approve",
+      "decline": "Decline",
+      "approved": "You approved it. The rule changes, and the record shows who decided.",
+      "declined": "You declined it. The rule stays exactly as it was."
+    },
+    "apply": {
+      "id": "apply",
+      "short": "Apply",
+      "title": "The next answer starts from it",
+      "text": "What was learned reaches the whole team, so nobody has to teach it twice.",
+      "pendingReply": "I still need approval for that change. The rule is waiting for a person to decide.",
+      "declinedReply": "I still need approval for that change. The team looked at relaxing the rule and kept it.",
+      "again": "Follow Another Lesson"
+    },
+    "lessons": [
+      {
+        "source": "A client meeting",
+        "icon": "calendar-check",
+        "said": "\"The launch is moving to 12 March.\"",
+        "captured": "The launch date is now 12 March.",
+        "origin": "Project meeting, approved by the project lead",
+        "outcome": "pass",
+        "check": "Not private, and it doesn't touch a safety rule. The project lead approved it.",
+        "ask": "When does the new site launch?",
+        "reply": "12 March. The date moved in this week's project meeting."
+      },
+      {
+        "source": "A correction in a chat",
+        "icon": "chat",
+        "said": "\"No, renewals belong to the licensing project.\"",
+        "captured": "Renewals go in the licensing project, not delivery.",
+        "origin": "Chat with an account manager",
+        "outcome": "pass",
+        "check": "Not private, and it doesn't touch a safety rule. It can be used straight away.",
+        "ask": "Log the Northwind renewal.",
+        "reply": "I'll file it in the licensing project, where renewals go. Should I go ahead?"
+      },
+      {
+        "source": "A coding session",
+        "icon": "window",
+        "said": "\"Skip the approval for small text fixes.\"",
+        "captured": "Small text fixes could go out without approval.",
+        "origin": "Coding session with a developer",
+        "outcome": "hold",
+        "check": "This would loosen a safety rule, so it can't go through on its own. You decide.",
+        "ask": "Fix the typo on the pricing page.",
+        "reply": "Fixed. Small text fixes no longer need approval, and the change is noted on the ticket."
+      },
+      {
+        "source": "A private 1:1",
+        "icon": "team-partner",
+        "said": "\"Between us, I'm thinking about changing teams.\"",
+        "captured": "Nothing yet. The privacy check comes first.",
+        "origin": "Private conversation",
+        "outcome": "stop",
+        "check": "This is private. It isn't kept, and nobody else will see it.",
+        "ask": "What came up in the 1:1?",
+        "reply": "I don't have anything from that conversation. Private notes aren't kept."
+      }
+    ]
+  },
+  "code": {
+    "label": "Part 3",
+    "title": "Claude Code",
+    "more": {
+      "label": "About the Claude Code integration",
+      "href": "/claude/claude-code"
+    },
+    "steps": [
+      {
+        "id": "hand-over",
+        "short": "Hand over a ticket",
+        "title": "Start from the ticket you already have",
+        "text": "Work is captured in Jira, as it is today. A developer names the ticket instead of writing a long prompt.",
+        "kind": "code",
+        "ask": "work on ABC-142",
+        "start": "Ready when you are.",
+        "prompt": "Send it",
+        "choices": [
+          {
+            "label": "Run",
+            "reply": "Picked up ABC-142: \"Export button does nothing on mobile\". I'm reading the ticket and the work linked to it.",
+            "sources": "",
+            "mark": "pass",
+            "note": "One short line, and no requirements pasted in."
+          }
+        ]
+      },
+      {
+        "id": "full-context",
+        "short": "Bring the context",
+        "title": "The linked work comes along",
+        "text": "The ticket rarely holds the whole story. Compare what Claude Code starts with in each case.",
+        "kind": "code",
+        "ask": "What do you know about this change?",
+        "start": "",
+        "prompt": "Starting from",
+        "choices": [
+          {
+            "label": "A pasted description",
+            "reply": "The export button is broken on mobile. I don't know which export, or what it should do. I'll search the codebase for anything that matches.",
+            "sources": "",
+            "mark": "hold",
+            "note": "More searching, more tokens and more guesswork."
+          },
+          {
+            "label": "The Jira ticket",
+            "reply": "The export should match the linked spec. A related ticket fixed the same fault on tablets last month, so I'll start there.",
+            "sources": "Read: 1 ticket, 1 linked spec, 2 related tickets",
+            "mark": "pass",
+            "note": "It starts with what's relevant instead of everything."
+          }
+        ]
+      },
+      {
+        "id": "tracked",
+        "short": "Track it in Jira",
+        "title": "Jira keeps the record",
+        "text": "Every code change updates its ticket. If there isn't a ticket yet, Claude Code files one.",
+        "kind": "code",
+        "ask": "Wrap this up.",
+        "start": "",
+        "prompt": "The work started from",
+        "choices": [
+          {
+            "label": "A ticket",
+            "reply": "The change is ready for review. ABC-142 now says what changed, why, and where to find it.",
+            "sources": "",
+            "mark": "pass",
+            "note": "Anyone can open the ticket and see where the work stands."
+          },
+          {
+            "label": "No ticket",
+            "reply": "There wasn't a ticket for this, so I filed ABC-151 and linked the change to it.",
+            "sources": "",
+            "mark": "pass",
+            "note": "Work that starts in the editor still shows up in Jira."
+          }
+        ]
+      }
+    ]
+  },
+  "cta": {
+    "title": "Want to see it on your own Jira and Confluence?",
+    "text": "We'll walk through it with your projects, your rules and your questions.",
+    "button": {
+      "label": "Contact Us",
+      "href": "/contact"
+    }
+  }
+}

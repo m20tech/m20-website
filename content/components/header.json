@@ -4,6 +4,8 @@
   "nav": {
     "home": "Home",
     "ai": "AI",
+    "rovo": "Rovo AI",
+    "claude": "Claude on Atlassian",
     "services": "Services",
     "resources": "Resources",
     "caseStudies": "Case Studies",

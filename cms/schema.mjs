@@ -52,6 +52,8 @@ const components = [
       object("nav", "Navigation labels", [
         string("home", "Home"),
         string("ai", "AI"),
+        string("rovo", "AI menu: Rovo"),
+        string("claude", "AI menu: Claude on Atlassian"),
         string("services", "Services"),
         string("resources", "Resources menu"),
         string("caseStudies", "Case Studies"),
@@ -125,6 +127,102 @@ const learningKind = (name, label) => ({
   name, label, type: "select", required: true, options: { values: LEARNING_KINDS },
 });
 
+// Claude on Atlassian (/claude): the hub and three solution pages share one
+// template (cms/partials/claude-page.html) and this set of section blocks.
+const opt = { required: false };
+const claudeHead = () => [
+  string("anchor", "Anchor", { description: "Used in links to this section, e.g. demos for #demos." }),
+  { name: "ground", label: "Background", type: "select", required: true, options: { values: ["paper", "paper-alt", "ink"] } },
+  string("eyebrow", "Eyebrow", { ...opt, description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say." }),
+  string("title", "Heading"),
+  text("text", "Text", opt),
+];
+const claudeItems = (label = "Items") => list("items", label, [string("title", "Title"), text("text", "Text")]);
+const claudeExample = () => object("example", "Example conversation", [
+  string("label", "Label"),
+  { name: "kind", label: "Kind", type: "select", required: true, options: { values: ["chat", "code"] } },
+  text("ask", "What the person says"),
+  text("reply", "Claude's reply"),
+  string("sources", "Sources line", opt),
+  text("note", "Note under the reply"),
+], opt);
+const claudeFields = () => [
+  seo(),
+  object("hero", "Hero", [
+    string("eyebrow", "Eyebrow", opt),
+    string("current", "Breadcrumb name", { ...opt, description: "This page's name in the breadcrumb. Leave empty on the hub." }),
+    string("title", "Heading"),
+    text("intro", "Intro"),
+    link("button", "Main button"),
+    link("second", "Second button"),
+    string("note", "Small print", opt),
+    artwork("covers", "cover", "Cover image", { description: "Background art on the right of the hero (decorative). Pick the cover's .svg." }),
+  ]),
+  blocks("sections", "Sections", [
+    block("columns", "Columns", [...claudeHead(), claudeExample(), list("items", "Columns", [
+      string("title", "Title"), text("text", "Text", opt), strings("points", "Checklist", opt),
+    ])]),
+    block("steps", "Steps", [...claudeHead(), claudeExample(), claudeItems("Steps")]),
+    block("links", "Linked rows", [...claudeHead(),
+      boolean("split", "Heading beside the rows"),
+      list("items", "Rows", [
+        string("title", "Title"), text("text", "Text"), string("href", "Link"),
+        artwork("spots", "spot", "Spot illustration"),
+        string("meta", "Detail after the title", { ...opt, description: "For example a video's length." }),
+        boolean("external", "Open in new tab"),
+      ]),
+      string("threadTitle", "Closing bar title", opt),
+      string("threadText", "Closing bar text", opt),
+    ]),
+    block("facts", "Term and definition list", [...claudeHead(), claudeItems()]),
+    block("map", "Illustrative data map", [...claudeHead(), claudeItems(),
+      string("headName", "First column heading"), string("headPlace", "Second column heading"), string("headUse", "Third column heading"),
+      list("rows", "Rows", [
+        string("name", "Name"), image("logo", "Product logo"),
+        number("bar", "Bar length (%)", { description: "The third column is a plain bar: real connections stay off public pages." }),
+      ]),
+      text("figureAlt", "Description for screen readers"),
+      text("caption", "Caption"),
+    ]),
+    block("layers", "Layer diagram", [...claudeHead(),
+      list("items", "Layers, top to bottom", [
+        string("title", "Title"), boolean("main", "Highlight this layer"), boolean("wide", "Wide tiles"),
+        list("parts", "Tiles", [
+          string("name", "Name"), string("sub", "Small text", opt),
+          image("logo", "Logo", { ...opt, description: "Official product logo. Shown instead of the name." }),
+        ]),
+      ]),
+      string("up", "Upward arrow label"), string("down", "Downward arrow label"),
+    ]),
+    block("invite", "Walkthrough invitation", [
+      string("anchor", "Anchor"), string("title", "Heading"), text("text", "Text"), link("button", "Button"),
+    ]),
+  ]),
+  object("cta", "Closing call to action", [string("title", "Heading"), text("text", "Text"), link("button", "Button")]),
+];
+
+// The interactive walkthrough (/claude/walkthrough).
+const STATUS = ["pass", "hold", "stop"];
+const status = (name, label) => ({ name, label, type: "select", required: true, options: { values: STATUS } });
+const stepId = () => string("id", "ID", { description: "Used in links, e.g. notice for /claude/walkthrough#notice. Don't change it once shared.", pattern: { regex: "^[a-z][a-z-]*$", message: "Use lowercase letters and hyphens." } });
+const walkPart = (name, label) => object(name, label, [
+  string("label", "Label"), string("title", "Title"), link("more", "Link to the solution page"),
+  list("steps", "Steps", [
+    stepId(), string("short", "Name in the step list"), string("title", "Heading"), text("text", "Text"),
+    { name: "kind", label: "Kind", type: "select", required: true, options: { values: ["chat", "code"] } },
+    text("ask", "What the person says"),
+    text("start", "Reply before anything is picked", { ...opt, description: "Leave empty to show the first choice straight away." }),
+    string("prompt", "Label for the choices"),
+    list("choices", "Choices", [
+      string("label", "Button"), text("reply", "Claude's reply"), string("sources", "Sources line", opt),
+      status("mark", "Mark"), text("note", "What this shows"),
+    ]),
+  ]),
+]);
+const loopStep = (name, label, extra = []) => object(name, label, [
+  stepId(), string("short", "Name in the step list"), string("title", "Heading"), text("text", "Text"), ...extra,
+]);
+
 const pages = [
   {
     name: "home",
@@ -187,7 +285,7 @@ const pages = [
     path: "content/pages/ai.json",
     fields: [
       seo(),
-      object("hero", "Hero", [eyebrow(), string("title", "Heading"), text("intro", "Intro"), link("cta", "Button")]),
+      object("hero", "Hero", [eyebrow(), string("title", "Heading"), text("intro", "Intro"), link("cta", "Button"), link("second", "Second button")]),
       object("meet", "Meet Rovo", [
         eyebrow(),
         string("title", "Heading"),
@@ -281,6 +379,48 @@ const pages = [
         string("url", "Website"),
         string("linkLabel", "Link text"),
       ]),
+    ],
+  },
+  { name: "claude", label: "Claude on Atlassian", template: "claude/index.html", path: "content/pages/claude.json", fields: claudeFields() },
+  { name: "claude-plugin", label: "Claude: org-wide plugin", template: "claude/plugin/index.html", path: "content/pages/claude-plugin.json", fields: claudeFields() },
+  { name: "claude-learning-loop", label: "Claude: learning loop", template: "claude/learning-loop/index.html", path: "content/pages/claude-learning-loop.json", fields: claudeFields() },
+  { name: "claude-code", label: "Claude: Claude Code integration", template: "claude/claude-code/index.html", path: "content/pages/claude-code.json", fields: claudeFields() },
+  {
+    name: "claude-walkthrough",
+    label: "Claude: interactive walkthrough",
+    template: "claude/walkthrough/index.html",
+    path: "content/pages/claude-walkthrough.json",
+    fields: [
+      seo(),
+      object("intro", "Intro", [string("title", "Heading"), text("text", "Text")]),
+      object("controls", "Buttons and labels", [
+        string("stepsLabel", "Step list label"),
+        string("step", "Step counter", { description: "{n} and {total} are filled in." }),
+        string("back", "Back"), string("next", "Next"), string("restart", "Start again"),
+        link("finish", "Button on the last step"),
+      ]),
+      walkPart("governance", "Part 1: governance"),
+      object("loop", "Part 2: learning loop", [
+        string("label", "Label"), string("title", "Title"), link("more", "Link to the solution page"),
+        string("ringLabel", "Diagram description for screen readers"),
+        loopStep("notice", "Step: notice"),
+        loopStep("capture", "Step: capture", [string("lessonLabel", "Lesson label"), string("originLabel", "Origin label")]),
+        loopStep("check", "Step: check", [
+          string("passLabel", "Passed label"), string("holdLabel", "Waiting label"), string("stopLabel", "Stopped label"),
+          string("approve", "Approve button"), string("decline", "Decline button"),
+          text("approved", "After approving"), text("declined", "After declining"),
+        ]),
+        loopStep("apply", "Step: apply", [
+          text("pendingReply", "Reply while undecided"), text("declinedReply", "Reply after declining"), string("again", "Follow another button"),
+        ]),
+        list("lessons", "Lessons to follow", [
+          string("source", "Source"), icon(), text("said", "What was said"), text("captured", "What was learned"),
+          string("origin", "Where it came from"), status("outcome", "Outcome of the check"), text("check", "What the check found"),
+          text("ask", "The next question"), text("reply", "Claude's next answer"),
+        ]),
+      ]),
+      walkPart("code", "Part 3: Claude Code"),
+      object("cta", "Closing call to action", [string("title", "Heading"), text("text", "Text"), link("button", "Button")]),
     ],
   },
   {

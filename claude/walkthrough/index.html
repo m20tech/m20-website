@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+[[> head]]
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="/image-slot.js"></script>
+[[> claude-style]]
+  <style>
+    .wt { background: #14171C; color: #fff; padding-block: clamp(28px,3.4vw,44px) clamp(36px,4.5vw,52px); }
+    .wt-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 32px; margin-bottom: clamp(22px,2.6vw,32px); }
+    .wt-top .cl-crumb { margin: 0 0 10px; }
+    .wt-top h1 { font: 700 clamp(30px,3.8vw,44px)/1.14 'Source Serif 4', Georgia, serif; margin: 0; }
+    .wt-top > p { margin: 0; max-width: 40ch; color: #C9CDD6; font-size: 16.5px; line-height: 1.5; }
+    .wt-grid { display: grid; grid-template-columns: 218px minmax(0,1fr); gap: clamp(24px,3.4vw,48px); align-items: stretch; }
+
+    /* Step list */
+    .wt-part { margin: 0 0 22px; }
+    .wt-part-t { display: flex; align-items: baseline; gap: 9px; margin: 0 0 6px; font: 600 19px/1.3 'Source Serif 4', Georgia, serif; color: #C9CDD6; }
+    .wt-part-t span { font: 600 14px/1.3 'Source Sans 3', system-ui, sans-serif; color: #9AA1AD; }
+    .wt-part[data-on="true"] .wt-part-t { color: #fff; }
+    .wt-part[data-on="true"] .wt-part-t span { color: #E8A04C; }
+    .wt-stops { list-style: none; margin: 0; padding: 0; }
+    .wt-stop { display: block; width: 100%; text-align: left; min-height: 38px; padding: 7px 12px; margin-left: -12px; border: 0; border-radius: 10px; background: none; color: #C9CDD6; font: 500 16px/1.4 'Source Sans 3', system-ui, sans-serif; cursor: pointer; transition: background .18s ease, color .18s ease; }
+    .wt-stop:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .wt-stop[aria-current="step"] { background: #FAF7F4; color: #14171C; font-weight: 600; }
+
+    /* Stage */
+    .wt-stage { min-width: 0; display: flex; flex-direction: column; background: #23282F; border: 1px solid rgba(255,255,255,.08); border-radius: 22px; }
+    .wt-body { flex: 1; padding: clamp(22px,3vw,38px); min-height: 440px; box-sizing: border-box; }
+    .wt-panel { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: clamp(24px,3.4vw,44px); align-items: start; animation: wt-in .45s cubic-bezier(.16,1,.3,1); }
+    .wt-copy h2 { font: 600 clamp(25px,2.7vw,33px)/1.18 'Source Serif 4', Georgia, serif; margin: 0 0 14px; }
+    .wt-h:focus { outline: none; }
+    .wt-copy p { margin: 0; color: #D5D9E1; font-size: 17px; line-height: 1.6; }
+    .wt-scene { display: grid; gap: 16px; align-content: start; }
+    .wt-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .wt-prompt { margin-right: 6px; font-size: 15px; color: #C9CDD6; }
+    .wt-choice { min-height: 40px; padding: 7px 18px; border-radius: 999px; border: 2px solid rgba(255,255,255,.6); background: transparent; color: #fff; font: 600 15px/1.3 'Source Sans 3', system-ui, sans-serif; cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+    .wt-choice:hover { background: rgba(255,255,255,.12); }
+    .wt-choice[aria-pressed="true"] { background: #C0392B; border-color: #C0392B; }
+    .cl-page .wt-choice:focus-visible { border-radius: 999px; }
+    .wt-out { min-height: 172px; }
+    .wt-in { display: grid; gap: 14px; animation: wt-in .4s cubic-bezier(.16,1,.3,1); }
+    .wt-note { display: flex; gap: 10px; margin: 0; font-size: 16px; line-height: 1.5; color: #EDE7DE; }
+    .wt-mark { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background-repeat: no-repeat; background-position: center; background-size: 14px 14px; }
+    .wt-mark[data-mark="pass"] { background-color: #2F9460; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+    .wt-mark[data-mark="hold"] { background-color: #E8A04C; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2314171C' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M12 4.5v9M12 19v.2'/%3E%3C/svg%3E"); }
+    .wt-mark[data-mark="stop"] { background-color: #E0533F; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E"); }
+
+    /* The loop */
+    .wt-loop { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: clamp(24px,3.4vw,44px); align-items: start; }
+    .wt-ring { display: block; width: 100%; max-width: 250px; height: auto; margin: 26px auto 0; overflow: visible; }
+    .wt-ring text { font: 600 15px 'Source Sans 3', system-ui, sans-serif; fill: #C9CDD6; }
+    .wt-ring .wt-arc { transition: stroke-dashoffset .7s cubic-bezier(.16,1,.3,1); }
+    .wt-ring .wt-dot { transform-origin: 130px 130px; transition: transform .7s cubic-bezier(.16,1,.3,1); }
+    .wt-node circle { fill: #23282F; stroke: rgba(255,255,255,.45); stroke-width: 2; }
+    .wt-node[data-on="true"] circle { stroke: #E8A04C; }
+    .wt-node[data-on="true"] text { fill: #fff; }
+    .wt-lessons { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .wt-lesson { width: 100%; display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 2px 14px; text-align: left; padding: 14px 18px; border: 2px solid rgba(255,255,255,.16); border-radius: 14px; background: #14171C; color: #fff; cursor: pointer; font: inherit; transition: border-color .18s ease, background .18s ease; }
+    .wt-lesson svg { grid-row: span 2; margin-top: 3px; color: #C9CDD6; }
+    .wt-lesson b { font: 600 15px/1.4 'Source Sans 3', system-ui, sans-serif; color: #C9CDD6; }
+    .wt-lesson span { font-size: 17px; line-height: 1.45; }
+    .wt-lesson:hover { border-color: rgba(255,255,255,.6); }
+    .wt-lesson[aria-pressed="true"] { background: #FAF7F4; border-color: #FAF7F4; color: #14171C; }
+    .wt-lesson[aria-pressed="true"] b { color: #5A6270; }
+    .wt-lesson[aria-pressed="true"] svg { color: #C0392B; }
+    .wt-card { margin: 0; background: #FAF7F4; color: #14171C; border-radius: 14px; padding: 8px 22px; animation: wt-in .4s cubic-bezier(.16,1,.3,1); }
+    .wt-card div { padding: 14px 0; }
+    .wt-card div + div { border-top: 1px solid #E4DCD3; }
+    .wt-card dt { font-size: 15px; color: #5A6270; }
+    .wt-card dd { margin: 2px 0 0; font: 600 19px/1.35 'Source Serif 4', Georgia, serif; }
+    .wt-verdict { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 20px/1.3 'Source Serif 4', Georgia, serif; }
+    .wt-verdict .wt-mark { width: 26px; height: 26px; margin: 0; }
+    .wt-why { margin: 0; color: #EDE7DE; }
+
+    /* Controls */
+    .wt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px clamp(22px,3vw,38px); border-top: 1px solid rgba(255,255,255,.1); }
+    .wt-count { margin: 0; font-size: 15px; color: #C9CDD6; font-variant-numeric: tabular-nums; }
+    .wt-more { font-size: 15px; font-weight: 600; color: #F5C98F; padding-block: 8px; }
+    .wt-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .wt-move { margin-left: auto; display: flex; gap: 10px; }
+    .wt-move .cl-btn { min-height: 42px; min-width: 92px; }
+    .cl-btn:disabled { opacity: .4; cursor: default; }
+    .cl-btn-ghost:disabled:hover { background: rgba(20,23,28,.4); }
+    @keyframes wt-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 960px) {
+      .wt-grid { grid-template-columns: minmax(0,1fr); }
+      .wt-nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+      .wt-part { margin: 0; }
+      .wt-part-t { flex-direction: column; gap: 0; margin: 0; padding-top: 10px; border-top: 3px solid rgba(255,255,255,.2); font-size: 17px; }
+      .wt-part[data-on="true"] .wt-part-t { border-color: #E8A04C; }
+      .wt-stops { display: flex; gap: 2px; margin: 2px 0 0 -8px; }
+      .wt-stops li { flex: 0 1 40px; }
+      .wt-stop { margin: 0; min-height: 40px; padding: 0; position: relative; font-size: 0; }
+      .wt-stop::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: rgba(255,255,255,.4); }
+      .wt-stop[aria-current="step"] { background: none; }
+      .wt-stop[aria-current="step"]::before { background: #E8A04C; width: 14px; height: 14px; margin: -7px; }
+    }
+    @media (max-width: 760px) {
+      .wt-panel, .wt-loop { grid-template-columns: minmax(0,1fr); }
+      .wt-ring { max-width: 190px; margin-top: 18px; }
+      .wt-body { min-height: 0; }
+      .wt-move { width: 100%; margin: 0; }
+      .wt-move .cl-btn { flex: 1; min-height: 46px; }
+    }
+  </style>
+</helmet>
+
+<div class="cl-page">
+
+  <dc-import name="Header" active-page="ai" hint-size="100%,76px"></dc-import>
+
+  <section class="wt" data-ground="ink">
+    <div class="cl-wrap">
+      <div class="wt-top">
+        <div>
+          <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/ai">AI</a> / <a href="/claude">Claude on Atlassian</a> / <span aria-current="page">Walkthrough</span></nav>
+          <h1>[[ intro.title ]]</h1>
+        </div>
+        <p>[[ intro.text ]]</p>
+      </div>
+
+      <div class="wt-grid">
+        <nav class="wt-nav" aria-label="[[ controls.stepsLabel ]]">
+            <div class="wt-part" data-on="{{ part === 'governance' }}">
+              <p class="wt-part-t"><span>[[ governance.label ]]</span>[[ governance.title ]]</p>
+              <ul class="wt-stops">
+              [[#each governance.steps]]
+              <li><button type="button" class="wt-stop" data-id="[[ id ]]" aria-current="{{ current['[[ id ]]'] }}" onClick="{{ go }}">[[ short ]]</button></li>
+              [[/each]]
+              </ul>
+            </div>
+            <div class="wt-part" data-on="{{ part === 'loop' }}">
+              <p class="wt-part-t"><span>[[ loop.label ]]</span>[[ loop.title ]]</p>
+              <ul class="wt-stops">
+              <li><button type="button" class="wt-stop" data-id="[[ loop.notice.id ]]" aria-current="{{ current['[[ loop.notice.id ]]'] }}" onClick="{{ go }}">[[ loop.notice.short ]]</button></li>
+              <li><button type="button" class="wt-stop" data-id="[[ loop.capture.id ]]" aria-current="{{ current['[[ loop.capture.id ]]'] }}" onClick="{{ go }}">[[ loop.capture.short ]]</button></li>
+              <li><button type="button" class="wt-stop" data-id="[[ loop.check.id ]]" aria-current="{{ current['[[ loop.check.id ]]'] }}" onClick="{{ go }}">[[ loop.check.short ]]</button></li>
+              <li><button type="button" class="wt-stop" data-id="[[ loop.apply.id ]]" aria-current="{{ current['[[ loop.apply.id ]]'] }}" onClick="{{ go }}">[[ loop.apply.short ]]</button></li>
+              </ul>
+            </div>
+            <div class="wt-part" data-on="{{ part === 'code' }}">
+              <p class="wt-part-t"><span>[[ code.label ]]</span>[[ code.title ]]</p>
+              <ul class="wt-stops">
+              [[#each code.steps]]
+              <li><button type="button" class="wt-stop" data-id="[[ id ]]" aria-current="{{ current['[[ id ]]'] }}" onClick="{{ go }}">[[ short ]]</button></li>
+              [[/each]]
+              </ul>
+            </div>
+        </nav>
+
+        <div class="wt-stage" id="stage">
+          <div class="wt-body">
+          [[#each governance.steps]]
+          <sc-if value="{{ at === '[[ id ]]' }}">
+            <div class="wt-panel" data-kind="[[ kind ]]">
+              <div class="wt-copy">
+                <h2 class="wt-h" tabindex="-1">[[ title ]]</h2>
+                <p>[[ text ]]</p>
+              </div>
+              <div class="wt-scene">
+                <p class="cl-ask" data-kind="[[ kind ]]">[[ ask ]]</p>
+                <div class="wt-choices" role="group" aria-label="[[ prompt ]]">
+                  <span class="wt-prompt">[[ prompt ]]</span>
+                  [[#each choices]]
+                  <button type="button" class="wt-choice" data-step="[[ id ]]" data-i="[[ @index ]]" aria-pressed="{{ picks['[[ id ]]'] === [[ @index ]] }}" onClick="{{ pick }}">[[ label ]]</button>
+                  [[/each]]
+                </div>
+                <div class="wt-out" aria-live="polite">
+                  [[#if start]]
+                  <sc-if value="{{ picks['[[ id ]]'] === -1 }}">
+                    <p class="cl-reply">[[ start ]]</p>
+                  </sc-if>
+                  [[/if]]
+                  [[#each choices]]
+                  <sc-if value="{{ picks['[[ id ]]'] === [[ @index ]] }}">
+                    <div class="wt-in">
+                      <p class="cl-reply">[[ reply ]][[#if sources]]<span>[[ sources ]]</span>[[/if]]</p>
+                      <p class="wt-note"><i class="wt-mark" data-mark="[[ mark ]]" aria-hidden="true"></i><span>[[ note ]]</span></p>
+                    </div>
+                  </sc-if>
+                  [[/each]]
+                </div>
+              </div>
+            </div>
+          </sc-if>
+          [[/each]]
+            <sc-if value="{{ part === 'loop' }}">
+              <div class="wt-loop">
+                <div class="wt-copy">
+                <sc-if value="{{ at === '[[ loop.notice.id ]]' }}">
+                  <div>
+                    <h2 class="wt-h" tabindex="-1">[[ loop.notice.title ]]</h2>
+                    <p>[[ loop.notice.text ]]</p>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ at === '[[ loop.capture.id ]]' }}">
+                  <div>
+                    <h2 class="wt-h" tabindex="-1">[[ loop.capture.title ]]</h2>
+                    <p>[[ loop.capture.text ]]</p>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ at === '[[ loop.check.id ]]' }}">
+                  <div>
+                    <h2 class="wt-h" tabindex="-1">[[ loop.check.title ]]</h2>
+                    <p>[[ loop.check.text ]]</p>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ at === '[[ loop.apply.id ]]' }}">
+                  <div>
+                    <h2 class="wt-h" tabindex="-1">[[ loop.apply.title ]]</h2>
+                    <p>[[ loop.apply.text ]]</p>
+                  </div>
+                </sc-if>
+                  <svg class="wt-ring" viewBox="0 0 260 260" role="img" aria-label="[[ loop.ringLabel ]]">
+                    <circle cx="130" cy="130" r="80" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"></circle>
+                    <circle class="wt-arc" cx="130" cy="130" r="80" fill="none" stroke="#E8A04C" stroke-width="4" stroke-linecap="round" transform="rotate(-90 130 130)" stroke-dasharray="502.7" stroke-dashoffset="{{ arc }}"></circle>
+                    <g class="wt-node" data-on="{{ reached.0 }}"><circle cx="130" cy="50" r="13"></circle><text x="130" y="26" text-anchor="middle">[[ loop.notice.short ]]</text></g>
+                    <g class="wt-node" data-on="{{ reached.1 }}"><circle cx="210" cy="130" r="13"></circle><text x="230" y="135" text-anchor="start">[[ loop.capture.short ]]</text></g>
+                    <g class="wt-node" data-on="{{ reached.2 }}"><circle cx="130" cy="210" r="13"></circle><text x="130" y="244" text-anchor="middle">[[ loop.check.short ]]</text></g>
+                    <g class="wt-node" data-on="{{ reached.3 }}"><circle cx="50" cy="130" r="13"></circle><text x="30" y="135" text-anchor="end">[[ loop.apply.short ]]</text></g>
+                    <g class="wt-dot" style="{{ dotStyle }}"><circle cx="130" cy="50" r="7" fill="#E8A04C"></circle></g>
+                  </svg>
+                </div>
+
+                <div class="wt-scene">
+                  <sc-if value="{{ at === '[[ loop.notice.id ]]' }}">
+                    <ul class="wt-lessons">
+                      [[#each loop.lessons]]
+                      <li><button type="button" class="wt-lesson" data-i="[[ @index ]]" aria-pressed="{{ lesson === [[ @index ]] }}" onClick="{{ choose }}">[[icon icon width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"]]<b>[[ source ]]</b><span>[[ said ]]</span></button></li>
+                      [[/each]]
+                    </ul>
+                  </sc-if>
+                  [[#each loop.lessons]]
+                  <sc-if value="{{ show === 'capture-[[ @index ]]' }}">
+                    <dl class="wt-card">
+                      <div><dt>[[ loop.capture.lessonLabel ]]</dt><dd>[[ captured ]]</dd></div>
+                      <div><dt>[[ loop.capture.originLabel ]]</dt><dd>[[ origin ]]</dd></div>
+                    </dl>
+                  </sc-if>
+                  <sc-if value="{{ show === 'check-[[ @index ]]' }}">
+                    <div class="wt-scene">
+                      <dl class="wt-card"><div><dt>[[ loop.capture.lessonLabel ]]</dt><dd>[[ captured ]]</dd></div></dl>
+                      <p class="wt-verdict"><i class="wt-mark" data-mark="{{ verdictMark }}" aria-hidden="true"></i>{{ verdict }}</p>
+                      <p class="wt-why" aria-live="polite">{{ why }}</p>
+                      <sc-if value="{{ needsPerson }}">
+                        <div class="wt-choices">
+                          <button type="button" class="wt-choice" data-decision="approved" aria-pressed="{{ decision === 'approved' }}" onClick="{{ decide }}">[[ loop.check.approve ]]</button>
+                          <button type="button" class="wt-choice" data-decision="declined" aria-pressed="{{ decision === 'declined' }}" onClick="{{ decide }}">[[ loop.check.decline ]]</button>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ show === 'apply-[[ @index ]]' }}">
+                    <div class="wt-scene">
+                      <p class="cl-ask" data-kind="chat">[[ ask ]]</p>
+                      <p class="cl-reply">{{ applied }}</p>
+                      <div><button type="button" class="wt-choice" data-id="[[ loop.notice.id ]]" onClick="{{ go }}">[[ loop.apply.again ]]</button></div>
+                    </div>
+                  </sc-if>
+                  [[/each]]
+                </div>
+              </div>
+            </sc-if>
+          [[#each code.steps]]
+          <sc-if value="{{ at === '[[ id ]]' }}">
+            <div class="wt-panel" data-kind="[[ kind ]]">
+              <div class="wt-copy">
+                <h2 class="wt-h" tabindex="-1">[[ title ]]</h2>
+                <p>[[ text ]]</p>
+              </div>
+              <div class="wt-scene">
+                <p class="cl-ask" data-kind="[[ kind ]]">[[ ask ]]</p>
+                <div class="wt-choices" role="group" aria-label="[[ prompt ]]">
+                  <span class="wt-prompt">[[ prompt ]]</span>
+                  [[#each choices]]
+                  <button type="button" class="wt-choice" data-step="[[ id ]]" data-i="[[ @index ]]" aria-pressed="{{ picks['[[ id ]]'] === [[ @index ]] }}" onClick="{{ pick }}">[[ label ]]</button>
+                  [[/each]]
+                </div>
+                <div class="wt-out" aria-live="polite">
+                  [[#if start]]
+                  <sc-if value="{{ picks['[[ id ]]'] === -1 }}">
+                    <p class="cl-reply">[[ start ]]</p>
+                  </sc-if>
+                  [[/if]]
+                  [[#each choices]]
+                  <sc-if value="{{ picks['[[ id ]]'] === [[ @index ]] }}">
+                    <div class="wt-in">
+                      <p class="cl-reply">[[ reply ]][[#if sources]]<span>[[ sources ]]</span>[[/if]]</p>
+                      <p class="wt-note"><i class="wt-mark" data-mark="[[ mark ]]" aria-hidden="true"></i><span>[[ note ]]</span></p>
+                    </div>
+                  </sc-if>
+                  [[/each]]
+                </div>
+              </div>
+            </div>
+          </sc-if>
+          [[/each]]
+          </div>
+
+          <div class="wt-bar">
+            <p class="wt-count">{{ counter }}</p>
+            <sc-if value="{{ part === 'governance' }}"><a class="wt-more" href="[[ governance.more.href ]]">[[ governance.more.label ]]</a></sc-if>
+            <sc-if value="{{ part === 'loop' }}"><a class="wt-more" href="[[ loop.more.href ]]">[[ loop.more.label ]]</a></sc-if>
+            <sc-if value="{{ part === 'code' }}"><a class="wt-more" href="[[ code.more.href ]]">[[ code.more.label ]]</a></sc-if>
+            <div class="wt-move">
+              <sc-if value="{{ !last }}">
+                <button type="button" class="cl-btn cl-btn-ghost" disabled="{{ first }}" onClick="{{ back }}">[[ controls.back ]]</button>
+              </sc-if>
+              <sc-if value="{{ !last }}">
+                <button type="button" class="cl-btn cl-btn-red" onClick="{{ next }}">[[ controls.next ]]</button>
+              </sc-if>
+              <sc-if value="{{ last }}">
+                <button type="button" class="cl-btn cl-btn-ghost" onClick="{{ restart }}">[[ controls.restart ]]</button>
+              </sc-if>
+              <sc-if value="{{ last }}">
+                <a class="cl-btn cl-btn-red" href="[[ controls.finish.href ]]">[[ controls.finish.label ]]</a>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+[[> claude-cta]]
+
+  <dc-import name="Footer" hint-size="100%,180px"></dc-import>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  steps = [].concat(
+    [[json governance.steps]].map((s) => ({ id: s.id, part: "governance", pick: s.start ? -1 : 0 })),
+    [ [[json loop.notice.id]], [[json loop.capture.id]], [[json loop.check.id]], [[json loop.apply.id]]].map((id, i) => ({ id, part: "loop", stop: i })),
+    [[json code.steps]].map((s) => ({ id: s.id, part: "code", pick: s.start ? -1 : 0 })));
+  lessons = [ [[#each loop.lessons]]{ outcome: [[json outcome]], check: [[json check]], reply: [[json reply]] }, [[/each]]];
+  words = {
+    check: { passLabel: [[json loop.check.passLabel]], holdLabel: [[json loop.check.holdLabel]], stopLabel: [[json loop.check.stopLabel]], approved: [[json loop.check.approved]], declined: [[json loop.check.declined]] },
+    apply: { pendingReply: [[json loop.apply.pendingReply]], declinedReply: [[json loop.apply.declinedReply]] },
+    step: [[json controls.step]] };
+  fresh() {
+    const picks = {};
+    this.steps.forEach((s) => { if (s.pick !== undefined) picks[s.id] = s.pick; });
+    return { n: 0, picks, lesson: 0, decision: "" };
+  }
+  state = this.fresh();
+  indexOf(id) { return this.steps.findIndex((s) => s.id === id); }
+  // Move to a step: update the address so it can be shared, then put focus on
+  // the new heading so keyboard and screen reader users follow along.
+  show(n, extra) {
+    if (n < 0 || n >= this.steps.length) return;
+    this.setState({ ...extra, n }, () => {
+      history.replaceState(null, "", "#" + this.steps[n].id);
+      requestAnimationFrame(() => {
+        const h = document.querySelector("#stage .wt-h");
+        if (h) h.focus({ preventScroll: true });
+        const stage = document.getElementById("stage");
+        const top = stage ? stage.getBoundingClientRect().top : 0;
+        if (top < 76 || top > window.innerHeight * 0.6) window.scrollTo({ top: window.scrollY + top - 92 });
+      });
+    });
+  }
+  fromHash() {
+    const n = this.indexOf(location.hash.slice(1));
+    if (n > -1 && n !== this.state.n) this.setState({ n });
+  }
+  componentDidMount() {
+    this.fromHash();
+    this._onHash = () => this.fromHash();
+    window.addEventListener("hashchange", this._onHash);
+  }
+  componentWillUnmount() { window.removeEventListener("hashchange", this._onHash); }
+  renderVals() {
+    const { n, picks, lesson, decision } = this.state;
+    const step = this.steps[n];
+    const l = this.lessons[lesson];
+    const c = this.words.check, a = this.words.apply;
+    const held = l.outcome === "hold";
+    const mark = held && decision ? (decision === "approved" ? "pass" : "stop") : l.outcome;
+    const stop = step.stop === undefined ? 0 : step.stop;
+    const names = ["notice", "capture", "check", "apply"];
+    const current = {};
+    this.steps.forEach((s, i) => { current[s.id] = i === n ? "step" : "false"; });
+    return {
+      at: step.id,
+      part: step.part,
+      current,
+      picks,
+      lesson,
+      decision,
+      show: step.part === "loop" ? names[stop] + "-" + lesson : "",
+      reached: [0, 1, 2, 3].map((i) => i <= stop),
+      arc: String(502.7 * (1 - stop / 4)),
+      dotStyle: "transform:rotate(" + stop * 90 + "deg)",
+      needsPerson: held,
+      verdictMark: mark,
+      verdict: held && !decision ? c.holdLabel : mark === "pass" ? c.passLabel : c.stopLabel,
+      why: held && decision ? c[decision] : l.check,
+      applied: held && !decision ? a.pendingReply : held && decision === "declined" ? a.declinedReply : l.reply,
+      first: n === 0,
+      last: n === this.steps.length - 1,
+      counter: this.words.step.replace("{n}", n + 1).replace("{total}", this.steps.length),
+      go: (e) => this.show(this.indexOf(e.currentTarget.dataset.id)),
+      next: () => this.show(n + 1),
+      back: () => this.show(n - 1),
+      restart: () => this.show(0, this.fresh()),
+      pick: (e) => {
+        const d = e.currentTarget.dataset;
+        this.setState({ picks: { ...picks, [d.step]: Number(d.i) } });
+      },
+      choose: (e) => this.setState({ lesson: Number(e.currentTarget.dataset.i), decision: "" }),
+      decide: (e) => this.setState({ decision: e.currentTarget.dataset.decision }),
+    };
+  }
+}
+</script>
+</body>
+</html>

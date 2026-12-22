@@ -11,6 +11,10 @@
     "cta": {
       "href": "/contact",
       "label": "Learn more →"
+    },
+    "second": {
+      "label": "Claude on Atlassian",
+      "href": "/claude"
     }
   },
   "meet": {

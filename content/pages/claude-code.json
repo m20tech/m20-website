@@ -1,0 +1,159 @@
+{
+  "seo": {
+    "title": "Claude Code and Jira Integration | M20 Technology",
+    "description": "Developers start from the ticket they already have. Claude Code gets the full context, builds the change and keeps Jira up to date.",
+    "image": "/assets/artwork/covers/ticket-to-change.png",
+    "noindex": false
+  },
+  "hero": {
+    "eyebrow": "",
+    "current": "Claude Code integration",
+    "title": "Hand Claude Code a Jira ticket. Get tracked work back.",
+    "intro": "Developers start from the ticket they already have. Claude Code gets the full context, builds the change and keeps Jira up to date.",
+    "button": {
+      "label": "Book a Walkthrough",
+      "href": "/contact"
+    },
+    "second": {
+      "label": "Try It on a Ticket",
+      "href": "/claude/walkthrough#hand-over"
+    },
+    "note": "",
+    "cover": "/assets/artwork/covers/ticket-to-change.svg"
+  },
+  "sections": [
+    {
+      "_block": "steps",
+      "anchor": "how",
+      "ground": "paper",
+      "eyebrow": "",
+      "title": "From ticket to change, without the copy and paste",
+      "text": "Nothing changes about how work is captured. What changes is everything after a developer picks it up.",
+      "example": {
+        "label": "What a developer sees (illustrative)",
+        "kind": "code",
+        "ask": "work on ABC-142",
+        "reply": "Read ABC-142, its linked spec and two related tickets. The change is ready for review, and ABC-142 now records what changed and why.",
+        "sources": "",
+        "note": "No pasting requirements in. No updating the ticket by hand afterwards."
+      },
+      "items": [
+        {
+          "title": "Jira ticket",
+          "text": "Work is captured as a ticket, as it is today."
+        },
+        {
+          "title": "Claude Code",
+          "text": "A developer says \"work on this ticket\"."
+        },
+        {
+          "title": "Full context",
+          "text": "The ticket and the work linked to it come along."
+        },
+        {
+          "title": "Change and update",
+          "text": "Claude Code builds the change and updates the ticket."
+        }
+      ]
+    },
+    {
+      "_block": "columns",
+      "anchor": "benefits",
+      "ground": "ink",
+      "eyebrow": "",
+      "title": "Simpler for developers, clearer for everyone else",
+      "text": "Context comes from Atlassian's Teamwork Graph, so Claude Code starts with what's relevant instead of everything.",
+      "items": [
+        {
+          "title": "Simpler prompts",
+          "text": "Full ticket context goes into Claude Code, so developers don't retype it.",
+          "points": []
+        },
+        {
+          "title": "Lower AI costs",
+          "text": "Curated context means fewer tokens spent finding the right information.",
+          "points": []
+        },
+        {
+          "title": "Better Jira governance",
+          "text": "Every code change updates its ticket, or files one if there isn't one yet.",
+          "points": []
+        }
+      ]
+    },
+    {
+      "_block": "links",
+      "anchor": "demos",
+      "ground": "paper-alt",
+      "eyebrow": "",
+      "title": "See it working",
+      "text": "Three short videos of the tools this builds on: Claude Code, Jira, Loom and the Teamwork Graph.",
+      "split": true,
+      "items": [
+        {
+          "title": "Claude Code and Teamwork Graph",
+          "text": "How graph context improves an agent's plan and cuts tokens.",
+          "href": "https://www.youtube.com/watch?v=tcYIv-XR6aE",
+          "spot": "",
+          "meta": "5 min, by Atlassian",
+          "external": true
+        },
+        {
+          "title": "Transforming the SDLC",
+          "text": "End-to-end Jira, Confluence, Loom and Rovo workflow.",
+          "href": "https://www.loom.com/share/f16efedcb47342c5bc8aa366d19792a8",
+          "spot": "",
+          "meta": "13 min",
+          "external": true
+        },
+        {
+          "title": "Video to PR with Loom",
+          "text": "Loom bug reports speed up Jira intake and resolution.",
+          "href": "https://www.loom.com/share/b077156937a84d788a55947f9b031f61",
+          "spot": "",
+          "meta": "3 min",
+          "external": true
+        }
+      ],
+      "threadTitle": "",
+      "threadText": ""
+    },
+    {
+      "_block": "links",
+      "anchor": "more",
+      "ground": "paper",
+      "eyebrow": "",
+      "title": "The other two solutions",
+      "text": "Both run on the same plugin.",
+      "split": true,
+      "items": [
+        {
+          "title": "Org-wide Claude plugin",
+          "text": "Context and guardrails over Jira and Confluence, on for everyone.",
+          "href": "/claude/plugin",
+          "spot": "",
+          "meta": "",
+          "external": false
+        },
+        {
+          "title": "Learning and improvement loop",
+          "text": "Meetings keep status current. Corrections make the agents better.",
+          "href": "/claude/learning-loop",
+          "spot": "",
+          "meta": "",
+          "external": false
+        }
+      ],
+      "threadTitle": "",
+      "threadText": ""
+    }
+  ],
+  "cta": {
+    "title": "Want your developers working from the ticket?",
+    "text": "We connect Claude Code to your Jira and set the rules for how work is tracked.",
+    "button": {
+      "label": "Contact Us",
+      "href": "/contact"
+    }
+  }
+}

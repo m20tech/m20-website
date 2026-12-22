@@ -1,0 +1,248 @@
+{
+  "seo": {
+    "title": "Claude on Atlassian | M20 Technology",
+    "description": "Three ways to put Claude to work across Jira, Confluence and Claude Code, built on a context layer that knows how your work is organized.",
+    "image": "/assets/artwork/covers/claude-context-layer.png",
+    "noindex": false
+  },
+  "hero": {
+    "eyebrow": "AI · Claude on Atlassian",
+    "current": "",
+    "title": "Use Claude over your Atlassian data",
+    "intro": "Three ways to put Claude to work across Jira, Confluence and Claude Code, built on a context layer that knows how your work is organized.",
+    "button": {
+      "label": "Book a Walkthrough",
+      "href": "/contact"
+    },
+    "second": {
+      "label": "See the Three Solutions",
+      "href": "#solutions"
+    },
+    "note": "Running at M20 today, on our own Jira and Confluence.",
+    "cover": "/assets/artwork/covers/claude-context-layer.svg"
+  },
+  "sections": [
+    {
+      "_block": "links",
+      "anchor": "solutions",
+      "ground": "paper",
+      "eyebrow": "",
+      "title": "Three solutions for known pain points",
+      "text": "Each one stands alone, and each one runs on the same plugin. Start with the problem that costs you most.",
+      "split": false,
+      "items": [
+        {
+          "title": "Org-wide Claude plugin",
+          "text": "Context and guardrails over Jira, Confluence and the Atlassian MCP, deployed to everyone automatically.",
+          "href": "/claude/plugin",
+          "spot": "/assets/artwork/spots/layers.svg",
+          "meta": "",
+          "external": false
+        },
+        {
+          "title": "Learning and improvement loop",
+          "text": "Meetings and chats keep project status current, and every correction makes the agents better.",
+          "href": "/claude/learning-loop",
+          "spot": "/assets/artwork/spots/transformation-loop.svg",
+          "meta": "",
+          "external": false
+        },
+        {
+          "title": "Claude Code integration",
+          "text": "Developers hand Claude Code a Jira ticket. Every code change is tracked back in Jira.",
+          "href": "/claude/claude-code",
+          "spot": "/assets/artwork/spots/window.svg",
+          "meta": "",
+          "external": false
+        }
+      ],
+      "threadTitle": "The common thread",
+      "threadText": "Your work lives in Atlassian. Claude brings the reasoning. One plugin connects them."
+    },
+    {
+      "_block": "invite",
+      "anchor": "walkthrough",
+      "title": "Click through all three, one step at a time",
+      "text": "Ask a question, approve a change, follow a lesson round the loop and hand over a ticket. It takes about three minutes, and every example is made up.",
+      "button": {
+        "label": "Start the Walkthrough",
+        "href": "/claude/walkthrough"
+      }
+    },
+    {
+      "_block": "layers",
+      "anchor": "layers",
+      "ground": "paper-alt",
+      "eyebrow": "",
+      "title": "Four layers, one plugin in the middle",
+      "text": "Access alone gives Claude your data. The context layer tells it how your work is organized, so answers fit how your team actually runs.",
+      "items": [
+        {
+          "title": "Interfaces and models",
+          "main": false,
+          "wide": false,
+          "parts": [
+            {
+              "name": "Claude app",
+              "sub": "",
+              "logo": ""
+            },
+            {
+              "name": "Claude Code",
+              "sub": "",
+              "logo": ""
+            },
+            {
+              "name": "Claude models",
+              "sub": "",
+              "logo": ""
+            },
+            {
+              "name": "Gemini",
+              "sub": "",
+              "logo": ""
+            },
+            {
+              "name": "GPT",
+              "sub": "",
+              "logo": ""
+            }
+          ]
+        },
+        {
+          "title": "Context layer",
+          "main": true,
+          "wide": true,
+          "parts": [
+            {
+              "name": "M20 Claude plugin",
+              "sub": "Your data model, rules and workflows",
+              "logo": ""
+            },
+            {
+              "name": "Guardrails",
+              "sub": "What Claude can and can't do",
+              "logo": ""
+            },
+            {
+              "name": "Learning loop",
+              "sub": "What your team has taught it",
+              "logo": ""
+            }
+          ]
+        },
+        {
+          "title": "Access layer",
+          "main": false,
+          "wide": true,
+          "parts": [
+            {
+              "name": "Atlassian Teamwork Graph",
+              "sub": "People, work and knowledge across Atlassian, Google and Slack",
+              "logo": ""
+            },
+            {
+              "name": "Model Context Protocol",
+              "sub": "Atlassian Remote MCP plus Google and Slack servers",
+              "logo": ""
+            }
+          ]
+        },
+        {
+          "title": "Data layer",
+          "main": false,
+          "wide": false,
+          "parts": [
+            {
+              "name": "Jira",
+              "sub": "",
+              "logo": "/assets/products/jira.svg"
+            },
+            {
+              "name": "Confluence",
+              "sub": "",
+              "logo": "/assets/products/confluence.svg"
+            },
+            {
+              "name": "Loom",
+              "sub": "",
+              "logo": ""
+            },
+            {
+              "name": "Gmail",
+              "sub": "",
+              "logo": ""
+            },
+            {
+              "name": "Drive",
+              "sub": "",
+              "logo": ""
+            },
+            {
+              "name": "Calendar",
+              "sub": "",
+              "logo": ""
+            },
+            {
+              "name": "Slack",
+              "sub": "",
+              "logo": ""
+            },
+            {
+              "name": "GitHub",
+              "sub": "",
+              "logo": ""
+            }
+          ]
+        }
+      ],
+      "up": "Context flows up",
+      "down": "Actions flow down"
+    },
+    {
+      "_block": "links",
+      "anchor": "demos",
+      "ground": "paper",
+      "eyebrow": "",
+      "title": "We run this on our own Jira and Confluence",
+      "text": "Everything on these pages is live at M20 today. For your team, we tailor it to your own projects, spaces and rules, and roll it out with you. These demos show the tools it builds on.",
+      "split": true,
+      "items": [
+        {
+          "title": "Claude Code and Teamwork Graph",
+          "text": "How graph context improves an agent's plan and cuts tokens.",
+          "href": "https://www.youtube.com/watch?v=tcYIv-XR6aE",
+          "spot": "",
+          "meta": "5 min, by Atlassian",
+          "external": true
+        },
+        {
+          "title": "Transforming the SDLC",
+          "text": "End-to-end Jira, Confluence, Loom and Rovo workflow.",
+          "href": "https://www.loom.com/share/f16efedcb47342c5bc8aa366d19792a8",
+          "spot": "",
+          "meta": "13 min",
+          "external": true
+        },
+        {
+          "title": "Video to PR with Loom",
+          "text": "Loom bug reports speed up Jira intake and resolution.",
+          "href": "https://www.loom.com/share/b077156937a84d788a55947f9b031f61",
+          "spot": "",
+          "meta": "3 min",
+          "external": true
+        }
+      ],
+      "threadTitle": "",
+      "threadText": ""
+    }
+  ],
+  "cta": {
+    "title": "See it running on your own Jira and Confluence",
+    "text": "A 30-minute walkthrough of the plugin, the loop and Claude Code, with your questions.",
+    "button": {
+      "label": "Contact Us",
+      "href": "/contact"
+    }
+  }
+}

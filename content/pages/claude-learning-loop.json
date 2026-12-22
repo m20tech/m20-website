@@ -1,0 +1,150 @@
+{
+  "seo": {
+    "title": "Learning and Improvement Loop for Claude | M20 Technology",
+    "description": "Your meetings update the records your reports draw on, and every correction your team makes teaches the agents for next time.",
+    "image": "/assets/artwork/covers/meetings-to-status.png",
+    "noindex": false
+  },
+  "hero": {
+    "eyebrow": "",
+    "current": "Learning loop",
+    "title": "Status that stays current. Agents that keep getting better.",
+    "intro": "Your meetings update the records your reports draw on, and every correction your team makes teaches the agents for next time.",
+    "button": {
+      "label": "Book a Walkthrough",
+      "href": "/contact"
+    },
+    "second": {
+      "label": "Follow a Lesson Round",
+      "href": "/claude/walkthrough#notice"
+    },
+    "note": "",
+    "cover": "/assets/artwork/covers/meetings-to-status.svg"
+  },
+  "sections": [
+    {
+      "_block": "columns",
+      "anchor": "why",
+      "ground": "paper",
+      "eyebrow": "",
+      "title": "Reports go stale between meetings. Agents repeat the same mistakes.",
+      "text": "Decisions made on a call rarely reach Jira, so status reports mean a scramble through weeks of history. And when someone corrects an AI agent, that fix usually lives in one chat and is gone the next day.",
+      "items": [
+        {
+          "title": "No more quarterly scramble",
+          "text": "Reports draw on records kept current after every meeting, not on weeks of history.",
+          "points": []
+        },
+        {
+          "title": "Corrections teach the agents",
+          "text": "When someone fixes an answer, the lesson is kept and the agents get it right next time.",
+          "points": []
+        },
+        {
+          "title": "People stay in charge",
+          "text": "Nothing lands on a record until a person approves it. Private notes stay out.",
+          "points": []
+        }
+      ]
+    },
+    {
+      "_block": "steps",
+      "anchor": "status",
+      "ground": "ink",
+      "eyebrow": "",
+      "title": "From a recorded call to current status in Jira",
+      "text": "Your team keeps meeting the way it does today. Claude does the write-up, and a person signs off.",
+      "items": [
+        {
+          "title": "The call is recorded",
+          "text": "Loom records the meeting and splits it into topics."
+        },
+        {
+          "title": "Claude proposes updates",
+          "text": "Each topic is matched to its project, client or deal."
+        },
+        {
+          "title": "People approve each section",
+          "text": "Approve, edit or reject. Private notes stay out."
+        },
+        {
+          "title": "Status lands in Jira",
+          "text": "On the records behind your weekly status report."
+        }
+      ]
+    },
+    {
+      "_block": "steps",
+      "anchor": "learning",
+      "ground": "paper-alt",
+      "eyebrow": "",
+      "title": "One loop for everything Claude learns",
+      "text": "Lessons come from chats, coding sessions, meetings and scheduled jobs. Each one finds its place, so the next time round starts from what was learned.",
+      "items": [
+        {
+          "title": "Notice",
+          "text": "Everyday work shows what changed and what went wrong."
+        },
+        {
+          "title": "Capture",
+          "text": "Each lesson is recorded with where it came from."
+        },
+        {
+          "title": "Check",
+          "text": "Privacy is checked, and anything touching a safety rule waits for a person."
+        },
+        {
+          "title": "Apply",
+          "text": "The fix reaches the whole team, so the next lap starts smarter."
+        }
+      ]
+    },
+    {
+      "_block": "invite",
+      "anchor": "walkthrough",
+      "title": "Send a lesson round the loop yourself",
+      "text": "Pick something Claude just learned, see how it's checked, make the call where a person is needed, and watch the next answer change.",
+      "button": {
+        "label": "Open the Interactive Version",
+        "href": "/claude/walkthrough#notice"
+      }
+    },
+    {
+      "_block": "links",
+      "anchor": "more",
+      "ground": "paper",
+      "eyebrow": "",
+      "title": "The other two solutions",
+      "text": "Both run on the same plugin.",
+      "split": true,
+      "items": [
+        {
+          "title": "Org-wide Claude plugin",
+          "text": "Context and guardrails over Jira and Confluence, on for everyone.",
+          "href": "/claude/plugin",
+          "spot": "",
+          "meta": "",
+          "external": false
+        },
+        {
+          "title": "Claude Code integration",
+          "text": "Hand Claude Code a Jira ticket. Every change is tracked back in Jira.",
+          "href": "/claude/claude-code",
+          "spot": "",
+          "meta": "",
+          "external": false
+        }
+      ],
+      "threadTitle": "",
+      "threadText": ""
+    }
+  ],
+  "cta": {
+    "title": "Want your status to keep itself current?",
+    "text": "We set the loop up around your meetings, projects and approvals.",
+    "button": {
+      "label": "Contact Us",
+      "href": "/contact"
+    }
+  }
+}

@@ -365,6 +365,19 @@ content:
                     type: string
                     required: true
                     description: "A site path like /contact, or a full https:// URL."
+              - name: second
+                label: Second button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
           - name: meet
             label: Meet Rovo
             type: object
@@ -817,6 +830,2890 @@ content:
                 label: Link text
                 type: string
                 required: true
+      - name: claude
+        label: Claude on Atlassian
+        type: file
+        path: content/pages/claude.json
+        format: json
+        fields:
+          - name: seo
+            label: SEO
+            type: object
+            fields:
+              - name: title
+                label: Page title
+                type: string
+                required: true
+                description: "Shown in search results and browser tabs. Aim for 50–60 characters."
+                options:
+                  maxlength: 70
+              - name: description
+                label: Meta description
+                type: text
+                required: true
+                description: "Search result snippet. Aim for 120–160 characters."
+                options:
+                  maxlength: 170
+              - name: image
+                label: Social share image
+                type: image
+                required: false
+                description: "Optional — defaults to the site-wide share image. Pick a cover's .png (1200×630); social sites can't show SVG."
+                options:
+                  media: covers
+                  extensions:
+                    - png
+                    - jpg
+                    - jpeg
+                    - webp
+              - name: noindex
+                label: Hide from search engines
+                type: boolean
+                description: Adds noindex and leaves the page out of sitemap.xml.
+          - name: hero
+            label: Hero
+            type: object
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+                required: false
+              - name: current
+                label: Breadcrumb name
+                type: string
+                required: false
+                description: "This page's name in the breadcrumb. Leave empty on the hub."
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: intro
+                label: Intro
+                type: text
+                required: true
+              - name: button
+                label: Main button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+              - name: second
+                label: Second button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+              - name: note
+                label: Small print
+                type: string
+                required: false
+              - name: cover
+                label: Cover image
+                type: image
+                required: false
+                description: "Background art on the right of the hero (decorative). Pick the cover's .svg."
+                options:
+                  media: covers
+          - name: sections
+            label: Sections
+            type: block
+            list: true
+            blocks:
+              - name: columns
+                label: Columns
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: example
+                    label: Example conversation
+                    type: object
+                    fields:
+                      - name: label
+                        label: Label
+                        type: string
+                        required: true
+                      - name: kind
+                        label: Kind
+                        type: select
+                        required: true
+                        options:
+                          values:
+                            - chat
+                            - code
+                      - name: ask
+                        label: What the person says
+                        type: text
+                        required: true
+                      - name: reply
+                        label: "Claude's reply"
+                        type: text
+                        required: true
+                      - name: sources
+                        label: Sources line
+                        type: string
+                        required: false
+                      - name: note
+                        label: Note under the reply
+                        type: text
+                        required: true
+                    required: false
+                  - name: items
+                    label: Columns
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: false
+                      - name: points
+                        label: Checklist
+                        type: string
+                        list: true
+                        required: false
+              - name: steps
+                label: Steps
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: example
+                    label: Example conversation
+                    type: object
+                    fields:
+                      - name: label
+                        label: Label
+                        type: string
+                        required: true
+                      - name: kind
+                        label: Kind
+                        type: select
+                        required: true
+                        options:
+                          values:
+                            - chat
+                            - code
+                      - name: ask
+                        label: What the person says
+                        type: text
+                        required: true
+                      - name: reply
+                        label: "Claude's reply"
+                        type: text
+                        required: true
+                      - name: sources
+                        label: Sources line
+                        type: string
+                        required: false
+                      - name: note
+                        label: Note under the reply
+                        type: text
+                        required: true
+                    required: false
+                  - name: items
+                    label: Steps
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+              - name: links
+                label: Linked rows
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: split
+                    label: Heading beside the rows
+                    type: boolean
+                  - name: items
+                    label: Rows
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+                      - name: href
+                        label: Link
+                        type: string
+                        required: true
+                      - name: spot
+                        label: Spot illustration
+                        type: image
+                        required: false
+                        description: "240×240 spot illustration, shown at about 104px. Decorative."
+                        options:
+                          media: spots
+                      - name: meta
+                        label: Detail after the title
+                        type: string
+                        required: false
+                        description: "For example a video's length."
+                      - name: external
+                        label: Open in new tab
+                        type: boolean
+                  - name: threadTitle
+                    label: Closing bar title
+                    type: string
+                    required: false
+                  - name: threadText
+                    label: Closing bar text
+                    type: string
+                    required: false
+              - name: facts
+                label: Term and definition list
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: Items
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+              - name: map
+                label: Illustrative data map
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: Items
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+                  - name: headName
+                    label: First column heading
+                    type: string
+                    required: true
+                  - name: headPlace
+                    label: Second column heading
+                    type: string
+                    required: true
+                  - name: headUse
+                    label: Third column heading
+                    type: string
+                    required: true
+                  - name: rows
+                    label: Rows
+                    type: object
+                    list: true
+                    fields:
+                      - name: name
+                        label: Name
+                        type: string
+                        required: true
+                      - name: logo
+                        label: Product logo
+                        type: image
+                        required: true
+                      - name: bar
+                        label: "Bar length (%)"
+                        type: number
+                        description: "The third column is a plain bar: real connections stay off public pages."
+                  - name: figureAlt
+                    label: Description for screen readers
+                    type: text
+                    required: true
+                  - name: caption
+                    label: Caption
+                    type: text
+                    required: true
+              - name: layers
+                label: Layer diagram
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: "Layers, top to bottom"
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: main
+                        label: Highlight this layer
+                        type: boolean
+                      - name: wide
+                        label: Wide tiles
+                        type: boolean
+                      - name: parts
+                        label: Tiles
+                        type: object
+                        list: true
+                        fields:
+                          - name: name
+                            label: Name
+                            type: string
+                            required: true
+                          - name: sub
+                            label: Small text
+                            type: string
+                            required: false
+                          - name: logo
+                            label: Logo
+                            type: image
+                            required: false
+                            description: Official product logo. Shown instead of the name.
+                  - name: up
+                    label: Upward arrow label
+                    type: string
+                    required: true
+                  - name: down
+                    label: Downward arrow label
+                    type: string
+                    required: true
+              - name: invite
+                label: Walkthrough invitation
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+                  - name: button
+                    label: Button
+                    type: object
+                    fields:
+                      - name: label
+                        label: Button text
+                        type: string
+                        required: true
+                      - name: href
+                        label: Link
+                        type: string
+                        required: true
+                        description: "A site path like /contact, or a full https:// URL."
+          - name: cta
+            label: Closing call to action
+            type: object
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+      - name: claude-plugin
+        label: "Claude: org-wide plugin"
+        type: file
+        path: content/pages/claude-plugin.json
+        format: json
+        fields:
+          - name: seo
+            label: SEO
+            type: object
+            fields:
+              - name: title
+                label: Page title
+                type: string
+                required: true
+                description: "Shown in search results and browser tabs. Aim for 50–60 characters."
+                options:
+                  maxlength: 70
+              - name: description
+                label: Meta description
+                type: text
+                required: true
+                description: "Search result snippet. Aim for 120–160 characters."
+                options:
+                  maxlength: 170
+              - name: image
+                label: Social share image
+                type: image
+                required: false
+                description: "Optional — defaults to the site-wide share image. Pick a cover's .png (1200×630); social sites can't show SVG."
+                options:
+                  media: covers
+                  extensions:
+                    - png
+                    - jpg
+                    - jpeg
+                    - webp
+              - name: noindex
+                label: Hide from search engines
+                type: boolean
+                description: Adds noindex and leaves the page out of sitemap.xml.
+          - name: hero
+            label: Hero
+            type: object
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+                required: false
+              - name: current
+                label: Breadcrumb name
+                type: string
+                required: false
+                description: "This page's name in the breadcrumb. Leave empty on the hub."
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: intro
+                label: Intro
+                type: text
+                required: true
+              - name: button
+                label: Main button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+              - name: second
+                label: Second button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+              - name: note
+                label: Small print
+                type: string
+                required: false
+              - name: cover
+                label: Cover image
+                type: image
+                required: false
+                description: "Background art on the right of the hero (decorative). Pick the cover's .svg."
+                options:
+                  media: covers
+          - name: sections
+            label: Sections
+            type: block
+            list: true
+            blocks:
+              - name: columns
+                label: Columns
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: example
+                    label: Example conversation
+                    type: object
+                    fields:
+                      - name: label
+                        label: Label
+                        type: string
+                        required: true
+                      - name: kind
+                        label: Kind
+                        type: select
+                        required: true
+                        options:
+                          values:
+                            - chat
+                            - code
+                      - name: ask
+                        label: What the person says
+                        type: text
+                        required: true
+                      - name: reply
+                        label: "Claude's reply"
+                        type: text
+                        required: true
+                      - name: sources
+                        label: Sources line
+                        type: string
+                        required: false
+                      - name: note
+                        label: Note under the reply
+                        type: text
+                        required: true
+                    required: false
+                  - name: items
+                    label: Columns
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: false
+                      - name: points
+                        label: Checklist
+                        type: string
+                        list: true
+                        required: false
+              - name: steps
+                label: Steps
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: example
+                    label: Example conversation
+                    type: object
+                    fields:
+                      - name: label
+                        label: Label
+                        type: string
+                        required: true
+                      - name: kind
+                        label: Kind
+                        type: select
+                        required: true
+                        options:
+                          values:
+                            - chat
+                            - code
+                      - name: ask
+                        label: What the person says
+                        type: text
+                        required: true
+                      - name: reply
+                        label: "Claude's reply"
+                        type: text
+                        required: true
+                      - name: sources
+                        label: Sources line
+                        type: string
+                        required: false
+                      - name: note
+                        label: Note under the reply
+                        type: text
+                        required: true
+                    required: false
+                  - name: items
+                    label: Steps
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+              - name: links
+                label: Linked rows
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: split
+                    label: Heading beside the rows
+                    type: boolean
+                  - name: items
+                    label: Rows
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+                      - name: href
+                        label: Link
+                        type: string
+                        required: true
+                      - name: spot
+                        label: Spot illustration
+                        type: image
+                        required: false
+                        description: "240×240 spot illustration, shown at about 104px. Decorative."
+                        options:
+                          media: spots
+                      - name: meta
+                        label: Detail after the title
+                        type: string
+                        required: false
+                        description: "For example a video's length."
+                      - name: external
+                        label: Open in new tab
+                        type: boolean
+                  - name: threadTitle
+                    label: Closing bar title
+                    type: string
+                    required: false
+                  - name: threadText
+                    label: Closing bar text
+                    type: string
+                    required: false
+              - name: facts
+                label: Term and definition list
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: Items
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+              - name: map
+                label: Illustrative data map
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: Items
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+                  - name: headName
+                    label: First column heading
+                    type: string
+                    required: true
+                  - name: headPlace
+                    label: Second column heading
+                    type: string
+                    required: true
+                  - name: headUse
+                    label: Third column heading
+                    type: string
+                    required: true
+                  - name: rows
+                    label: Rows
+                    type: object
+                    list: true
+                    fields:
+                      - name: name
+                        label: Name
+                        type: string
+                        required: true
+                      - name: logo
+                        label: Product logo
+                        type: image
+                        required: true
+                      - name: bar
+                        label: "Bar length (%)"
+                        type: number
+                        description: "The third column is a plain bar: real connections stay off public pages."
+                  - name: figureAlt
+                    label: Description for screen readers
+                    type: text
+                    required: true
+                  - name: caption
+                    label: Caption
+                    type: text
+                    required: true
+              - name: layers
+                label: Layer diagram
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: "Layers, top to bottom"
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: main
+                        label: Highlight this layer
+                        type: boolean
+                      - name: wide
+                        label: Wide tiles
+                        type: boolean
+                      - name: parts
+                        label: Tiles
+                        type: object
+                        list: true
+                        fields:
+                          - name: name
+                            label: Name
+                            type: string
+                            required: true
+                          - name: sub
+                            label: Small text
+                            type: string
+                            required: false
+                          - name: logo
+                            label: Logo
+                            type: image
+                            required: false
+                            description: Official product logo. Shown instead of the name.
+                  - name: up
+                    label: Upward arrow label
+                    type: string
+                    required: true
+                  - name: down
+                    label: Downward arrow label
+                    type: string
+                    required: true
+              - name: invite
+                label: Walkthrough invitation
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+                  - name: button
+                    label: Button
+                    type: object
+                    fields:
+                      - name: label
+                        label: Button text
+                        type: string
+                        required: true
+                      - name: href
+                        label: Link
+                        type: string
+                        required: true
+                        description: "A site path like /contact, or a full https:// URL."
+          - name: cta
+            label: Closing call to action
+            type: object
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+      - name: claude-learning-loop
+        label: "Claude: learning loop"
+        type: file
+        path: content/pages/claude-learning-loop.json
+        format: json
+        fields:
+          - name: seo
+            label: SEO
+            type: object
+            fields:
+              - name: title
+                label: Page title
+                type: string
+                required: true
+                description: "Shown in search results and browser tabs. Aim for 50–60 characters."
+                options:
+                  maxlength: 70
+              - name: description
+                label: Meta description
+                type: text
+                required: true
+                description: "Search result snippet. Aim for 120–160 characters."
+                options:
+                  maxlength: 170
+              - name: image
+                label: Social share image
+                type: image
+                required: false
+                description: "Optional — defaults to the site-wide share image. Pick a cover's .png (1200×630); social sites can't show SVG."
+                options:
+                  media: covers
+                  extensions:
+                    - png
+                    - jpg
+                    - jpeg
+                    - webp
+              - name: noindex
+                label: Hide from search engines
+                type: boolean
+                description: Adds noindex and leaves the page out of sitemap.xml.
+          - name: hero
+            label: Hero
+            type: object
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+                required: false
+              - name: current
+                label: Breadcrumb name
+                type: string
+                required: false
+                description: "This page's name in the breadcrumb. Leave empty on the hub."
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: intro
+                label: Intro
+                type: text
+                required: true
+              - name: button
+                label: Main button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+              - name: second
+                label: Second button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+              - name: note
+                label: Small print
+                type: string
+                required: false
+              - name: cover
+                label: Cover image
+                type: image
+                required: false
+                description: "Background art on the right of the hero (decorative). Pick the cover's .svg."
+                options:
+                  media: covers
+          - name: sections
+            label: Sections
+            type: block
+            list: true
+            blocks:
+              - name: columns
+                label: Columns
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: example
+                    label: Example conversation
+                    type: object
+                    fields:
+                      - name: label
+                        label: Label
+                        type: string
+                        required: true
+                      - name: kind
+                        label: Kind
+                        type: select
+                        required: true
+                        options:
+                          values:
+                            - chat
+                            - code
+                      - name: ask
+                        label: What the person says
+                        type: text
+                        required: true
+                      - name: reply
+                        label: "Claude's reply"
+                        type: text
+                        required: true
+                      - name: sources
+                        label: Sources line
+                        type: string
+                        required: false
+                      - name: note
+                        label: Note under the reply
+                        type: text
+                        required: true
+                    required: false
+                  - name: items
+                    label: Columns
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: false
+                      - name: points
+                        label: Checklist
+                        type: string
+                        list: true
+                        required: false
+              - name: steps
+                label: Steps
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: example
+                    label: Example conversation
+                    type: object
+                    fields:
+                      - name: label
+                        label: Label
+                        type: string
+                        required: true
+                      - name: kind
+                        label: Kind
+                        type: select
+                        required: true
+                        options:
+                          values:
+                            - chat
+                            - code
+                      - name: ask
+                        label: What the person says
+                        type: text
+                        required: true
+                      - name: reply
+                        label: "Claude's reply"
+                        type: text
+                        required: true
+                      - name: sources
+                        label: Sources line
+                        type: string
+                        required: false
+                      - name: note
+                        label: Note under the reply
+                        type: text
+                        required: true
+                    required: false
+                  - name: items
+                    label: Steps
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+              - name: links
+                label: Linked rows
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: split
+                    label: Heading beside the rows
+                    type: boolean
+                  - name: items
+                    label: Rows
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+                      - name: href
+                        label: Link
+                        type: string
+                        required: true
+                      - name: spot
+                        label: Spot illustration
+                        type: image
+                        required: false
+                        description: "240×240 spot illustration, shown at about 104px. Decorative."
+                        options:
+                          media: spots
+                      - name: meta
+                        label: Detail after the title
+                        type: string
+                        required: false
+                        description: "For example a video's length."
+                      - name: external
+                        label: Open in new tab
+                        type: boolean
+                  - name: threadTitle
+                    label: Closing bar title
+                    type: string
+                    required: false
+                  - name: threadText
+                    label: Closing bar text
+                    type: string
+                    required: false
+              - name: facts
+                label: Term and definition list
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: Items
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+              - name: map
+                label: Illustrative data map
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: Items
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+                  - name: headName
+                    label: First column heading
+                    type: string
+                    required: true
+                  - name: headPlace
+                    label: Second column heading
+                    type: string
+                    required: true
+                  - name: headUse
+                    label: Third column heading
+                    type: string
+                    required: true
+                  - name: rows
+                    label: Rows
+                    type: object
+                    list: true
+                    fields:
+                      - name: name
+                        label: Name
+                        type: string
+                        required: true
+                      - name: logo
+                        label: Product logo
+                        type: image
+                        required: true
+                      - name: bar
+                        label: "Bar length (%)"
+                        type: number
+                        description: "The third column is a plain bar: real connections stay off public pages."
+                  - name: figureAlt
+                    label: Description for screen readers
+                    type: text
+                    required: true
+                  - name: caption
+                    label: Caption
+                    type: text
+                    required: true
+              - name: layers
+                label: Layer diagram
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: "Layers, top to bottom"
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: main
+                        label: Highlight this layer
+                        type: boolean
+                      - name: wide
+                        label: Wide tiles
+                        type: boolean
+                      - name: parts
+                        label: Tiles
+                        type: object
+                        list: true
+                        fields:
+                          - name: name
+                            label: Name
+                            type: string
+                            required: true
+                          - name: sub
+                            label: Small text
+                            type: string
+                            required: false
+                          - name: logo
+                            label: Logo
+                            type: image
+                            required: false
+                            description: Official product logo. Shown instead of the name.
+                  - name: up
+                    label: Upward arrow label
+                    type: string
+                    required: true
+                  - name: down
+                    label: Downward arrow label
+                    type: string
+                    required: true
+              - name: invite
+                label: Walkthrough invitation
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+                  - name: button
+                    label: Button
+                    type: object
+                    fields:
+                      - name: label
+                        label: Button text
+                        type: string
+                        required: true
+                      - name: href
+                        label: Link
+                        type: string
+                        required: true
+                        description: "A site path like /contact, or a full https:// URL."
+          - name: cta
+            label: Closing call to action
+            type: object
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+      - name: claude-code
+        label: "Claude: Claude Code integration"
+        type: file
+        path: content/pages/claude-code.json
+        format: json
+        fields:
+          - name: seo
+            label: SEO
+            type: object
+            fields:
+              - name: title
+                label: Page title
+                type: string
+                required: true
+                description: "Shown in search results and browser tabs. Aim for 50–60 characters."
+                options:
+                  maxlength: 70
+              - name: description
+                label: Meta description
+                type: text
+                required: true
+                description: "Search result snippet. Aim for 120–160 characters."
+                options:
+                  maxlength: 170
+              - name: image
+                label: Social share image
+                type: image
+                required: false
+                description: "Optional — defaults to the site-wide share image. Pick a cover's .png (1200×630); social sites can't show SVG."
+                options:
+                  media: covers
+                  extensions:
+                    - png
+                    - jpg
+                    - jpeg
+                    - webp
+              - name: noindex
+                label: Hide from search engines
+                type: boolean
+                description: Adds noindex and leaves the page out of sitemap.xml.
+          - name: hero
+            label: Hero
+            type: object
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+                required: false
+              - name: current
+                label: Breadcrumb name
+                type: string
+                required: false
+                description: "This page's name in the breadcrumb. Leave empty on the hub."
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: intro
+                label: Intro
+                type: text
+                required: true
+              - name: button
+                label: Main button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+              - name: second
+                label: Second button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+              - name: note
+                label: Small print
+                type: string
+                required: false
+              - name: cover
+                label: Cover image
+                type: image
+                required: false
+                description: "Background art on the right of the hero (decorative). Pick the cover's .svg."
+                options:
+                  media: covers
+          - name: sections
+            label: Sections
+            type: block
+            list: true
+            blocks:
+              - name: columns
+                label: Columns
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: example
+                    label: Example conversation
+                    type: object
+                    fields:
+                      - name: label
+                        label: Label
+                        type: string
+                        required: true
+                      - name: kind
+                        label: Kind
+                        type: select
+                        required: true
+                        options:
+                          values:
+                            - chat
+                            - code
+                      - name: ask
+                        label: What the person says
+                        type: text
+                        required: true
+                      - name: reply
+                        label: "Claude's reply"
+                        type: text
+                        required: true
+                      - name: sources
+                        label: Sources line
+                        type: string
+                        required: false
+                      - name: note
+                        label: Note under the reply
+                        type: text
+                        required: true
+                    required: false
+                  - name: items
+                    label: Columns
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: false
+                      - name: points
+                        label: Checklist
+                        type: string
+                        list: true
+                        required: false
+              - name: steps
+                label: Steps
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: example
+                    label: Example conversation
+                    type: object
+                    fields:
+                      - name: label
+                        label: Label
+                        type: string
+                        required: true
+                      - name: kind
+                        label: Kind
+                        type: select
+                        required: true
+                        options:
+                          values:
+                            - chat
+                            - code
+                      - name: ask
+                        label: What the person says
+                        type: text
+                        required: true
+                      - name: reply
+                        label: "Claude's reply"
+                        type: text
+                        required: true
+                      - name: sources
+                        label: Sources line
+                        type: string
+                        required: false
+                      - name: note
+                        label: Note under the reply
+                        type: text
+                        required: true
+                    required: false
+                  - name: items
+                    label: Steps
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+              - name: links
+                label: Linked rows
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: split
+                    label: Heading beside the rows
+                    type: boolean
+                  - name: items
+                    label: Rows
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+                      - name: href
+                        label: Link
+                        type: string
+                        required: true
+                      - name: spot
+                        label: Spot illustration
+                        type: image
+                        required: false
+                        description: "240×240 spot illustration, shown at about 104px. Decorative."
+                        options:
+                          media: spots
+                      - name: meta
+                        label: Detail after the title
+                        type: string
+                        required: false
+                        description: "For example a video's length."
+                      - name: external
+                        label: Open in new tab
+                        type: boolean
+                  - name: threadTitle
+                    label: Closing bar title
+                    type: string
+                    required: false
+                  - name: threadText
+                    label: Closing bar text
+                    type: string
+                    required: false
+              - name: facts
+                label: Term and definition list
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: Items
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+              - name: map
+                label: Illustrative data map
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: Items
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: text
+                        label: Text
+                        type: text
+                        required: true
+                  - name: headName
+                    label: First column heading
+                    type: string
+                    required: true
+                  - name: headPlace
+                    label: Second column heading
+                    type: string
+                    required: true
+                  - name: headUse
+                    label: Third column heading
+                    type: string
+                    required: true
+                  - name: rows
+                    label: Rows
+                    type: object
+                    list: true
+                    fields:
+                      - name: name
+                        label: Name
+                        type: string
+                        required: true
+                      - name: logo
+                        label: Product logo
+                        type: image
+                        required: true
+                      - name: bar
+                        label: "Bar length (%)"
+                        type: number
+                        description: "The third column is a plain bar: real connections stay off public pages."
+                  - name: figureAlt
+                    label: Description for screen readers
+                    type: text
+                    required: true
+                  - name: caption
+                    label: Caption
+                    type: text
+                    required: true
+              - name: layers
+                label: Layer diagram
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                    description: "Used in links to this section, e.g. demos for #demos."
+                  - name: ground
+                    label: Background
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - paper
+                        - paper-alt
+                        - ink
+                  - name: eyebrow
+                    label: Eyebrow
+                    type: string
+                    required: false
+                    description: "Optional small label above the heading. Use it only when it adds something the heading doesn't say."
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: false
+                  - name: items
+                    label: "Layers, top to bottom"
+                    type: object
+                    list: true
+                    fields:
+                      - name: title
+                        label: Title
+                        type: string
+                        required: true
+                      - name: main
+                        label: Highlight this layer
+                        type: boolean
+                      - name: wide
+                        label: Wide tiles
+                        type: boolean
+                      - name: parts
+                        label: Tiles
+                        type: object
+                        list: true
+                        fields:
+                          - name: name
+                            label: Name
+                            type: string
+                            required: true
+                          - name: sub
+                            label: Small text
+                            type: string
+                            required: false
+                          - name: logo
+                            label: Logo
+                            type: image
+                            required: false
+                            description: Official product logo. Shown instead of the name.
+                  - name: up
+                    label: Upward arrow label
+                    type: string
+                    required: true
+                  - name: down
+                    label: Downward arrow label
+                    type: string
+                    required: true
+              - name: invite
+                label: Walkthrough invitation
+                fields:
+                  - name: anchor
+                    label: Anchor
+                    type: string
+                    required: true
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+                  - name: button
+                    label: Button
+                    type: object
+                    fields:
+                      - name: label
+                        label: Button text
+                        type: string
+                        required: true
+                      - name: href
+                        label: Link
+                        type: string
+                        required: true
+                        description: "A site path like /contact, or a full https:// URL."
+          - name: cta
+            label: Closing call to action
+            type: object
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+      - name: claude-walkthrough
+        label: "Claude: interactive walkthrough"
+        type: file
+        path: content/pages/claude-walkthrough.json
+        format: json
+        fields:
+          - name: seo
+            label: SEO
+            type: object
+            fields:
+              - name: title
+                label: Page title
+                type: string
+                required: true
+                description: "Shown in search results and browser tabs. Aim for 50–60 characters."
+                options:
+                  maxlength: 70
+              - name: description
+                label: Meta description
+                type: text
+                required: true
+                description: "Search result snippet. Aim for 120–160 characters."
+                options:
+                  maxlength: 170
+              - name: image
+                label: Social share image
+                type: image
+                required: false
+                description: "Optional — defaults to the site-wide share image. Pick a cover's .png (1200×630); social sites can't show SVG."
+                options:
+                  media: covers
+                  extensions:
+                    - png
+                    - jpg
+                    - jpeg
+                    - webp
+              - name: noindex
+                label: Hide from search engines
+                type: boolean
+                description: Adds noindex and leaves the page out of sitemap.xml.
+          - name: intro
+            label: Intro
+            type: object
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+          - name: controls
+            label: Buttons and labels
+            type: object
+            fields:
+              - name: stepsLabel
+                label: Step list label
+                type: string
+                required: true
+              - name: step
+                label: Step counter
+                type: string
+                required: true
+                description: "{n} and {total} are filled in."
+              - name: back
+                label: Back
+                type: string
+                required: true
+              - name: next
+                label: Next
+                type: string
+                required: true
+              - name: restart
+                label: Start again
+                type: string
+                required: true
+              - name: finish
+                label: Button on the last step
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+          - name: governance
+            label: "Part 1: governance"
+            type: object
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: more
+                label: Link to the solution page
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+              - name: steps
+                label: Steps
+                type: object
+                list: true
+                fields:
+                  - name: id
+                    label: ID
+                    type: string
+                    required: true
+                    description: "Used in links, e.g. notice for /claude/walkthrough#notice. Don't change it once shared."
+                    pattern:
+                      regex: "^[a-z][a-z-]*$"
+                      message: Use lowercase letters and hyphens.
+                  - name: short
+                    label: Name in the step list
+                    type: string
+                    required: true
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+                  - name: kind
+                    label: Kind
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - chat
+                        - code
+                  - name: ask
+                    label: What the person says
+                    type: text
+                    required: true
+                  - name: start
+                    label: Reply before anything is picked
+                    type: text
+                    required: false
+                    description: Leave empty to show the first choice straight away.
+                  - name: prompt
+                    label: Label for the choices
+                    type: string
+                    required: true
+                  - name: choices
+                    label: Choices
+                    type: object
+                    list: true
+                    fields:
+                      - name: label
+                        label: Button
+                        type: string
+                        required: true
+                      - name: reply
+                        label: "Claude's reply"
+                        type: text
+                        required: true
+                      - name: sources
+                        label: Sources line
+                        type: string
+                        required: false
+                      - name: mark
+                        label: Mark
+                        type: select
+                        required: true
+                        options:
+                          values:
+                            - pass
+                            - hold
+                            - stop
+                      - name: note
+                        label: What this shows
+                        type: text
+                        required: true
+          - name: loop
+            label: "Part 2: learning loop"
+            type: object
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: more
+                label: Link to the solution page
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+              - name: ringLabel
+                label: Diagram description for screen readers
+                type: string
+                required: true
+              - name: notice
+                label: "Step: notice"
+                type: object
+                fields:
+                  - name: id
+                    label: ID
+                    type: string
+                    required: true
+                    description: "Used in links, e.g. notice for /claude/walkthrough#notice. Don't change it once shared."
+                    pattern:
+                      regex: "^[a-z][a-z-]*$"
+                      message: Use lowercase letters and hyphens.
+                  - name: short
+                    label: Name in the step list
+                    type: string
+                    required: true
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+              - name: capture
+                label: "Step: capture"
+                type: object
+                fields:
+                  - name: id
+                    label: ID
+                    type: string
+                    required: true
+                    description: "Used in links, e.g. notice for /claude/walkthrough#notice. Don't change it once shared."
+                    pattern:
+                      regex: "^[a-z][a-z-]*$"
+                      message: Use lowercase letters and hyphens.
+                  - name: short
+                    label: Name in the step list
+                    type: string
+                    required: true
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+                  - name: lessonLabel
+                    label: Lesson label
+                    type: string
+                    required: true
+                  - name: originLabel
+                    label: Origin label
+                    type: string
+                    required: true
+              - name: check
+                label: "Step: check"
+                type: object
+                fields:
+                  - name: id
+                    label: ID
+                    type: string
+                    required: true
+                    description: "Used in links, e.g. notice for /claude/walkthrough#notice. Don't change it once shared."
+                    pattern:
+                      regex: "^[a-z][a-z-]*$"
+                      message: Use lowercase letters and hyphens.
+                  - name: short
+                    label: Name in the step list
+                    type: string
+                    required: true
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+                  - name: passLabel
+                    label: Passed label
+                    type: string
+                    required: true
+                  - name: holdLabel
+                    label: Waiting label
+                    type: string
+                    required: true
+                  - name: stopLabel
+                    label: Stopped label
+                    type: string
+                    required: true
+                  - name: approve
+                    label: Approve button
+                    type: string
+                    required: true
+                  - name: decline
+                    label: Decline button
+                    type: string
+                    required: true
+                  - name: approved
+                    label: After approving
+                    type: text
+                    required: true
+                  - name: declined
+                    label: After declining
+                    type: text
+                    required: true
+              - name: apply
+                label: "Step: apply"
+                type: object
+                fields:
+                  - name: id
+                    label: ID
+                    type: string
+                    required: true
+                    description: "Used in links, e.g. notice for /claude/walkthrough#notice. Don't change it once shared."
+                    pattern:
+                      regex: "^[a-z][a-z-]*$"
+                      message: Use lowercase letters and hyphens.
+                  - name: short
+                    label: Name in the step list
+                    type: string
+                    required: true
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+                  - name: pendingReply
+                    label: Reply while undecided
+                    type: text
+                    required: true
+                  - name: declinedReply
+                    label: Reply after declining
+                    type: text
+                    required: true
+                  - name: again
+                    label: Follow another button
+                    type: string
+                    required: true
+              - name: lessons
+                label: Lessons to follow
+                type: object
+                list: true
+                fields:
+                  - name: source
+                    label: Source
+                    type: string
+                    required: true
+                  - name: icon
+                    label: Icon
+                    type: select
+                    description: "Icons live in cms/icons/ — ask a developer to add a new one."
+                    required: true
+                    options:
+                      values:
+                        - alert
+                        - bolt
+                        - calendar-check
+                        - chat
+                        - checklist
+                        - cloud-bolt
+                        - cycle
+                        - document-clock
+                        - gear
+                        - globe
+                        - globe-nodes
+                        - invoice
+                        - invoice-overdue
+                        - layers
+                        - org-chart
+                        - org-chart-small
+                        - price-tag
+                        - search
+                        - sparkles
+                        - sync
+                        - team-add
+                        - team-flag
+                        - team-partner
+                        - ticket
+                        - window
+                  - name: said
+                    label: What was said
+                    type: text
+                    required: true
+                  - name: captured
+                    label: What was learned
+                    type: text
+                    required: true
+                  - name: origin
+                    label: Where it came from
+                    type: string
+                    required: true
+                  - name: outcome
+                    label: Outcome of the check
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - pass
+                        - hold
+                        - stop
+                  - name: check
+                    label: What the check found
+                    type: text
+                    required: true
+                  - name: ask
+                    label: The next question
+                    type: text
+                    required: true
+                  - name: reply
+                    label: "Claude's next answer"
+                    type: text
+                    required: true
+          - name: code
+            label: "Part 3: Claude Code"
+            type: object
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: more
+                label: Link to the solution page
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
+              - name: steps
+                label: Steps
+                type: object
+                list: true
+                fields:
+                  - name: id
+                    label: ID
+                    type: string
+                    required: true
+                    description: "Used in links, e.g. notice for /claude/walkthrough#notice. Don't change it once shared."
+                    pattern:
+                      regex: "^[a-z][a-z-]*$"
+                      message: Use lowercase letters and hyphens.
+                  - name: short
+                    label: Name in the step list
+                    type: string
+                    required: true
+                  - name: title
+                    label: Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Text
+                    type: text
+                    required: true
+                  - name: kind
+                    label: Kind
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - chat
+                        - code
+                  - name: ask
+                    label: What the person says
+                    type: text
+                    required: true
+                  - name: start
+                    label: Reply before anything is picked
+                    type: text
+                    required: false
+                    description: Leave empty to show the first choice straight away.
+                  - name: prompt
+                    label: Label for the choices
+                    type: string
+                    required: true
+                  - name: choices
+                    label: Choices
+                    type: object
+                    list: true
+                    fields:
+                      - name: label
+                        label: Button
+                        type: string
+                        required: true
+                      - name: reply
+                        label: "Claude's reply"
+                        type: text
+                        required: true
+                      - name: sources
+                        label: Sources line
+                        type: string
+                        required: false
+                      - name: mark
+                        label: Mark
+                        type: select
+                        required: true
+                        options:
+                          values:
+                            - pass
+                            - hold
+                            - stop
+                      - name: note
+                        label: What this shows
+                        type: text
+                        required: true
+          - name: cta
+            label: Closing call to action
+            type: object
+            fields:
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                required: true
+              - name: button
+                label: Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link
+                    type: string
+                    required: true
+                    description: "A site path like /contact, or a full https:// URL."
       - name: case-studies
         label: Case Studies (index)
         type: file
@@ -3155,6 +6052,14 @@ content:
                 required: true
               - name: ai
                 label: AI
+                type: string
+                required: true
+              - name: rovo
+                label: "AI menu: Rovo"
+                type: string
+                required: true
+              - name: claude
+                label: "AI menu: Claude on Atlassian"
                 type: string
                 required: true
               - name: services
